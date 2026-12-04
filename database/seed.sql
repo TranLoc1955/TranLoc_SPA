@@ -26,7 +26,7 @@ INSERT INTO `roles` (`id`, `code`, `name`, `description`, `created_at`) VALUES
 TRUNCATE TABLE `users`;
 INSERT INTO `users` (`id`, `role_id`, `full_name`, `email`, `phone`, `password_hash`, `avatar`, `address`, `tier`, `status`, `last_login_at`, `created_at`) VALUES
 -- 3 Tài khoản demo bắt buộc theo yêu cầu:
-(1, 3, 'Trần Gia Bảo (Admin Trưởng)', 'admin@lumiere.test', '0901888999', '$2y$10$.2xOLuhJPhbF6k3lqayy0ODYKM9aB4DyoXhSELwkv4v89JEEYBhwa', 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&auto=format&fit=crop&q=80', 'Toà nhà Lumiere Tower, Quận 1, TP. Hồ Chí Minh', 'diamond', 'active', '2026-11-09 08:00:00', '2026-01-01 08:00:00'),
+(1, 3, 'Trần Văn Lộc (Admin Trưởng)', 'admin@lumiere.test', '0901888999', '$2y$10$.2xOLuhJPhbF6k3lqayy0ODYKM9aB4DyoXhSELwkv4v89JEEYBhwa', 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&auto=format&fit=crop&q=80', 'Toà nhà Lumiere Tower, Quận 1, TP. Hồ Chí Minh', 'diamond', 'active', '2026-11-09 08:00:00', '2026-01-01 08:00:00'),
 (2, 2, 'Nguyễn Mai Phương (KTV Cấp Cao)', 'staff@lumiere.test', '0903123456', '$2y$10$.2xOLuhJPhbF6k3lqayy0ODYKM9aB4DyoXhSELwkv4v89JEEYBhwa', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80', 'Số 12 Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP.HCM', 'standard', 'active', '2026-11-09 08:15:00', '2026-01-10 09:00:00'),
 (3, 1, 'Nguyễn Thu Thủy (Khách Hàng)', 'customer@lumiere.test', '0912345678', '$2y$10$.2xOLuhJPhbF6k3lqayy0ODYKM9aB4DyoXhSELwkv4v89JEEYBhwa', 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&auto=format&fit=crop&q=80', 'Số 45 Lê Duẩn, Phường Bến Nghé, Quận 1, TP.HCM', 'gold', 'active', '2026-11-09 09:00:00', '2026-02-15 10:30:00'),
 
