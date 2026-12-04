@@ -8,4 +8,7 @@ return [
     'username' => env('DB_USER', 'root'),
     'password' => env('DB_PASS', ''),
     'charset' => env('DB_CHARSET', 'utf8mb4'),
+    'ssl' => filter_var(env('DB_SSL', false), FILTER_VALIDATE_BOOLEAN),
+    'ssl_ca' => (string) env('DB_SSL_CA', ''),
+    'ssl_verify' => filter_var(env('DB_SSL_VERIFY', false), FILTER_VALIDATE_BOOLEAN),
 ];

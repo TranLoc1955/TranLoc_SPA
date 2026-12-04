@@ -11,7 +11,9 @@ if (!function_exists('session_start_safe')) {
                 $sessionName = config('app.session.name', 'LUMIERE_SESSION');
                 $lifetime = (int) config('app.session.lifetime', 7200);
 
-                $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443);
+                $isHttps = function_exists('is_https_request')
+                    ? is_https_request()
+                    : ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443));
                 $secureCookie = env('SESSION_SECURE_COOKIE') !== null 
                     ? filter_var(env('SESSION_SECURE_COOKIE'), FILTER_VALIDATE_BOOLEAN) 
                     : $isHttps;

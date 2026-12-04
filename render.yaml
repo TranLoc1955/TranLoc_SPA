@@ -1,0 +1,70 @@
+services:
+  - type: web
+    name: tranloc-spa
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health.php
+    envVars:
+      - key: APP_NAME
+        value: "TranLoc SPA"
+      - key: APP_COMPANY_NAME
+        value: "CONG TY TNHH CNPM SPA"
+      - key: APP_EMAIL
+        value: "tranlocqb05@gmail.com"
+      - key: APP_HOTLINE
+        value: "0778591167"
+      - key: APP_ADDRESS
+        value: "150/8 Nguyễn Như Hạnh, Thanh Khê, Đà Nẵng"
+      - key: APP_OPENING_HOURS
+        value: "08:00 - 20:30"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_URL
+        sync: false
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: DB_CHARSET
+        value: utf8mb4
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SSL_VERIFY
+        value: "false"
+      - key: SESSION_NAME
+        value: LUMIERE_SESSION
+      - key: SESSION_LIFETIME
+        value: "7200"
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_URL
+        value: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+      - key: GEMINI_TIMEOUT
+        value: "30"
+      - key: BANK_NAME
+        value: VietComBank
+      - key: BANK_CODE
+        value: VCB
+      - key: BANK_BRANCH
+        value: "Đà Nẵng"
+      - key: BANK_ACCOUNT_NUMBER
+        value: "1036646124"
+      - key: BANK_ACCOUNT_HOLDER
+        value: "TRAN VAN LOC"
+      - key: BANK_TRANSFER_PREFIX
+        value: "Tran Loc SPA"

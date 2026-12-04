@@ -67,14 +67,34 @@ if (!function_exists('config')) {
     }
 }
 
+if (!function_exists('is_https_request')) {
+    /**
+     * Kiểm tra request hiện tại có đi qua HTTPS (hỗ trợ reverse proxy như Render/Cloudflare)
+     */
+    function is_https_request(): bool {
+        if (!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off') {
+            return true;
+        }
+        if (!empty($_SERVER['HTTP_X_FORWARDED_PROTO'])) {
+            $proto = strtolower(trim(explode(',', (string) $_SERVER['HTTP_X_FORWARDED_PROTO'])[0]));
+            if ($proto === 'https') {
+                return true;
+            }
+        }
+        if (!empty($_SERVER['HTTP_X_FORWARDED_SSL']) && strtolower((string) $_SERVER['HTTP_X_FORWARDED_SSL']) === 'on') {
+            return true;
+        }
+        return isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443;
+    }
+}
+
 if (!function_exists('base_url')) {
     /**
      * Trả về đường dẫn URL gốc của ứng dụng (tự động thích ứng theo HTTP Host & thư mục gốc hiện tại)
      */
     function base_url(string $path = ''): string {
         if (!empty($_SERVER['HTTP_HOST'])) {
-            $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (isset($_SERVER['SERVER_PORT']) && (int)$_SERVER['SERVER_PORT'] === 443);
-            $protocol = $isHttps ? 'https://' : 'http://';
+            $protocol = is_https_request() ? 'https://' : 'http://';
             $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
             if ($scriptDir === '/' || $scriptDir === '.' || $scriptDir === '') {
                 $scriptDir = '';
@@ -122,8 +142,7 @@ if (!function_exists('current_url')) {
      * Lấy URL hiện tại của request
      */
     function current_url(): string {
-        $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (isset($_SERVER['SERVER_PORT']) && (int)$_SERVER['SERVER_PORT'] === 443);
-        $protocol = $isHttps ? "https://" : "http://";
+        $protocol = is_https_request() ? "https://" : "http://";
         return $protocol . ($_SERVER['HTTP_HOST'] ?? 'localhost') . ($_SERVER['REQUEST_URI'] ?? '/');
     }
 }

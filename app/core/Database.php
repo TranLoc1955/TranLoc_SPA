@@ -39,6 +39,20 @@ class Database {
                 PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES {$charset} COLLATE {$charset}_unicode_ci"
             ];
 
+            $sslEnabled = !empty($config['ssl']) || !empty($config['ssl_ca']);
+            if ($sslEnabled) {
+                $sslCa = trim((string) ($config['ssl_ca'] ?? ''));
+                if ($sslCa === '' && file_exists('/etc/ssl/certs/ca-certificates.crt')) {
+                    $sslCa = '/etc/ssl/certs/ca-certificates.crt';
+                }
+                if ($sslCa !== '' && defined('PDO::MYSQL_ATTR_SSL_CA')) {
+                    $options[PDO::MYSQL_ATTR_SSL_CA] = $sslCa;
+                }
+                if (defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT')) {
+                    $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = !empty($config['ssl_verify']);
+                }
+            }
+
             try {
                 self::$instance = new PDO($dsn, $user, $pass, $options);
             } catch (PDOException $e) {
