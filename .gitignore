@@ -1,0 +1,23 @@
+# Môi trường và Khóa bí mật
+.env
+.env.backup
+*.env.*
+
+# Logs
+storage/logs/*.log
+!storage/logs/.gitkeep
+
+# Tải lên của người dùng (nếu có tệp tạm)
+public/uploads/*
+!public/uploads/.gitkeep
+!public/uploads/.htaccess
+
+# IDE và Hệ điều hành
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Scratch / Tệp tạm thời trong quá trình phát triển
+scratch/

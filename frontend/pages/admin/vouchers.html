@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản Lý Voucher & Khuyến Mãi — LUMIÈRE SPA</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Foundation & Admin Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-brand">
+        <span class="sidebar-brand-text">LUMIÈRE</span>
+        <span class="sidebar-brand-badge">ADMIN</span>
+      </a>
+      <button class="sidebar-toggle-btn" title="Thu gọn menu" aria-label="Toggle Sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-menu">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Tổng quan</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📊</span>
+            <span class="sidebar-link-text">Dashboard Vận Hành</span>
+          </div>
+        </a>
+        <a href="reports.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📈</span>
+            <span class="sidebar-link-text">Báo Cáo Doanh Thu</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý kinh doanh</div>
+        <a href="products.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌿</span>
+            <span class="sidebar-link-text">Sản Phẩm & Kho</span>
+          </div>
+          <span class="sidebar-badge">2</span>
+        </a>
+        <a href="categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📁</span>
+            <span class="sidebar-link-text">Danh Mục SP & DV</span>
+          </div>
+        </a>
+        <a href="orders.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📦</span>
+            <span class="sidebar-link-text">Quản Lý Đơn Hàng</span>
+          </div>
+          <span class="sidebar-badge sidebar-badge-amber">2</span>
+        </a>
+        <a href="vouchers.html" class="sidebar-link active">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🎟️</span>
+            <span class="sidebar-link-text">Mã Ưu Đãi (Voucher)</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý dịch vụ</div>
+        <a href="services.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">✨</span>
+            <span class="sidebar-link-text">Menu Dịch Vụ Spa</span>
+          </div>
+        </a>
+        <a href="service-categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📂</span>
+            <span class="sidebar-link-text">Danh Mục Dịch Vụ</span>
+          </div>
+        </a>
+        <a href="appointments.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📅</span>
+            <span class="sidebar-link-text">Lịch Hẹn & Điều Phối</span>
+          </div>
+          <span class="sidebar-badge">3</span>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý nhân sự</div>
+        <a href="staff.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">👩‍⚕️</span>
+            <span class="sidebar-link-text">Đội Ngũ Kỹ Thuật Viên</span>
+          </div>
+        </a>
+        <a href="schedules.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🕒</span>
+            <span class="sidebar-link-text">Phân Ca & Ngày Nghỉ</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Chăm sóc khách hàng</div>
+        <a href="reviews.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">⭐</span>
+            <span class="sidebar-link-text">Kiểm Duyệt Đánh Giá</span>
+          </div>
+        </a>
+        <a href="chatbot.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🤖</span>
+            <span class="sidebar-link-text">Nhật Ký AI Chatbot</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Hệ thống</div>
+        <a href="activity-logs.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📝</span>
+            <span class="sidebar-link-text">Nhật Ký Hoạt Động</span>
+          </div>
+        </a>
+        <a href="../../index.html" class="sidebar-link" target="_blank">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌐</span>
+            <span class="sidebar-link-text">Xem Trang Khách Hàng</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="../customer/login.html" class="sidebar-link">
+        <div class="sidebar-link-content">
+          <span class="sidebar-link-icon">🚪</span>
+          <span class="sidebar-link-text">Đăng Xuất</span>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-toggle" aria-label="Open mobile menu">☰</button>
+        <div class="topbar-breadcrumb">
+          <a href="dashboard.html">Admin</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Quản Lý Voucher</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="admin-notification-btn" title="Thông báo hệ thống">
+          🔔<span class="notification-dot"></span>
+        </button>
+        <div class="admin-user-profile">
+          <div class="admin-avatar">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=80" alt="Avatar Admin">
+          </div>
+          <div class="admin-user-info">
+            <span class="admin-user-name">Trần Gia Bảo</span>
+            <span class="admin-user-role">Quản Trị Viên</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 class="page-title">Quản Lý Mã Giảm Giá & Voucher (FR-VOU-001)</h1>
+          <p class="page-subtitle">Thiết lập các chiến dịch kích cầu, mã chào mừng và đặc quyền ưu đãi dành cho khách hàng VIP.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary btn-sm" onclick="openAddVoucherModal()">+ Tạo Voucher Mới</button>
+        </div>
+      </div>
+
+      <!-- Vouchers Table Card -->
+      <div class="admin-card">
+        <div class="table-toolbar">
+          <div class="toolbar-search">
+            <span class="toolbar-search-icon">🔍</span>
+            <input type="text" id="voucherSearchInput" placeholder="Tìm mã voucher, tên chiến dịch..." oninput="filterVouchers()">
+          </div>
+
+          <div class="toolbar-filters">
+            <select id="voucherStatusFilter" class="admin-select" onchange="filterVouchers()">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="active">Đang hiệu lực</option>
+              <option value="expired">Đã hết hạn / Hết lượt</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Mã Voucher</th>
+                <th>Chương Trình</th>
+                <th>Mức Giảm</th>
+                <th>Đơn Tối Thiểu</th>
+                <th>Thời Gian Hiệu Lực</th>
+                <th>Lượt Dùng</th>
+                <th>Trạng Thái</th>
+                <th>Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody id="vouchersTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add/Edit Voucher Modal -->
+  <div class="admin-modal-backdrop" id="voucherModal">
+    <div class="admin-modal lg">
+      <div class="modal-header">
+        <h3 class="modal-title" id="voucherModalTitle">Tạo Mã Ưu Đãi Mới</h3>
+        <button class="modal-close-btn" data-close-modal="voucherModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="voucherForm" onsubmit="handleVoucherSubmit(event)">
+          <input type="hidden" id="vouchEditId">
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Mã Code (Chữ in hoa viết liền) <span class="req">*</span></label>
+              <input type="text" id="vouchCode" class="form-input" style="text-transform: uppercase;" required placeholder="VD: SPAVIP2026">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tên chương trình ưu đãi <span class="req">*</span></label>
+              <input type="text" id="vouchName" class="form-input" required placeholder="Tri Ân Khách Hàng Thân Thiết">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Loại giảm giá <span class="req">*</span></label>
+              <select id="vouchType" class="form-select" onchange="updateDiscountLabels()">
+                <option value="percentage">Giảm theo Tỷ Lệ Phần Trăm (%)</option>
+                <option value="fixed">Giảm Số Tiền Cố Định (VNĐ)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="vouchValLabel">Giá trị giảm (%) <span class="req">*</span></label>
+              <input type="number" id="vouchValue" class="form-input" required min="1" placeholder="20">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Giá trị đơn hàng tối thiểu (VNĐ)</label>
+              <input type="number" id="vouchMinOrder" class="form-input" min="0" step="50000" placeholder="500000">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mức giảm tối đa (VNĐ)</label>
+              <input type="number" id="vouchMaxDiscount" class="form-input" min="0" step="10000" placeholder="150000">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Ngày bắt đầu hiệu lực <span class="req">*</span></label>
+              <input type="date" id="vouchStartDate" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Ngày kết thúc hiệu lực <span class="req">*</span></label>
+              <input type="date" id="vouchEndDate" class="form-input" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Tổng số lượt áp dụng tối đa <span class="req">*</span></label>
+              <input type="number" id="vouchLimit" class="form-input" min="1" value="100" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Trạng thái phát hành</label>
+              <select id="vouchStatus" class="form-select">
+                <option value="active">Đang áp dụng</option>
+                <option value="expired">Đóng ưu đãi / Tạm dừng</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Mô tả chi tiết thể lệ ưu đãi</label>
+            <textarea id="vouchDescription" class="form-textarea" placeholder="Áp dụng cho mọi đơn hàng mỹ phẩm hoặc dịch vụ spa..."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="voucherModal">Hủy Bỏ</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('voucherForm').requestSubmit()">Lưu Voucher</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/admin-demo-data.js"></script>
+  <script src="../../assets/js/admin.js"></script>
+  <script>
+    let voucherList = [];
+
+    document.addEventListener('DOMContentLoaded', function () {
+      voucherList = [...window.AdminDemoData.vouchers];
+      renderVouchers(voucherList);
+    });
+
+    function renderVouchers(items) {
+      const tbody = document.getElementById('vouchersTableBody');
+      const formatVND = window.AdminDemoData.formatVND;
+
+      if (!items || items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 40px; color: var(--color-text-muted);">Không tìm thấy voucher nào.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = items.map(v => {
+        const isExpired = v.status === 'expired';
+        const discountText = v.type === 'percentage' ? `${v.discountValue}% (Tối đa ${formatVND(v.maxDiscountAmount)})` : formatVND(v.discountValue);
+
+        return `
+          <tr>
+            <td>
+              <strong style="color: var(--color-primary-dark); font-family: monospace; font-size: 14px; background: #FAF8F5; padding: 3px 8px; border: 1px dashed var(--color-accent-gold); border-radius: 4px;">
+                ${v.code}
+              </strong>
+            </td>
+            <td>
+              <div style="font-weight: 600;">${v.name}</div>
+              <div style="font-size: 11px; color: var(--color-text-muted);">${v.description}</div>
+            </td>
+            <td><strong style="color: var(--color-primary);">${discountText}</strong></td>
+            <td>${formatVND(v.minOrderAmount)}</td>
+            <td>
+              <div style="font-size: 12px;">${v.startDate} &rarr; ${v.endDate}</div>
+            </td>
+            <td>
+              <strong>${v.usageCount}</strong> / ${v.usageLimit}
+              <div style="width: 70px; height: 4px; background: #E5E7EB; border-radius: 2px; margin-top: 3px;">
+                <div style="width: ${Math.min(100, Math.round((v.usageCount / v.usageLimit) * 100))}%; height: 100%; background: var(--color-primary);"></div>
+              </div>
+            </td>
+            <td>
+              <span class="admin-badge ${isExpired ? 'badge-cancelled' : 'badge-completed'}">
+                ${isExpired ? 'Đã hết hạn' : 'Đang hiệu lực'}
+              </span>
+            </td>
+            <td>
+              <div class="admin-actions">
+                <button class="admin-btn-icon" title="Chỉnh sửa" onclick="openEditVoucherModal(${v.id})">✏️</button>
+                <button class="admin-btn-icon danger" title="Xóa voucher" onclick="deleteVoucher(${v.id})">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterVouchers() {
+      const q = document.getElementById('voucherSearchInput').value.toLowerCase().trim();
+      const status = document.getElementById('voucherStatusFilter').value;
+
+      const filtered = voucherList.filter(v => {
+        const matchQ = v.code.toLowerCase().includes(q) || v.name.toLowerCase().includes(q);
+        const matchStatus = status === 'all' || v.status === status;
+        return matchQ && matchStatus;
+      });
+
+      renderVouchers(filtered);
+    }
+
+    function updateDiscountLabels() {
+      const type = document.getElementById('vouchType').value;
+      const label = document.getElementById('vouchValLabel');
+      if (type === 'percentage') {
+        label.innerHTML = 'Giá trị giảm (%) <span class="req">*</span>';
+        document.getElementById('vouchValue').placeholder = '20';
+      } else {
+        label.innerHTML = 'Giá trị giảm (VNĐ) <span class="req">*</span>';
+        document.getElementById('vouchValue').placeholder = '50000';
+      }
+    }
+
+    function openAddVoucherModal() {
+      document.getElementById('voucherModalTitle').innerText = 'Tạo Mã Ưu Đãi Mới';
+      document.getElementById('voucherForm').reset();
+      document.getElementById('vouchEditId').value = '';
+      document.getElementById('vouchStartDate').value = '2026-11-09';
+      document.getElementById('vouchEndDate').value = '2026-12-31';
+      updateDiscountLabels();
+      AdminApp.openModal('voucherModal');
+    }
+
+    function openEditVoucherModal(id) {
+      const v = voucherList.find(item => item.id === id);
+      if (!v) return;
+
+      document.getElementById('voucherModalTitle').innerText = `Chỉnh Sửa Voucher: ${v.code}`;
+      document.getElementById('vouchEditId').value = v.id;
+      document.getElementById('vouchCode').value = v.code;
+      document.getElementById('vouchName').value = v.name;
+      document.getElementById('vouchType').value = v.type;
+      document.getElementById('vouchValue').value = v.discountValue;
+      document.getElementById('vouchMinOrder').value = v.minOrderAmount;
+      document.getElementById('vouchMaxDiscount').value = v.maxDiscountAmount;
+      document.getElementById('vouchStartDate').value = v.startDate;
+      document.getElementById('vouchEndDate').value = v.endDate;
+      document.getElementById('vouchLimit').value = v.usageLimit;
+      document.getElementById('vouchStatus').value = v.status;
+      document.getElementById('vouchDescription').value = v.description;
+
+      updateDiscountLabels();
+      AdminApp.openModal('voucherModal');
+    }
+
+    function handleVoucherSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('vouchEditId').value;
+      const code = document.getElementById('vouchCode').value.toUpperCase().trim();
+      const name = document.getElementById('vouchName').value.trim();
+      const type = document.getElementById('vouchType').value;
+      const val = parseInt(document.getElementById('vouchValue').value, 10);
+      const minOrder = parseInt(document.getElementById('vouchMinOrder').value || 0, 10);
+      const maxDiscount = parseInt(document.getElementById('vouchMaxDiscount').value || val, 10);
+      const startDate = document.getElementById('vouchStartDate').value;
+      const endDate = document.getElementById('vouchEndDate').value;
+      const limit = parseInt(document.getElementById('vouchLimit').value, 10);
+      const status = document.getElementById('vouchStatus').value;
+      const desc = document.getElementById('vouchDescription').value;
+
+      if (editId) {
+        const item = voucherList.find(v => v.id === parseInt(editId, 10));
+        if (item) {
+          item.code = code;
+          item.name = name;
+          item.type = type;
+          item.discountValue = val;
+          item.minOrderAmount = minOrder;
+          item.maxDiscountAmount = maxDiscount;
+          item.startDate = startDate;
+          item.endDate = endDate;
+          item.usageLimit = limit;
+          item.status = status;
+          item.description = desc;
+        }
+        AdminApp.showToast(`Cập nhật voucher ${code} thành công!`, 'success');
+      } else {
+        const newVouch = {
+          id: Date.now(),
+          code: code,
+          name: name,
+          type: type,
+          discountValue: val,
+          minOrderAmount: minOrder,
+          maxDiscountAmount: maxDiscount,
+          startDate: startDate,
+          endDate: endDate,
+          usageLimit: limit,
+          usageCount: 0,
+          status: status,
+          description: desc
+        };
+        voucherList.unshift(newVouch);
+        AdminApp.showToast(`Đã tạo mã ưu đãi [${code}] thành công!`, 'success');
+      }
+
+      AdminApp.closeModal('voucherModal');
+      filterVouchers();
+    }
+
+    function deleteVoucher(id) {
+      const v = voucherList.find(item => item.id === id);
+      if (!v) return;
+      AdminApp.confirmDialog({
+        title: 'Xóa Voucher',
+        message: `Bạn có chắc muốn xóa mã ưu đãi "${v.code}"?`,
+        confirmText: 'Xóa Voucher',
+        confirmClass: 'btn-danger',
+        onConfirm: () => {
+          voucherList = voucherList.filter(item => item.id !== id);
+          AdminApp.showToast(`Đã xóa voucher ${v.code}!`, 'success');
+          filterVouchers();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

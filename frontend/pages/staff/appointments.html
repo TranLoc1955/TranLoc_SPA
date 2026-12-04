@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh Sách Lịch Hẹn Chuyên Viên — LUMIÈRE SPA</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/staff.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="staff-body">
+
+  <!-- Staff Sidebar -->
+  <aside id="staff-sidebar" class="staff-sidebar">
+    <div class="staff-sidebar-brand">
+      <span class="monogram">✧</span> LUMIÈRE <span class="staff-sidebar-role">Staff</span>
+    </div>
+
+    <nav class="staff-sidebar-nav">
+      <a href="dashboard.html" class="staff-nav-link">
+        <i data-lucide="layout-dashboard" class="icon"></i>
+        <span>Tổng Quan Ca Trực</span>
+      </a>
+      <a href="appointments.html" class="staff-nav-link active">
+        <i data-lucide="calendar-check" class="icon"></i>
+        <span>Lịch Hẹn Của Tôi</span>
+        <span class="staff-nav-badge">13 lịch</span>
+      </a>
+      <a href="schedule.html" class="staff-nav-link">
+        <i data-lucide="calendar" class="icon"></i>
+        <span>Lịch Làm Việc</span>
+      </a>
+      <a href="profile.html" class="staff-nav-link">
+        <i data-lucide="user-check" class="icon"></i>
+        <span>Hồ Sơ Chuyên Viên</span>
+      </a>
+    </nav>
+
+    <div class="staff-sidebar-footer">
+      <div class="staff-user-preview">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80" alt="Mai Phương">
+        <div class="staff-user-preview-info">
+          <div class="staff-user-preview-name">Nguyễn Mai Phương</div>
+          <div class="staff-user-preview-role">KTV Trị Liệu Cấp Cao</div>
+        </div>
+      </div>
+      <a href="../../index.html" class="btn btn-secondary btn-sm btn-block" style="font-size: 12px;" onclick="localStorage.removeItem('lumiere_user')">
+        <i data-lucide="log-out" style="width: 14px; height: 14px; display: inline;"></i> Đăng Xuất
+      </a>
+    </div>
+  </aside>
+
+  <!-- Staff Main Wrapper -->
+  <div class="staff-main-wrapper">
+
+    <!-- Topbar -->
+    <header class="staff-topbar">
+      <div class="staff-topbar-left">
+        <button type="button" id="staff-sidebar-toggle" class="staff-hamburger-btn" aria-label="Menu">
+          <i data-lucide="menu"></i>
+        </button>
+        <nav class="breadcrumb" style="margin-bottom: 0;">
+          <span class="breadcrumb-item"><a href="dashboard.html">Staff Portal</a></span>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-item active">Lịch hẹn của tôi</span>
+        </nav>
+      </div>
+
+      <div class="staff-topbar-right">
+        <div class="topbar-shift-tag hide-on-mobile">
+          <span class="topbar-shift-dot"></span>
+          <span>Ca Sáng (08:30 – 17:30)</span>
+        </div>
+
+        <div style="position: relative;">
+          <button type="button" id="staff-notif-trigger" class="notification-bell-btn" aria-label="Thông báo">
+            <i data-lucide="bell"></i>
+            <span class="notification-badge"></span>
+          </button>
+          <div id="staff-notif-dropdown" class="notification-dropdown">
+            <div class="notification-header">
+              <strong style="font-size: 13.5px; color: var(--color-primary-dark);">Thông Báo Ca Trực</strong>
+              <button type="button" class="btn btn-text btn-sm" onclick="LumiereStaff.markAllNotificationsRead()">Đọc tất cả</button>
+            </div>
+            <div id="staff-notif-list" class="notification-list"></div>
+          </div>
+        </div>
+
+        <a href="profile.html">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80" alt="Avatar" style="width: 36px; height: 36px; border-radius: var(--radius-full); object-fit: cover; border: 1.5px solid var(--color-accent-gold);">
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="staff-content">
+      
+      <!-- Page Header -->
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: var(--space-md); margin-bottom: var(--space-xl);">
+        <div>
+          <h1 style="font-size: 1.85rem; margin-bottom: 2px;">Danh Sách Lịch Hẹn Được Phân Công</h1>
+          <p id="staff-apt-count" style="color: var(--color-text-muted); font-size: 14px; margin-bottom: 0;">
+            Hiển thị danh sách lịch hẹn của chuyên viên Nguyễn Mai Phương
+          </p>
+        </div>
+        <div style="font-size: 12.5px; background: rgba(52, 67, 54, 0.08); padding: 6px 12px; border-radius: var(--radius-sm); color: var(--color-primary-dark);">
+          ✧ <em>Phân quyền Staff:</em> Chỉ xem lịch cá nhân &bull; Cập nhật Bắt đầu & Hoàn thành
+        </div>
+      </div>
+
+      <!-- Filter & Search Toolbar -->
+      <div class="card" style="padding: var(--space-md); margin-bottom: var(--space-xl);">
+        <div style="display: flex; gap: var(--space-md); flex-wrap: wrap; align-items: center; justify-content: space-between;">
+          
+          <!-- Search box -->
+          <div style="flex: 1; min-width: 260px;">
+            <input type="text" id="staff-apt-search" class="form-input" placeholder="Tìm theo mã lịch hẹn, tên khách, số điện thoại...">
+          </div>
+
+          <!-- Date filter -->
+          <div style="width: 200px;">
+            <select id="staff-apt-date-filter" class="form-select">
+              <option value="all">Tất cả các ngày</option>
+              <option value="today" selected>Hôm nay (11/11)</option>
+              <option value="upcoming">Các ngày sắp tới</option>
+              <option value="past">Lịch sử đã qua</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Status Filter Pills -->
+        <div class="staff-status-filter" style="display: flex; gap: var(--space-xs); margin-top: var(--space-md); padding-top: var(--space-sm); border-top: 1px solid var(--color-border-subtle); flex-wrap: wrap;">
+          <button type="button" class="pill-btn active" data-status="all">Tất Cả</button>
+          <button type="button" class="pill-btn" data-status="confirmed">Đã Xác Nhận</button>
+          <button type="button" class="pill-btn" data-status="in_progress">Đang Phục Vụ</button>
+          <button type="button" class="pill-btn" data-status="completed">Đã Hoàn Thành</button>
+          <button type="button" class="pill-btn" data-status="cancelled">Khách Hủy Lịch</button>
+          <button type="button" class="pill-btn" data-status="no_show">Vắng Mặt (No-show)</button>
+        </div>
+      </div>
+
+      <!-- Appointments Table Card -->
+      <div class="card" style="padding: var(--space-lg);">
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Mã Lịch Hẹn</th>
+                <th>Khách Hàng</th>
+                <th>Liệu Trình & Phòng</th>
+                <th>Ngày Hẹn</th>
+                <th>Khung Giờ</th>
+                <th>Trạng Thái</th>
+                <th>Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody id="staff-appointments-tbody">
+              <!-- Rendered dynamically by LumiereStaff.AppointmentListController -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div id="staff-apt-pagination" style="display: flex; gap: var(--space-xs); justify-content: flex-end; margin-top: var(--space-lg);">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Status Transition Confirmation Modal -->
+  <div id="staff-status-modal" class="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" style="max-width: 420px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Xác Nhận Thao Tác</h3>
+        <button class="modal-close" onclick="Lumiere.Modal.close('staff-status-modal')" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="staff-status-modal-msg" style="font-size: 14.5px; margin-bottom: var(--space-sm); font-weight: 600;">
+          Xác nhận chuyển trạng thái?
+        </p>
+        <div style="font-size: 13px; color: var(--color-text-muted); background: var(--color-bg-secondary); padding: 8px 12px; border-radius: var(--radius-sm);">
+          Mã lịch hẹn: <strong id="staff-status-modal-code" style="font-family: monospace;">-</strong>
+        </div>
+        <p style="font-size: 12.5px; color: var(--color-text-light); margin-top: var(--space-md); margin-bottom: 0;">
+          ✧ <em>Lưu ý:</em> Thao tác cập nhật trạng thái sẽ hiển thị trên lịch điều phối của Lễ tân.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="Lumiere.Modal.close('staff-status-modal')">Hủy</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="LumiereStaff.confirmTransition()">Đồng Ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/demo-data.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/staff-demo-data.js"></script>
+  <script src="../../assets/js/staff.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Về Chúng Tôi — LUMIÈRE SPA</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/customer.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body>
+
+  <!-- Customer Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <button class="hamburger-btn" aria-label="Mở menu di động">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <a href="../../index.html" class="brand-logo">
+        <span class="monogram">✧</span> LUMIÈRE SPA
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html" class="nav-link">Trang Chủ</a>
+        <a href="services.html" class="nav-link">Dịch Vụ Spa</a>
+        <a href="products.html" class="nav-link">Sản Phẩm</a>
+        <a href="about.html" class="nav-link active">Về Chúng Tôi</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="products.html" class="action-btn" aria-label="Tìm kiếm sản phẩm">
+          <i data-lucide="search"></i>
+        </a>
+        <a href="cart.html" class="action-btn" aria-label="Giỏ hàng">
+          <i data-lucide="shopping-bag"></i>
+          <span class="cart-badge">0</span>
+        </a>
+        <a href="profile.html" class="action-btn" aria-label="Tài khoản cá nhân">
+          <i data-lucide="user"></i>
+        </a>
+        <a href="booking.html" class="btn btn-primary btn-sm hide-on-mobile">
+          Đặt Lịch Hẹn
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer-backdrop"></div>
+  <aside class="mobile-drawer">
+    <div class="drawer-header">
+      <span class="brand-logo"><span class="monogram">✧</span> LUMIÈRE</span>
+      <button class="drawer-close-btn action-btn" aria-label="Đóng menu">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="../../index.html" class="drawer-link">Trang Chủ</a>
+      <a href="services.html" class="drawer-link">Dịch Vụ Spa</a>
+      <a href="booking.html" class="drawer-link" style="color: var(--color-primary-dark); font-weight: 700;">✧ Đặt Lịch Hẹn</a>
+      <a href="products.html" class="drawer-link">Sản Phẩm</a>
+      <a href="about.html" class="drawer-link">Giới Thiệu Spa</a>
+      <a href="cart.html" class="drawer-link">Giỏ Hàng</a>
+      <a href="orders.html" class="drawer-link">Đơn Hàng</a>
+      <a href="appointments.html" class="drawer-link">Lịch Hẹn</a>
+      <a href="profile.html" class="drawer-link">Hồ Sơ</a>
+    </nav>
+  </aside>
+
+  <!-- Page Breadcrumb -->
+  <div style="background-color: var(--color-bg-secondary); padding: var(--space-md) 0;">
+    <div class="container">
+      <nav class="breadcrumb">
+        <span class="breadcrumb-item"><a href="../../index.html">Trang chủ</a></span>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-item active">Về Chúng Tôi</span>
+      </nav>
+      <h1 style="font-size: 2.25rem; margin-bottom: 0;">Câu Chuyện Thương Hiệu LUMIÈRE</h1>
+    </div>
+  </div>
+
+  <main class="container section">
+    <!-- Story Block -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3xl); align-items: center; margin-bottom: var(--space-4xl);">
+      <div>
+        <span class="section-subtitle">Khởi Nguồn Từ Ánh Sáng</span>
+        <h2>Tái Sinh Năng Lượng Tự Nhiên</h2>
+        <p class="lead">
+          LUMIÈRE trong tiếng Pháp có nghĩa là ánh sáng — biểu trưng cho sự tinh khiết, minh triết và khởi đầu tươi mới của một chu kỳ chữa lành.
+        </p>
+        <p style="color: var(--color-text-muted); line-height: var(--line-height-relaxed);">
+          Được thành lập với sứ mệnh mang đến chốn dừng chân bình yên giữa lòng đô thị náo nhiệt, chúng tôi tin rằng vẻ đẹp rạng rỡ của người phụ nữ bắt nguồn từ trạng thái thư thái sâu bên trong tâm hồn và thể chất dẻo dai khỏe mạnh.
+        </p>
+        <p style="color: var(--color-text-muted); line-height: var(--line-height-relaxed);">
+          Toàn bộ các liệu trình tại LUMIÈRE là sự giao thoa hài hòa giữa y học cổ truyền Đông phương và công nghệ thẩm mỹ tế bào sinh học chuẩn Châu Âu.
+        </p>
+      </div>
+      <div style="aspect-ratio: 4/3; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-2);">
+        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&auto=format&fit=crop&q=80" alt="Không gian thư giãn Spa" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+    </div>
+
+    <!-- Space Showcase (The Sanctuary) -->
+    <div style="margin-bottom: var(--space-4xl);">
+      <div class="section-header">
+        <span class="section-subtitle">Không Gian Kiến Trúc</span>
+        <h2>Nơi Tĩnh Lặng Trọn Vẹn</h2>
+        <p class="lead">Hệ thống phòng trị liệu đạt chuẩn riêng tư cao cấp với hương thơm xô thơm và ánh nến ấm cúng</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg);">
+        <div style="aspect-ratio: 4/3; border-radius: var(--radius-md); overflow: hidden;">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&auto=format&fit=crop&q=80" alt="Phòng massage riêng tư" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="aspect-ratio: 4/3; border-radius: var(--radius-md); overflow: hidden;">
+          <img src="https://images.unsplash.com/photo-1519735777090-ec97164dc2a0?w=600&auto=format&fit=crop&q=80" alt="Bồn ngâm khoáng thảo mộc" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="aspect-ratio: 4/3; border-radius: var(--radius-md); overflow: hidden;">
+          <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?w=600&auto=format&fit=crop&q=80" alt="Trị liệu mùi hương xô thơm" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+      </div>
+    </div>
+
+    <!-- Master Therapists -->
+    <div style="margin-bottom: var(--space-4xl);">
+      <div class="section-header">
+        <span class="section-subtitle">Đội Ngũ Chuyên Gia</span>
+        <h2>Bàn Tay Trị Liệu Tận Tâm</h2>
+        <p class="lead">Những người thấu hiểu từng thớ cơ và mang lại sự nâng niu trọn vẹn nhất cho bạn</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xl);">
+        <div class="card" style="text-align: center;">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&auto=format&fit=crop&q=80" alt="KTV Mai Phương" style="width: 100px; height: 100px; border-radius: var(--radius-full); object-fit: cover; margin: 0 auto var(--space-md); border: 2px solid var(--color-accent-gold);">
+          <h3>Nguyễn Mai Phương</h3>
+          <span class="badge badge-confirmed" style="margin-bottom: var(--space-sm);">7 Năm Kinh Nghiệm</span>
+          <p class="form-helper">Chuyên viên Massage Trị liệu Cấp cao, bàn tay bấm huyệt giải tỏa đau mỏi cơ sâu xuất sắc.</p>
+        </div>
+
+        <div class="card" style="text-align: center;">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&auto=format&fit=crop&q=80" alt="KTV Thu Hà" style="width: 100px; height: 100px; border-radius: var(--radius-full); object-fit: cover; margin: 0 auto var(--space-md); border: 2px solid var(--color-accent-gold);">
+          <h3>Trần Thu Hà</h3>
+          <span class="badge badge-confirmed" style="margin-bottom: var(--space-sm);">5 Năm Kinh Nghiệm</span>
+          <p class="form-helper">Chuyên gia Chăm sóc da sinh học & Nâng cơ mặt tế bào gốc hoa sen, am hiểu sâu sắc về làn da.</p>
+        </div>
+
+        <div class="card" style="text-align: center;">
+          <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=300&auto=format&fit=crop&q=80" alt="KTV Mỹ Linh" style="width: 100px; height: 100px; border-radius: var(--radius-full); object-fit: cover; margin: 0 auto var(--space-md); border: 2px solid var(--color-accent-gold);">
+          <h3>Lê Mỹ Linh</h3>
+          <span class="badge badge-confirmed" style="margin-bottom: var(--space-sm);">6 Năm Kinh Nghiệm</span>
+          <p class="form-helper">Chuyên viên Dưỡng sinh & Khai thông kinh lạc vùng đầu, mang đến giấc ngủ sâu và bình yên.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking CTA Banner -->
+    <div class="card" style="background-color: var(--color-primary-dark); color: var(--color-text-inverse); text-align: center; padding: var(--space-3xl);">
+      <h2 style="color: #FFFFFF; margin-bottom: var(--space-xs);">Sẵn Sàng Cho Khoảnh Khắc Của Riêng Bạn?</h2>
+      <p style="color: #D1D5D2; max-width: 520px; margin: 0 auto var(--space-xl);">
+        Hãy để LUMIÈRE chăm sóc cơ thể bạn với những tinh chất thiên nhiên lành dịu nhất ngay hôm nay.
+      </p>
+      <a href="booking.html" class="btn btn-gold btn-lg">Khám Phá Dịch Vụ & Đặt Lịch</a>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="../../index.html" class="brand-logo" style="margin-bottom: var(--space-sm); display: inline-block;">
+          <span class="monogram">✧</span> LUMIÈRE SPA
+        </a>
+        <p>Không gian chăm sóc sức khỏe và phục hồi năng lượng cao cấp dành riêng cho bạn. Tinh tế, an yên và thuần khiết thảo dược tự nhiên.</p>
+      </div>
+      <div>
+        <h4 class="footer-title">Dịch Vụ</h4>
+        <div class="footer-links">
+          <a href="services.html" class="footer-link">Massage trị liệu đá nóng</a>
+          <a href="services.html" class="footer-link">Chăm sóc da mặt hoa sen</a>
+          <a href="services.html" class="footer-link">Massage cổ vai gáy</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-title">Về Chúng Tôi</h4>
+        <div class="footer-links">
+          <a href="about.html" class="footer-link">Câu chuyện thương hiệu</a>
+          <a href="appointments.html" class="footer-link">Chính sách hủy lịch</a>
+          <a href="profile.html" class="footer-link">Tài khoản khách hàng</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-title">Thông Tin Liên Hệ</h4>
+        <div class="footer-links">
+          <span class="footer-link"><i data-lucide="clock" style="display:inline; width:14px; height:14px;"></i> Giờ mở cửa: 08:30 - 20:30 (T2 - CN)</span>
+          <span class="footer-link"><i data-lucide="phone" style="display:inline; width:14px; height:14px;"></i> Hotline: 1900 8888 (Dữ liệu Demo)</span>
+          <span class="footer-link"><i data-lucide="map-pin" style="display:inline; width:14px; height:14px;"></i> Cơ sở độc quyền LUMIÈRE SPA</span>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 LUMIÈRE SPA. Bản quyền thuộc về thương hiệu LUMIÈRE SPA.</span>
+      <span>Phong cách Luxury Wellness & Minimalist</span>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/demo-data.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/customer.js"></script>
+</body>
+</html>

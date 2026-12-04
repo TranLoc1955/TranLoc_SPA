@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Vận Hành Tức Thời | LUMIÈRE SPA</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Foundation & Admin Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body class="admin-layout">
+
+  <!-- =========================================================================
+       1. ADMIN SIDEBAR (COLLAPSIBLE 260px / 70px)
+       ========================================================================= -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-brand">
+        <span class="sidebar-brand-text">LUMIÈRE</span>
+        <span class="sidebar-brand-badge">ADMIN</span>
+      </a>
+      <button class="sidebar-toggle-btn" title="Thu gọn menu" aria-label="Toggle Sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-menu">
+      <!-- Group 1: TỔNG QUAN -->
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Tổng quan</div>
+        <a href="dashboard.html" class="sidebar-link active">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📊</span>
+            <span class="sidebar-link-text">Dashboard Vận Hành</span>
+          </div>
+        </a>
+        <a href="reports.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📈</span>
+            <span class="sidebar-link-text">Báo Cáo Doanh Thu</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Group 2: QUẢN LÝ KINH DOANH -->
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý kinh doanh</div>
+        <a href="products.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌿</span>
+            <span class="sidebar-link-text">Sản Phẩm & Kho</span>
+          </div>
+          <span class="sidebar-badge" title="2 sản phẩm sắp hết">2</span>
+        </a>
+        <a href="categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📁</span>
+            <span class="sidebar-link-text">Danh Mục SP & DV</span>
+          </div>
+        </a>
+        <a href="orders.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📦</span>
+            <span class="sidebar-link-text">Quản Lý Đơn Hàng</span>
+          </div>
+          <span class="sidebar-badge sidebar-badge-amber" title="Đơn chờ xử lý">2</span>
+        </a>
+        <a href="vouchers.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🎟️</span>
+            <span class="sidebar-link-text">Mã Ưu Đãi (Voucher)</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Group 3: QUẢN LÝ DỊCH VỤ -->
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý dịch vụ</div>
+        <a href="services.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">✨</span>
+            <span class="sidebar-link-text">Menu Dịch Vụ Spa</span>
+          </div>
+        </a>
+        <a href="service-categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📂</span>
+            <span class="sidebar-link-text">Danh Mục Dịch Vụ</span>
+          </div>
+        </a>
+        <a href="appointments.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📅</span>
+            <span class="sidebar-link-text">Lịch Hẹn & Điều Phối</span>
+          </div>
+          <span class="sidebar-badge" title="3 lịch hẹn pending">3</span>
+        </a>
+      </div>
+
+      <!-- Group 4: QUẢN LÝ NHÂN SỰ -->
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý nhân sự</div>
+        <a href="staff.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">👩‍⚕️</span>
+            <span class="sidebar-link-text">Đội Ngũ Kỹ Thuật Viên</span>
+          </div>
+        </a>
+        <a href="schedules.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🕒</span>
+            <span class="sidebar-link-text">Phân Ca & Ngày Nghỉ</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Group 5: CHĂM SÓC KHÁCH HÀNG -->
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Chăm sóc khách hàng</div>
+        <a href="reviews.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">⭐</span>
+            <span class="sidebar-link-text">Kiểm Duyệt Đánh Giá</span>
+          </div>
+        </a>
+        <a href="chatbot.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🤖</span>
+            <span class="sidebar-link-text">Nhật Ký AI Chatbot</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Group 6: HỆ THỐNG -->
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Hệ thống</div>
+        <a href="activity-logs.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📝</span>
+            <span class="sidebar-link-text">Nhật Ký Hoạt Động</span>
+          </div>
+        </a>
+        <a href="../../index.html" class="sidebar-link" target="_blank">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌐</span>
+            <span class="sidebar-link-text">Xem Trang Khách Hàng</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="../customer/login.html" class="sidebar-link">
+        <div class="sidebar-link-content">
+          <span class="sidebar-link-icon">🚪</span>
+          <span class="sidebar-link-text">Đăng Xuất</span>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       2. ADMIN MAIN CONTAINER & TOPBAR
+       ========================================================================= -->
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-toggle" aria-label="Open mobile menu">☰</button>
+        <div class="topbar-breadcrumb">
+          <a href="dashboard.html">Admin</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Dashboard Vận Hành</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <!-- Quick Search -->
+        <div class="topbar-search-box">
+          <span class="topbar-search-icon">🔍</span>
+          <input type="text" placeholder="Tìm kiếm nhanh...">
+        </div>
+
+        <!-- Notification Bell -->
+        <button class="admin-notification-btn" title="Thông báo hệ thống">
+          🔔
+          <span class="notification-dot"></span>
+        </button>
+
+        <!-- Notification Popover -->
+        <div class="notification-popover">
+          <div class="popover-header">
+            <span>Thông Báo Mới (3)</span>
+            <button type="button" onclick="AdminApp.showToast('Đã đánh dấu đọc toàn bộ thông báo!', 'info')" style="background: none; border: none; cursor: pointer; font-size: 11px; color: var(--color-primary); font-weight: normal; padding: 0;">Đã đọc tất cả</button>
+          </div>
+          <div class="popover-body">
+            <a href="appointments.html" class="popover-item unread">
+              <div class="popover-item-title">Lịch hẹn mới cần duyệt</div>
+              <div class="popover-item-desc">Khách Nguyễn Thu Thủy đặt Massage Đá Nóng 14:30 hôm nay (#LMR-7721).</div>
+              <div class="popover-item-time">25 phút trước</div>
+            </a>
+            <a href="orders.html" class="popover-item unread">
+              <div class="popover-item-title">Đơn chuyển khoản VietQR mới</div>
+              <div class="popover-item-desc">Đơn #ORD-8825 (1.220.000 đ) cần đối soát sao kê ngân hàng.</div>
+              <div class="popover-item-time">1 giờ trước</div>
+            </a>
+            <a href="products.html" class="popover-item unread">
+              <div class="popover-item-title">Cảnh báo tồn kho thấp</div>
+              <div class="popover-item-desc">Tinh Dầu Vỏ Bưởi Hồng chỉ còn 2 chai trong kho.</div>
+              <div class="popover-item-time">2 giờ trước</div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Admin Profile -->
+        <div class="admin-user-profile">
+          <div class="admin-avatar">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=80" alt="Avatar Admin">
+          </div>
+          <div class="admin-user-info">
+            <span class="admin-user-name">Trần Gia Bảo</span>
+            <span class="admin-user-role">Quản Trị Viên</span>
+          </div>
+        </div>
+
+        <!-- User Popover -->
+        <div class="user-popover">
+          <a href="staff.html">👤 Quản Lý Nhân Sự</a>
+          <a href="activity-logs.html">📝 Nhật Ký Hoạt Động</a>
+          <hr>
+          <a href="../customer/login.html" style="color: var(--color-danger);">🚪 Đăng Xuất</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Body -->
+    <div class="admin-content">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 class="page-title">Trung Tâm Chỉ Huy Vận Hành</h1>
+          <p class="page-subtitle">Theo dõi hoạt động kinh doanh, lịch hẹn khách hàng và các tác vụ khẩn cấp trong ngày (09/11/2026).</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-outline btn-sm" onclick="location.reload()">🔄 Làm mới</button>
+          <a href="reports.html" class="btn btn-primary btn-sm">📊 Báo Cáo Chiến Lược</a>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards (FR-DASH-001) -->
+      <div class="stat-grid">
+        <!-- KPI 1: Doanh thu hôm nay (Tách Dịch vụ & Sản phẩm) -->
+        <div class="stat-card gold">
+          <div class="stat-header">
+            <span class="stat-title">Doanh Thu Hôm Nay</span>
+            <span class="stat-icon">💰</span>
+          </div>
+          <div class="stat-value" id="kpiTodayRevenue">6.560.000 đ</div>
+          <div class="stat-breakdown">
+            <div class="stat-breakdown-row">
+              <span>Dịch vụ Spa:</span>
+              <strong id="kpiServiceRevenue">4.070.000 đ</strong>
+            </div>
+            <div class="stat-breakdown-row">
+              <span>Mỹ phẩm & Kho:</span>
+              <strong id="kpiProductRevenue">2.490.000 đ</strong>
+            </div>
+          </div>
+          <div class="stat-trend trend-up">
+            <span>↑ 12.5%</span> so với cùng giờ hôm qua
+          </div>
+        </div>
+
+        <!-- KPI 2: Lịch hẹn chờ duyệt -->
+        <div class="stat-card amber">
+          <div class="stat-header">
+            <span class="stat-title">Lịch Hẹn Chờ Duyệt</span>
+            <span class="stat-icon">📅</span>
+          </div>
+          <div class="stat-value" id="kpiPendingAppts">3</div>
+          <p style="font-size: 12px; color: var(--color-text-muted); margin: 6px 0 0;">
+            2 ca hẹn trong hôm nay cần điều phối KTV và xác nhận khách.
+          </p>
+          <div class="stat-trend">
+            <a href="appointments.html" style="color: #B8860B; font-weight: 600; text-decoration: none;">Xem danh sách chờ &rarr;</a>
+          </div>
+        </div>
+
+        <!-- KPI 3: Đơn hàng mới chờ gói -->
+        <div class="stat-card info">
+          <div class="stat-header">
+            <span class="stat-title">Đơn Hàng Chờ Xử Lý</span>
+            <span class="stat-icon">📦</span>
+          </div>
+          <div class="stat-value" id="kpiPendingOrders">2</div>
+          <p style="font-size: 12px; color: var(--color-text-muted); margin: 6px 0 0;">
+            1 đơn VietQR cần duyệt thanh toán, 1 đơn COD chờ xuất kho.
+          </p>
+          <div class="stat-trend">
+            <a href="orders.html" style="color: #4A90E2; font-weight: 600; text-decoration: none;">Xử lý đơn ngay &rarr;</a>
+          </div>
+        </div>
+
+        <!-- KPI 4: Cảnh báo tồn kho thấp (<= 5) -->
+        <div class="stat-card danger">
+          <div class="stat-header">
+            <span class="stat-title">Tồn Kho Cảnh Báo (≤ 5)</span>
+            <span class="stat-icon">⚠️</span>
+          </div>
+          <div class="stat-value" id="kpiLowStock">2</div>
+          <p style="font-size: 12px; color: var(--color-text-muted); margin: 6px 0 0;">
+            Nước hoa hồng cổ Huế (3) và Tinh dầu bưởi hồng (2) sắp cạn kho.
+          </p>
+          <div class="stat-trend">
+            <a href="products.html" style="color: var(--color-danger); font-weight: 600; text-decoration: none;">Kiểm tra kho &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 14-Day Revenue Overview Chart (Pure CSS SVG / Bars) -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">Biểu Đồ Doanh Thu 14 Ngày Gần Nhất</h2>
+            <p style="font-size: 12px; color: var(--color-text-muted); margin: 0;">Doanh thu phân bổ minh bạch giữa Dịch vụ Trị liệu Spa và Mỹ phẩm bán lẻ</p>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item">
+              <span class="legend-dot service"></span>
+              <span>Dịch Vụ Spa</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot product"></span>
+              <span>Mỹ Phẩm Bán Lẻ</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pure CSS Bar Chart Container -->
+        <div class="css-bar-chart" id="dashboardRevenueChart">
+          <!-- Dynamically populated from AdminDemoData.revenue14Days -->
+        </div>
+      </div>
+
+      <!-- 2 Grids: Upcoming Appointments & Recent Orders -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl);" class="form-grid-2">
+        <!-- 5 Upcoming Appointments -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">5 Lịch Hẹn Sắp Diễn Ra</h3>
+            <a href="appointments.html" class="btn btn-outline btn-sm">Xem Tất Cả &rarr;</a>
+          </div>
+          <div class="admin-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Mã Hẹn</th>
+                  <th>Khách Hàng</th>
+                  <th>Dịch Vụ & KTV</th>
+                  <th>Giờ Hẹn</th>
+                  <th>Trạng Thái</th>
+                  <th>Thao Tác</th>
+                </tr>
+              </thead>
+              <tbody id="upcomingApptsBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5 Recent Orders -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">5 Đơn Hàng Mới Nhất</h3>
+            <a href="orders.html" class="btn btn-outline btn-sm">Xem Tất Cả &rarr;</a>
+          </div>
+          <div class="admin-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Mã Đơn</th>
+                  <th>Khách Hàng</th>
+                  <th>Tổng Tiền</th>
+                  <th>Thanh Toán</th>
+                  <th>Trạng Thái</th>
+                  <th>Thao Tác</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrdersBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/admin-demo-data.js"></script>
+  <script src="../../assets/js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const data = window.AdminDemoData;
+      if (!data) return;
+
+      // 1. Render KPI
+      const kpis = data.getKPIs();
+      document.getElementById('kpiTodayRevenue').innerText = data.formatVND(kpis.today.total);
+      document.getElementById('kpiServiceRevenue').innerText = data.formatVND(kpis.today.service);
+      document.getElementById('kpiProductRevenue').innerText = data.formatVND(kpis.today.product);
+      document.getElementById('kpiPendingAppts').innerText = kpis.pendingAppointments;
+      document.getElementById('kpiPendingOrders').innerText = kpis.pendingOrders;
+      document.getElementById('kpiLowStock').innerText = kpis.lowStockProducts;
+
+      // 2. Render 14-day Chart
+      const chartContainer = document.getElementById('dashboardRevenueChart');
+      if (chartContainer) {
+        chartContainer.innerHTML = '';
+        const maxVal = 10000000; // 10 mil max height
+        data.revenue14Days.forEach(item => {
+          const sHeight = Math.min(100, Math.round((item.serviceRevenue / maxVal) * 190));
+          const pHeight = Math.min(100, Math.round((item.productRevenue / maxVal) * 190));
+          
+          const barGroup = document.createElement('div');
+          barGroup.className = 'chart-bar-group';
+          barGroup.innerHTML = `
+            <div class="chart-tooltip">
+              <strong>${item.date}</strong><br>
+              Dịch vụ: ${data.formatVND(item.serviceRevenue)}<br>
+              Sản phẩm: ${data.formatVND(item.productRevenue)}<br>
+              Tổng: ${data.formatVND(item.total)}
+            </div>
+            <div class="chart-bar service" style="height: ${sHeight}px;" title="Dịch vụ: ${data.formatVND(item.serviceRevenue)}"></div>
+            <div class="chart-bar product" style="height: ${pHeight}px;" title="Sản phẩm: ${data.formatVND(item.productRevenue)}"></div>
+            <span class="chart-label">${item.date}</span>
+          `;
+          chartContainer.appendChild(barGroup);
+        });
+      }
+
+      // 3. Render 5 Upcoming Appointments
+      const apptsBody = document.getElementById('upcomingApptsBody');
+      if (apptsBody) {
+        const top5Appts = data.appointments.slice(0, 5);
+        apptsBody.innerHTML = top5Appts.map(apt => `
+          <tr>
+            <td><strong>${apt.code}</strong></td>
+            <td>
+              <div style="font-weight: 600;">${apt.customerName}</div>
+              <div style="font-size: 11.5px; color: var(--color-text-muted);">${apt.customerPhone}</div>
+            </td>
+            <td>
+              <div style="font-size: 12px; font-weight: 500;">${apt.serviceName}</div>
+              <div style="font-size: 11.5px; color: var(--color-primary);">${apt.staffName}</div>
+            </td>
+            <td>
+              <div style="font-weight: 600;">${apt.time}</div>
+              <div style="font-size: 11px; color: var(--color-text-muted);">${apt.date}</div>
+            </td>
+            <td>
+              <span class="admin-badge badge-${apt.status}">
+                ${apt.status === 'pending' ? 'Chờ duyệt' : apt.status === 'confirmed' ? 'Đã duyệt' : apt.status === 'in_progress' ? 'Đang phục vụ' : apt.status === 'completed' ? 'Hoàn thành' : apt.status === 'no_show' ? 'Vắng mặt' : 'Đã hủy'}
+              </span>
+            </td>
+            <td>
+              <div class="admin-actions">
+                <a href="appointment-detail.html?id=${apt.id}" class="admin-btn-icon" title="Chi tiết ca">👁️</a>
+                ${apt.status === 'pending' ? `<button class="admin-btn-icon" style="color: var(--color-success);" title="Duyệt nhanh" onclick="quickApproveAppt(${apt.id})">✓</button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // 4. Render 5 Recent Orders
+      const ordersBody = document.getElementById('recentOrdersBody');
+      if (ordersBody) {
+        const top5Orders = data.orders.slice(0, 5);
+        ordersBody.innerHTML = top5Orders.map(ord => `
+          <tr>
+            <td><strong>${ord.code}</strong></td>
+            <td>
+              <div style="font-weight: 600;">${ord.customerName}</div>
+              <div style="font-size: 11px; color: var(--color-text-muted);">${ord.createdAt}</div>
+            </td>
+            <td><strong>${data.formatVND(ord.total)}</strong></td>
+            <td>
+              <span class="admin-badge badge-${ord.paymentStatus}">
+                ${ord.paymentStatus === 'paid' ? 'Đã thanh toán' : 'Chưa thu tiền'}
+              </span>
+            </td>
+            <td>
+              <span class="admin-badge badge-${ord.status}">
+                ${ord.status === 'pending' ? 'Chờ xử lý' : ord.status === 'confirmed' ? 'Đã xác nhận' : ord.status === 'processing' ? 'Đang đóng gói' : ord.status === 'shipping' ? 'Đang giao' : ord.status === 'delivered' ? 'Đã nhận' : 'Đã hủy'}
+              </span>
+            </td>
+            <td>
+              <div class="admin-actions">
+                <a href="order-detail.html?id=${ord.id}" class="admin-btn-icon" title="Chi tiết đơn">👁️</a>
+                ${ord.paymentMethod === 'bank_transfer' && ord.paymentStatus === 'unpaid' ? `
+                  <button class="admin-btn-icon" style="color: #2D6A4F;" title="Duyệt chuyển khoản" onclick="quickVerifyBank(${ord.id})">💳</button>
+                ` : ''}
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+    });
+
+    function quickApproveAppt(id) {
+      AdminApp.confirmDialog({
+        title: 'Phê duyệt lịch hẹn',
+        message: 'Bạn có chắc chắn muốn duyệt lịch hẹn này sang trạng thái ĐÃ XÁC NHẬN (confirmed)?',
+        confirmText: 'Phê duyệt',
+        confirmClass: 'btn-primary',
+        onConfirm: () => {
+          AdminApp.showToast(`Đã duyệt thành công lịch hẹn #${id}. Thông báo đã gửi tới khách và KTV!`, 'success');
+          setTimeout(() => location.reload(), 1000);
+        }
+      });
+    }
+
+    function quickVerifyBank(id) {
+      AdminApp.confirmDialog({
+        title: 'Duyệt chuyển khoản VietQR',
+        message: 'Bạn đã đối soát sao kê ngân hàng và xác nhận tiền đã vào tài khoản Spa LUMIÈRE?',
+        confirmText: 'Xác nhận đã nhận tiền',
+        confirmClass: 'btn-primary',
+        onConfirm: () => {
+          AdminApp.showToast(`Đơn hàng #${id} đã được chuyển sang ĐÃ THANH TOÁN và ĐÃ XÁC NHẬN!`, 'success');
+          setTimeout(() => location.reload(), 1000);
+        }
+      });
+    }
+  </script>
+</body>
+</html>

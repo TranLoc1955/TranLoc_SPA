@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phân Ca Làm Việc & Lịch Nghỉ Spa — LUMIÈRE SPA</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Foundation & Admin Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-brand">
+        <span class="sidebar-brand-text">LUMIÈRE</span>
+        <span class="sidebar-brand-badge">ADMIN</span>
+      </a>
+      <button class="sidebar-toggle-btn" title="Thu gọn menu" aria-label="Toggle Sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-menu">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Tổng quan</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📊</span>
+            <span class="sidebar-link-text">Dashboard Vận Hành</span>
+          </div>
+        </a>
+        <a href="reports.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📈</span>
+            <span class="sidebar-link-text">Báo Cáo Doanh Thu</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý kinh doanh</div>
+        <a href="products.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌿</span>
+            <span class="sidebar-link-text">Sản Phẩm & Kho</span>
+          </div>
+          <span class="sidebar-badge">2</span>
+        </a>
+        <a href="categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📁</span>
+            <span class="sidebar-link-text">Danh Mục SP & DV</span>
+          </div>
+        </a>
+        <a href="orders.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📦</span>
+            <span class="sidebar-link-text">Quản Lý Đơn Hàng</span>
+          </div>
+          <span class="sidebar-badge sidebar-badge-amber">2</span>
+        </a>
+        <a href="vouchers.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🎟️</span>
+            <span class="sidebar-link-text">Mã Ưu Đãi (Voucher)</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý dịch vụ</div>
+        <a href="services.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">✨</span>
+            <span class="sidebar-link-text">Menu Dịch Vụ Spa</span>
+          </div>
+        </a>
+        <a href="service-categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📂</span>
+            <span class="sidebar-link-text">Danh Mục Dịch Vụ</span>
+          </div>
+        </a>
+        <a href="appointments.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📅</span>
+            <span class="sidebar-link-text">Lịch Hẹn & Điều Phối</span>
+          </div>
+          <span class="sidebar-badge">3</span>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý nhân sự</div>
+        <a href="staff.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">👩‍⚕️</span>
+            <span class="sidebar-link-text">Đội Ngũ Kỹ Thuật Viên</span>
+          </div>
+        </a>
+        <a href="schedules.html" class="sidebar-link active">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🕒</span>
+            <span class="sidebar-link-text">Phân Ca & Ngày Nghỉ</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Chăm sóc khách hàng</div>
+        <a href="reviews.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">⭐</span>
+            <span class="sidebar-link-text">Kiểm Duyệt Đánh Giá</span>
+          </div>
+        </a>
+        <a href="chatbot.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🤖</span>
+            <span class="sidebar-link-text">Nhật Ký AI Chatbot</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Hệ thống</div>
+        <a href="activity-logs.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📝</span>
+            <span class="sidebar-link-text">Nhật Ký Hoạt Động</span>
+          </div>
+        </a>
+        <a href="../../index.html" class="sidebar-link" target="_blank">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌐</span>
+            <span class="sidebar-link-text">Xem Trang Khách Hàng</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="../customer/login.html" class="sidebar-link">
+        <div class="sidebar-link-content">
+          <span class="sidebar-link-icon">🚪</span>
+          <span class="sidebar-link-text">Đăng Xuất</span>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-toggle" aria-label="Open mobile menu">☰</button>
+        <div class="topbar-breadcrumb">
+          <a href="dashboard.html">Admin</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Phân Ca & Lịch Nghỉ Spa</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="admin-notification-btn" title="Thông báo hệ thống">
+          🔔<span class="notification-dot"></span>
+        </button>
+        <div class="admin-user-profile">
+          <div class="admin-avatar">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=80" alt="Avatar Admin">
+          </div>
+          <div class="admin-user-info">
+            <span class="admin-user-name">Trần Gia Bảo</span>
+            <span class="admin-user-role">Quản Trị Viên</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 class="page-title">Bảng Phân Ca Làm Việc & Ngày Nghỉ Spa (FR-SCH-001)</h1>
+          <p class="page-subtitle">Quản lý ma trận phân ca hàng tuần cho kỹ thuật viên, phê duyệt ngày nghỉ phép và chốt ngày nghỉ lễ toàn Spa.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-outline btn-sm" onclick="openHolidayModal()">🚫 Đặt Ngày Nghỉ Lễ Spa</button>
+          <button class="btn btn-primary btn-sm" onclick="openEditShiftModal()">+ Đổi Ca Làm Việc</button>
+        </div>
+      </div>
+
+      <!-- Week Controller Card -->
+      <div class="admin-card" style="margin-bottom: var(--space-xl);">
+        <div style="padding: var(--space-md) var(--space-lg); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-md);">
+          <div style="display: flex; align-items: center; gap: var(--space-md);">
+            <button class="page-btn" onclick="AdminApp.showToast('Đã tải ca trực tuần trước (Tuần 44)!', 'info')">&larr; Tuần Trước</button>
+            <strong style="font-family: var(--font-serif); font-size: 1.2rem; color: var(--color-primary-dark);">
+              Tuần 45 (09/11/2026 — 15/11/2026)
+            </strong>
+            <button class="page-btn" onclick="AdminApp.showToast('Đã tải ca trực tuần kế tiếp (Tuần 46)!', 'info')">Tuần Kế Tiếp &rarr;</button>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-lg); font-size: 12px;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span style="width: 12px; height: 12px; background: #F0F4F0; border-left: 3px solid var(--color-primary); display: inline-block;"></span>
+              <span>Ca Trong Ngày (Đang trực)</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span style="width: 12px; height: 12px; background: #F3F4F6; border-left: 3px solid #9CA3AF; display: inline-block;"></span>
+              <span>Nghỉ Phép Tuần (Day Off)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Shift Matrix Grid -->
+      <div class="schedule-matrix-container">
+        <table class="schedule-matrix">
+          <thead>
+            <tr>
+              <th style="width: 200px;">Kỹ Thuật Viên</th>
+              <th>Thứ 2<br><small style="font-weight: normal; color: var(--color-text-muted);">09/11 (Hôm nay)</small></th>
+              <th>Thứ 3<br><small style="font-weight: normal; color: var(--color-text-muted);">10/11</small></th>
+              <th>Thứ 4<br><small style="font-weight: normal; color: var(--color-text-muted);">11/11</small></th>
+              <th>Thứ 5<br><small style="font-weight: normal; color: var(--color-text-muted);">12/11</small></th>
+              <th>Thứ 6<br><small style="font-weight: normal; color: var(--color-text-muted);">13/11</small></th>
+              <th>Thứ 7<br><small style="font-weight: normal; color: var(--color-text-muted);">14/11</small></th>
+              <th>Chủ Nhật<br><small style="font-weight: normal; color: var(--color-text-muted);">15/11</small></th>
+            </tr>
+          </thead>
+          <tbody id="scheduleMatrixBody">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Edit Shift Modal -->
+  <div class="admin-modal-backdrop" id="shiftModal">
+    <div class="admin-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Cập Nhật Ca Làm Việc Cho KTV</h3>
+        <button class="modal-close-btn" data-close-modal="shiftModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="shiftForm" onsubmit="handleShiftSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Chọn Kỹ thuật viên <span class="req">*</span></label>
+            <select id="shiftStaffSelect" class="form-select" required>
+              <option value="1">Nguyễn Mai Phương</option>
+              <option value="2">Trần Thu Hà</option>
+              <option value="3">Lê Mỹ Linh</option>
+              <option value="4">Phạm Hoàng Nam</option>
+              <option value="5">Đỗ Lan Anh</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Chọn Ngày trong tuần <span class="req">*</span></label>
+            <select id="shiftDaySelect" class="form-select" required>
+              <option value="0">Thứ 2 (09/11/2026)</option>
+              <option value="1">Thứ 3 (10/11/2026)</option>
+              <option value="2">Thứ 4 (11/11/2026)</option>
+              <option value="3">Thứ 5 (12/11/2026)</option>
+              <option value="4">Thứ 6 (13/11/2026)</option>
+              <option value="5">Thứ 7 (14/11/2026)</option>
+              <option value="6">Chủ Nhật (15/11/2026)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phân ca trực <span class="req">*</span></label>
+            <select id="shiftTypeSelect" class="form-select">
+              <option value="Ca Sáng (08:30 - 14:30)">Ca Sáng (08:30 - 14:30)</option>
+              <option value="Ca Chiều (14:30 - 20:30)">Ca Chiều (14:30 - 20:30)</option>
+              <option value="Cả Ngày (08:30 - 17:30)">Cả Ngày Sớm (08:30 - 17:30)</option>
+              <option value="Cả Ngày (11:30 - 20:30)">Cả Ngày Muộn (11:30 - 20:30)</option>
+              <option value="Nghỉ Phép Tuần (Day Off)">Nghỉ Phép Tuần (Day Off)</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="shiftModal">Đóng</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('shiftForm').requestSubmit()">Lưu Ca Trực</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spa Holiday Modal -->
+  <div class="admin-modal-backdrop" id="holidayModal">
+    <div class="admin-modal" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Đặt Ngày Nghỉ Lễ Toàn Spa</h3>
+        <button class="modal-close-btn" data-close-modal="holidayModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Chọn ngày Spa tạm ngưng hoạt động:</label>
+          <input type="date" id="holidayDateInput" class="form-input" value="2026-12-25">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Lý do đóng cửa:</label>
+          <input type="text" id="holidayReason" class="form-input" placeholder="Ví dụ: Nghỉ Tết Dương Lịch / Bảo trì bồn sục">
+        </div>
+        <div style="background: #FEE2E2; padding: 10px; border-radius: 4px; font-size: 12px; color: #991B1B;">
+          ⚠️ CẢNH BÁO: Khi đánh dấu ngày đóng cửa, hệ thống Đặt lịch trên Website sẽ tự động khóa toàn bộ slot trong ngày này đối với khách hàng.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline btn-sm" data-close-modal="holidayModal">Hủy</button>
+        <button class="btn btn-danger btn-sm" onclick="saveSpaHoliday()">Khóa Ngày Này</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/admin-demo-data.js"></script>
+  <script src="../../assets/js/admin.js"></script>
+  <script>
+    let schedulesData = [];
+
+    document.addEventListener('DOMContentLoaded', function () {
+      schedulesData = JSON.parse(JSON.stringify(window.AdminDemoData.schedules));
+      renderMatrix();
+    });
+
+    function renderMatrix() {
+      const tbody = document.getElementById('scheduleMatrixBody');
+      const staffList = window.AdminDemoData.staff;
+
+      tbody.innerHTML = schedulesData.map(sch => {
+        const staffObj = staffList.find(s => s.id === sch.staffId);
+        return `
+          <tr>
+            <td class="schedule-therapist-cell">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <img src="${staffObj ? staffObj.avatar : ''}" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;" alt="${sch.staffName}">
+                <div>
+                  <strong style="color: var(--color-primary-dark); font-size: 13.5px; display: block;">${sch.staffName}</strong>
+                  <span style="font-size: 11px; color: var(--color-text-muted);">${staffObj ? staffObj.code : ''}</span>
+                </div>
+              </div>
+            </td>
+            ${sch.weekDays.map((wd, dayIdx) => `
+              <td>
+                <span class="schedule-shift-pill ${wd.isOff ? 'off' : ''}">
+                  ${wd.shift}
+                </span>
+                ${!wd.isOff ? `<div style="font-size: 11px; color: var(--color-primary); font-weight: 600;">📅 ${wd.appointmentsCount} ca hẹn</div>` : ''}
+                <button style="border: none; background: none; color: #6B7280; font-size: 11px; cursor: pointer; padding: 2px 0; text-decoration: underline;" onclick="quickEditShift(${sch.staffId}, ${dayIdx})">
+                  Đổi ca
+                </button>
+              </td>
+            `).join('')}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openEditShiftModal() {
+      AdminApp.openModal('shiftModal');
+    }
+
+    function quickEditShift(staffId, dayIdx) {
+      document.getElementById('shiftStaffSelect').value = staffId;
+      document.getElementById('shiftDaySelect').value = dayIdx;
+      AdminApp.openModal('shiftModal');
+    }
+
+    function handleShiftSubmit(e) {
+      e.preventDefault();
+      const staffId = parseInt(document.getElementById('shiftStaffSelect').value, 10);
+      const dayIdx = parseInt(document.getElementById('shiftDaySelect').value, 10);
+      const shiftType = document.getElementById('shiftTypeSelect').value;
+      const isOff = shiftType.includes('Nghỉ Phép');
+
+      const sch = schedulesData.find(s => s.staffId === staffId);
+      if (sch && sch.weekDays[dayIdx]) {
+        sch.weekDays[dayIdx].shift = shiftType;
+        sch.weekDays[dayIdx].isOff = isOff;
+        AdminApp.showToast(`Đã cập nhật ca trực cho ${sch.staffName} vào ${sch.weekDays[dayIdx].day}!`, 'success');
+      }
+
+      AdminApp.closeModal('shiftModal');
+      renderMatrix();
+    }
+
+    function openHolidayModal() {
+      AdminApp.openModal('holidayModal');
+    }
+
+    function saveSpaHoliday() {
+      const date = document.getElementById('holidayDateInput').value;
+      const reason = document.getElementById('holidayReason').value || 'Nghỉ lễ toàn cơ sở';
+      AdminApp.showToast(`Đã thiết lập Spa đóng cửa ngày ${date} (${reason})! Toàn bộ lịch đặt trực tuyến ngày này đã bị khóa.`, 'warning');
+      AdminApp.closeModal('holidayModal');
+    }
+  </script>
+</body>
+</html>

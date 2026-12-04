@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhật Ký Hoạt Động & Kiểm Toán (Audit Logs) — LUMIÈRE SPA</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Foundation & Admin Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-brand">
+        <span class="sidebar-brand-text">LUMIÈRE</span>
+        <span class="sidebar-brand-badge">ADMIN</span>
+      </a>
+      <button class="sidebar-toggle-btn" title="Thu gọn menu" aria-label="Toggle Sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-menu">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Tổng quan</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📊</span>
+            <span class="sidebar-link-text">Dashboard Vận Hành</span>
+          </div>
+        </a>
+        <a href="reports.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📈</span>
+            <span class="sidebar-link-text">Báo Cáo Doanh Thu</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý kinh doanh</div>
+        <a href="products.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌿</span>
+            <span class="sidebar-link-text">Sản Phẩm & Kho</span>
+          </div>
+          <span class="sidebar-badge">2</span>
+        </a>
+        <a href="categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📁</span>
+            <span class="sidebar-link-text">Danh Mục SP & DV</span>
+          </div>
+        </a>
+        <a href="orders.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📦</span>
+            <span class="sidebar-link-text">Quản Lý Đơn Hàng</span>
+          </div>
+          <span class="sidebar-badge sidebar-badge-amber">2</span>
+        </a>
+        <a href="vouchers.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🎟️</span>
+            <span class="sidebar-link-text">Mã Ưu Đãi (Voucher)</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý dịch vụ</div>
+        <a href="services.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">✨</span>
+            <span class="sidebar-link-text">Menu Dịch Vụ Spa</span>
+          </div>
+        </a>
+        <a href="service-categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📂</span>
+            <span class="sidebar-link-text">Danh Mục Dịch Vụ</span>
+          </div>
+        </a>
+        <a href="appointments.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📅</span>
+            <span class="sidebar-link-text">Lịch Hẹn & Điều Phối</span>
+          </div>
+          <span class="sidebar-badge">3</span>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý nhân sự</div>
+        <a href="staff.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">👩‍⚕️</span>
+            <span class="sidebar-link-text">Đội Ngũ Kỹ Thuật Viên</span>
+          </div>
+        </a>
+        <a href="schedules.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🕒</span>
+            <span class="sidebar-link-text">Phân Ca & Ngày Nghỉ</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Chăm sóc khách hàng</div>
+        <a href="reviews.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">⭐</span>
+            <span class="sidebar-link-text">Kiểm Duyệt Đánh Giá</span>
+          </div>
+        </a>
+        <a href="chatbot.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🤖</span>
+            <span class="sidebar-link-text">Nhật Ký AI Chatbot</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Hệ thống</div>
+        <a href="activity-logs.html" class="sidebar-link active">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📝</span>
+            <span class="sidebar-link-text">Nhật Ký Hoạt Động</span>
+          </div>
+        </a>
+        <a href="../../index.html" class="sidebar-link" target="_blank">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌐</span>
+            <span class="sidebar-link-text">Xem Trang Khách Hàng</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="../customer/login.html" class="sidebar-link">
+        <div class="sidebar-link-content">
+          <span class="sidebar-link-icon">🚪</span>
+          <span class="sidebar-link-text">Đăng Xuất</span>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-toggle" aria-label="Open mobile menu">☰</button>
+        <div class="topbar-breadcrumb">
+          <a href="dashboard.html">Admin</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Nhật Ký Hoạt Động</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="admin-notification-btn" title="Thông báo hệ thống">
+          🔔<span class="notification-dot"></span>
+        </button>
+        <div class="admin-user-profile">
+          <div class="admin-avatar">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=80" alt="Avatar Admin">
+          </div>
+          <div class="admin-user-info">
+            <span class="admin-user-name">Trần Gia Bảo</span>
+            <span class="admin-user-role">Quản Trị Viên</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 class="page-title">Nhật Ký Hoạt Động & Vết Kiểm Toán (FR-LOG-001)</h1>
+          <p class="page-subtitle">Ghi vết thời gian thực mọi thao tác nhạy cảm trên hệ thống: duyệt đơn, đổi lịch hẹn, duyệt thanh toán và phân quyền.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-outline btn-sm" onclick="AdminApp.showToast('Đang kết xuất tệp Lumiere_Audit_Logs.csv...', 'info')">📥 Xuất File Kiểm Toán</button>
+        </div>
+      </div>
+
+      <!-- Logs Table Card -->
+      <div class="admin-card">
+        <div class="table-toolbar">
+          <div class="toolbar-search">
+            <span class="toolbar-search-icon">🔍</span>
+            <input type="text" id="logSearchInput" placeholder="Tìm theo thao tác, mã đối tượng, mô tả..." oninput="filterLogs()">
+          </div>
+
+          <div class="toolbar-filters">
+            <select id="logActionFilter" class="admin-select" onchange="filterLogs()">
+              <option value="all">Mọi loại hành động</option>
+              <option value="MARK_NO_SHOW">Đánh dấu No-Show</option>
+              <option value="CONFIRM_PAYMENT">Duyệt thanh toán VietQR</option>
+              <option value="APPROVE_APPOINTMENT">Duyệt lịch hẹn</option>
+              <option value="REASSIGN_THERAPIST">Điều phối chuyên viên</option>
+              <option value="UPDATE_STOCK">Điều chỉnh tồn kho</option>
+              <option value="MODERATE_REVIEW">Kiểm duyệt đánh giá</option>
+              <option value="CREATE_VOUCHER">Khởi tạo khuyến mãi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Thời Gian</th>
+                <th>Người Thực Hiện</th>
+                <th>Mã Hành Động</th>
+                <th>Đối Tượng</th>
+                <th>Chi Tiết Thao Tác</th>
+                <th>Địa Chỉ IP</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/admin-demo-data.js"></script>
+  <script src="../../assets/js/admin.js"></script>
+  <script>
+    let logsList = [];
+
+    document.addEventListener('DOMContentLoaded', function () {
+      logsList = [...window.AdminDemoData.activityLogs];
+      renderLogs(logsList);
+    });
+
+    function renderLogs(items) {
+      const tbody = document.getElementById('logsTableBody');
+      if (!items || items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 40px; color: var(--color-text-muted);">Không tìm thấy nhật ký nào khớp bộ lọc.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = items.map(l => {
+        const badgeColors = {
+          'MARK_NO_SHOW': 'badge-no_show',
+          'CONFIRM_PAYMENT': 'badge-completed',
+          'APPROVE_APPOINTMENT': 'badge-confirmed',
+          'REASSIGN_THERAPIST': 'badge-in_progress',
+          'UPDATE_STOCK': 'badge-low-stock',
+          'MODERATE_REVIEW': 'badge-cancelled',
+          'CREATE_VOUCHER': 'badge-confirmed',
+          'UPDATE_SCHEDULE': 'badge-active'
+        };
+
+        return `
+          <tr>
+            <td>
+              <div style="font-weight: 600; font-family: monospace; font-size: 12px;">${l.timestamp.split(' ')[1]}</div>
+              <div style="font-size: 11px; color: var(--color-text-muted);">${l.timestamp.split(' ')[0]}</div>
+            </td>
+            <td>
+              <strong style="color: var(--color-primary-dark); font-size: 13.5px;">${l.userName}</strong>
+              <div style="font-size: 10.5px; color: var(--color-accent-gold); font-weight: 700; text-transform: uppercase;">${l.userRole}</div>
+            </td>
+            <td>
+              <span class="admin-badge ${badgeColors[l.action] || 'badge-pending'}">
+                ${l.action}
+              </span>
+            </td>
+            <td>
+              <strong style="color: var(--color-primary); font-size: 13px;">${l.entity}</strong>
+            </td>
+            <td>
+              <div style="font-size: 12.5px; line-height: 1.4; color: var(--color-text-main); max-width: 380px;">
+                ${l.description}
+              </div>
+            </td>
+            <td>
+              <code style="font-size: 11.5px; color: #6B7280; background: #F3F4F6; padding: 2px 6px; border-radius: 3px;">
+                ${l.ipAddress}
+              </code>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterLogs() {
+      const q = document.getElementById('logSearchInput').value.toLowerCase().trim();
+      const action = document.getElementById('logActionFilter').value;
+
+      const filtered = logsList.filter(l => {
+        const matchQ = l.action.toLowerCase().includes(q) || l.entity.toLowerCase().includes(q) || l.description.toLowerCase().includes(q) || l.userName.toLowerCase().includes(q);
+        const matchAction = action === 'all' || l.action === action;
+        return matchQ && matchAction;
+      });
+
+      renderLogs(filtered);
+    }
+  </script>
+</body>
+</html>

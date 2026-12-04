@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt Lịch Trải Nghiệm Liệu Trình — LUMIÈRE SPA</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/customer.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body>
+
+  <!-- Customer Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <button class="hamburger-btn" aria-label="Mở menu di động">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <a href="../../index.html" class="brand-logo">
+        <span class="monogram">✧</span> LUMIÈRE SPA
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html" class="nav-link">Trang Chủ</a>
+        <a href="services.html" class="nav-link">Dịch Vụ Spa</a>
+        <a href="products.html" class="nav-link">Sản Phẩm</a>
+        <a href="about.html" class="nav-link">Về Chúng Tôi</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cart.html" class="action-btn" aria-label="Giỏ hàng">
+          <i data-lucide="shopping-bag"></i>
+          <span class="cart-badge">0</span>
+        </a>
+        <a href="profile.html" class="action-btn" aria-label="Tài khoản cá nhân">
+          <i data-lucide="user"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer-backdrop"></div>
+  <aside class="mobile-drawer">
+    <div class="drawer-header">
+      <span class="brand-logo"><span class="monogram">✧</span> LUMIÈRE</span>
+      <button class="drawer-close-btn action-btn" aria-label="Đóng menu">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="../../index.html" class="drawer-link">Trang Chủ</a>
+      <a href="services.html" class="drawer-link">Dịch Vụ Spa</a>
+      <a href="products.html" class="drawer-link">Sản Phẩm</a>
+      <a href="about.html" class="drawer-link">Về Chúng Tôi</a>
+      <a href="cart.html" class="drawer-link">Giỏ Hàng</a>
+      <a href="orders.html" class="drawer-link">Đơn Hàng Của Tôi</a>
+      <a href="appointments.html" class="drawer-link">Lịch Hẹn Của Tôi</a>
+      <a href="profile.html" class="drawer-link">Hồ Sơ Cá Nhân</a>
+    </nav>
+  </aside>
+
+  <!-- Breadcrumb -->
+  <div style="background-color: var(--color-bg-secondary); padding: var(--space-md) 0;">
+    <div class="container">
+      <nav class="breadcrumb">
+        <span class="breadcrumb-item"><a href="../../index.html">Trang chủ</a></span>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-item"><a href="services.html">Dịch vụ Spa</a></span>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-item active">Đặt lịch trực tuyến</span>
+      </nav>
+      <h1 style="font-size: 2.25rem; margin-bottom: 2px;">Đặt Lịch Trải Nghiệm Liệu Trình</h1>
+      <p style="color: var(--color-text-muted); font-size: 14px; margin-bottom: 0;">
+        Quy trình đặt lịch thông minh 6 bước &bull; Đảm bảo tiêu chuẩn phục vụ chu đáo độc bản
+      </p>
+    </div>
+  </div>
+
+  <main id="booking-wizard-root" class="container section">
+
+    <!-- 6-Step Visual Progress Bar -->
+    <div class="booking-progress-container">
+      <div class="booking-progress-track">
+        <div id="booking-progress-fill" class="booking-progress-fill"></div>
+      </div>
+      <div class="booking-progress-steps">
+        <button type="button" class="booking-step-btn active" data-step="1">
+          <div class="booking-step-circle">1</div>
+          <span class="booking-step-label">1. Dịch Vụ</span>
+        </button>
+        <button type="button" class="booking-step-btn" data-step="2" disabled>
+          <div class="booking-step-circle">2</div>
+          <span class="booking-step-label">2. Chuyên Viên</span>
+        </button>
+        <button type="button" class="booking-step-btn" data-step="3" disabled>
+          <div class="booking-step-circle">3</div>
+          <span class="booking-step-label">3. Ngày & Giờ</span>
+        </button>
+        <button type="button" class="booking-step-btn" data-step="4" disabled>
+          <div class="booking-step-circle">4</div>
+          <span class="booking-step-label">4. Thông Tin</span>
+        </button>
+        <button type="button" class="booking-step-btn" data-step="5" disabled>
+          <div class="booking-step-circle">5</div>
+          <span class="booking-step-label">5. Xác Nhận</span>
+        </button>
+        <button type="button" class="booking-step-btn" data-step="6" disabled>
+          <div class="booking-step-circle">6</div>
+          <span class="booking-step-label">6. Hoàn Tất</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Wizard Two-Column Layout -->
+    <div class="booking-layout">
+
+      <!-- LEFT COLUMN: Active Step Pane -->
+      <div class="booking-main-content">
+
+        <!-- ===================================================================
+             BƯỚC 1: SELECT SERVICES
+             =================================================================== -->
+        <section id="booking-step-1" class="booking-step-pane">
+          <div style="margin-bottom: var(--space-lg);">
+            <h2 style="font-family: var(--font-serif); font-size: 1.75rem; margin-bottom: var(--space-xs);">
+              Bước 1: Lựa Chọn Dịch Vụ Liệu Trình
+            </h2>
+            <p style="color: var(--color-text-muted); font-size: 14.5px;">
+              Quý khách có thể chọn <strong>một hoặc nhiều dịch vụ</strong> kết hợp. Hệ thống sẽ tự động tổng hợp thời lượng và cộng 15 phút thời gian đệm phục hồi.
+            </p>
+          </div>
+
+          <!-- Filter Pills & Search Input -->
+          <div style="display: flex; gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-xl); align-items: center;">
+            <div class="bk-service-filter-pills" style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+              <button type="button" class="pill-btn active" data-filter="all">Tất Cả</button>
+              <button type="button" class="pill-btn" data-filter="body-massage">Massage Trị Liệu</button>
+              <button type="button" class="pill-btn" data-filter="facial-care">Chăm Sóc Da Mặt</button>
+              <button type="button" class="pill-btn" data-filter="body-care">Chăm Sóc Cơ Thể</button>
+              <button type="button" class="pill-btn" data-filter="wellness">Dưỡng Sinh Thảo Mộc</button>
+            </div>
+            <div style="flex: 1; min-width: 220px;">
+              <input type="text" id="bk-service-search" class="form-input" placeholder="Tìm tên liệu trình hoặc công dụng...">
+            </div>
+          </div>
+
+          <!-- Services List -->
+          <div id="bk-services-list">
+            <!-- Rendered dynamically by Lumiere.BookingController -->
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             BƯỚC 2: SELECT EMPLOYEE
+             =================================================================== -->
+        <section id="booking-step-2" class="booking-step-pane" style="display: none;">
+          <div style="margin-bottom: var(--space-lg);">
+            <h2 style="font-family: var(--font-serif); font-size: 1.75rem; margin-bottom: var(--space-xs);">
+              Bước 2: Lựa Chọn Chuyên Viên Phục Vụ
+            </h2>
+            <p style="color: var(--color-text-muted); font-size: 14.5px;">
+              Chọn kỹ thuật viên bạn yêu thích hoặc để hệ thống tự động sắp xếp chuyên viên tay nghề cao và sẵn sàng nhất.
+            </p>
+          </div>
+
+          <!-- Employee List -->
+          <div id="bk-employee-list">
+            <!-- Rendered dynamically by Lumiere.BookingController -->
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             BƯỚC 3: SELECT DATE & TIME
+             =================================================================== -->
+        <section id="booking-step-3" class="booking-step-pane" style="display: none;">
+          <div style="margin-bottom: var(--space-lg);">
+            <h2 style="font-family: var(--font-serif); font-size: 1.75rem; margin-bottom: var(--space-xs);">
+              Bước 3: Chọn Ngày & Khung Giờ Trải Nghiệm
+            </h2>
+            <p style="color: var(--color-text-muted); font-size: 14.5px;">
+              Giờ mở cửa phục vụ: <strong>08:30 – 20:30</strong> hàng ngày. Vui lòng chọn ngày trước để xem các khung giờ còn trống.
+            </p>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1.15fr; gap: var(--space-xl); align-items: start;">
+            
+            <!-- Calendar Widget -->
+            <div>
+              <div class="calendar-widget">
+                <div class="calendar-header">
+                  <h3 id="bk-calendar-month-title" class="calendar-month-title">Tháng 11 Năm 2026</h3>
+                  <div style="display: flex; gap: var(--space-xs);">
+                    <button type="button" id="bk-calendar-prev" class="action-btn" aria-label="Tháng trước">‹</button>
+                    <button type="button" id="bk-calendar-next" class="action-btn" aria-label="Tháng sau">›</button>
+                  </div>
+                </div>
+
+                <div class="calendar-weekdays">
+                  <span>T2</span>
+                  <span>T3</span>
+                  <span>T4</span>
+                  <span>T5</span>
+                  <span>T6</span>
+                  <span>T7</span>
+                  <span>CN</span>
+                </div>
+
+                <div id="bk-calendar-days" class="calendar-days-grid">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+              <div class="form-helper" style="margin-top: var(--space-xs); font-size: 12px; text-align: center;">
+                ✧ Không thể chọn ngày trong quá khứ &bull; Ngày viền vàng là hôm nay
+              </div>
+            </div>
+
+            <!-- Time Slots Grid -->
+            <div>
+              <!-- Notice if no date chosen -->
+              <div id="bk-date-select-notice" class="empty-state" style="padding: var(--space-3xl) var(--space-md); border: 1.5px dashed var(--color-border-subtle); border-radius: var(--radius-md);">
+                <div style="font-size: 2.25rem; color: var(--color-accent-gold); margin-bottom: var(--space-xs);">📅</div>
+                <h4 style="font-size: 1.15rem; margin-bottom: var(--space-xs);">Vui lòng chọn ngày hẹn</h4>
+                <p style="color: var(--color-text-muted); font-size: 13.5px; margin-bottom: 0;">
+                  Nhấp vào một ngày hợp lệ trên lịch bên trái để xem danh sách các khung giờ trống của chuyên viên.
+                </p>
+              </div>
+
+              <!-- Slots when date is chosen -->
+              <div id="bk-timeslots-container" style="display: none;">
+                <div class="timeslot-session-title">
+                  <span>🌅 Buổi Sáng (09:00 – 11:30)</span>
+                </div>
+                <div id="bk-morning-slots" class="timeslot-grid"></div>
+
+                <div class="timeslot-session-title">
+                  <span>☀️ Buổi Chiều (13:30 – 17:00)</span>
+                </div>
+                <div id="bk-afternoon-slots" class="timeslot-grid"></div>
+
+                <div class="timeslot-session-title">
+                  <span>🌙 Buổi Tối (17:30 – 19:00)</span>
+                </div>
+                <div id="bk-evening-slots" class="timeslot-grid"></div>
+
+                <div class="form-helper" style="margin-top: var(--space-md); font-size: 12.5px;">
+                  ✧ <em>Lưu ý nghiệp vụ:</em> Khung giờ gạch ngang là thời điểm kỹ thuật viên đã kín lịch hoặc ngoài ca trực Demo.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             BƯỚC 4: CUSTOMER INFORMATION
+             =================================================================== -->
+        <section id="booking-step-4" class="booking-step-pane" style="display: none;">
+          <div style="margin-bottom: var(--space-lg);">
+            <h2 style="font-family: var(--font-serif); font-size: 1.75rem; margin-bottom: var(--space-xs);">
+              Bước 4: Thông Tin Người Đặt Lịch
+            </h2>
+            <p style="color: var(--color-text-muted); font-size: 14.5px;">
+              Thông tin sẽ được sử dụng để xác nhận lịch hẹn và chuẩn bị phòng trị liệu theo đúng yêu cầu riêng của quý khách.
+            </p>
+          </div>
+
+          <div class="account-card">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+              <div class="form-group">
+                <label for="bk-customer-name" class="form-label">Họ và tên quý khách <span class="required">*</span></label>
+                <input type="text" id="bk-customer-name" class="form-input" placeholder="Ví dụ: Hoàng Yến" required>
+              </div>
+              <div class="form-group">
+                <label for="bk-customer-phone" class="form-label">Số điện thoại liên hệ <span class="required">*</span></label>
+                <input type="tel" id="bk-customer-phone" class="form-input" placeholder="0912 345 678" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bk-customer-email" class="form-label">Địa chỉ Email (Nhận phiếu xác nhận) <span class="required">*</span></label>
+              <input type="email" id="bk-customer-email" class="form-input" placeholder="hoangyen@example.com" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom: var(--space-md);">
+              <label for="bk-customer-note" class="form-label">Ghi chú bổ sung cho Kỹ thuật viên (Tùy chọn)</label>
+              <textarea id="bk-customer-note" class="form-textarea" rows="3" placeholder="Ví dụ: Tập trung massage vùng vai gáy, giảm lực ấn bắp chân, nhiệt độ phòng ấm hơn..."></textarea>
+            </div>
+
+            <div style="background-color: var(--color-bg-secondary); border-left: 3px solid var(--color-primary); padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13px; color: var(--color-text-muted);">
+              ✧ <strong>Cam kết bảo mật:</strong> Ghi chú chỉ phục vụ việc điều chỉnh liệu trình tối ưu nhất. LUMIÈRE SPA tôn trọng quyền riêng tư và không yêu cầu cung cấp thông tin bệnh lý nhạy cảm.
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             BƯỚC 5: REVIEW & CONFIRM
+             =================================================================== -->
+        <section id="booking-step-5" class="booking-step-pane" style="display: none;">
+          <div style="margin-bottom: var(--space-lg);">
+            <h2 style="font-family: var(--font-serif); font-size: 1.75rem; margin-bottom: var(--space-xs);">
+              Bước 5: Kiểm Tra & Xác Nhận Lịch Hẹn
+            </h2>
+            <p style="color: var(--color-text-muted); font-size: 14.5px;">
+              Vui lòng rà soát lại thông tin trước khi hoàn tất đặt chỗ. Quý khách có thể bấm <strong>[Chỉnh sửa]</strong> ở từng phần nếu muốn điều chỉnh.
+            </p>
+          </div>
+
+          <!-- Services Breakdown Card -->
+          <div class="account-card" style="margin-bottom: var(--space-lg);">
+            <div class="account-card-header">
+              <h3 class="account-card-title">1. Dịch Vụ Đã Đăng Ký</h3>
+              <button type="button" class="btn btn-text btn-sm" onclick="Lumiere.BookingController.goToStep(1)">[Chỉnh sửa]</button>
+            </div>
+
+            <div class="table-container">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Liệu trình</th>
+                    <th>Thời lượng</th>
+                    <th style="text-align: right;">Đơn giá</th>
+                  </tr>
+                </thead>
+                <tbody id="bk-review-services-tbody">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+
+            <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--color-border-subtle); display: flex; flex-direction: column; gap: 4px; font-size: 14px;">
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--color-text-muted);">Thời lượng liệu trình thuần:</span>
+                <span id="bk-review-service-duration" style="font-weight: 600;">0 phút</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; color: var(--color-primary);">
+                <span>Thời gian đệm phục vụ:</span>
+                <span id="bk-review-buffer-duration">+15 phút (Buffer Time)</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-weight: 700;">
+                <span>Tổng thời gian tại Spa:</span>
+                <span id="bk-review-total-duration">0 phút</span>
+              </div>
+              <div class="summary-divider"></div>
+              <div style="display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 700; color: var(--color-primary-dark);">
+                <span>Tổng tiền thanh toán tại quầy:</span>
+                <span id="bk-review-total-price">0đ</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Specialist & Time Cards -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin-bottom: var(--space-lg);">
+            
+            <!-- Specialist Review -->
+            <div class="account-card" style="margin-bottom: 0;">
+              <div class="account-card-header">
+                <h3 class="account-card-title" style="font-size: 1.15rem;">2. Chuyên Viên Phục Vụ</h3>
+                <button type="button" class="btn btn-text btn-sm" onclick="Lumiere.BookingController.goToStep(2)">[Chỉnh sửa]</button>
+              </div>
+              <div style="display: flex; align-items: center; gap: var(--space-md);">
+                <img id="bk-review-emp-avatar" src="" alt="Therapist" style="width: 56px; height: 56px; border-radius: var(--radius-full); object-fit: cover; border: 2px solid var(--color-accent-gold);">
+                <div>
+                  <h4 id="bk-review-emp-name" style="font-size: 1.05rem; margin-bottom: 2px;">Tên chuyên viên</h4>
+                  <div id="bk-review-emp-title" class="form-helper" style="font-size: 12.5px;">Chức danh</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Date & Time Review -->
+            <div class="account-card" style="margin-bottom: 0;">
+              <div class="account-card-header">
+                <h3 class="account-card-title" style="font-size: 1.15rem;">3. Thời Gian Hẹn</h3>
+                <button type="button" class="btn btn-text btn-sm" onclick="Lumiere.BookingController.goToStep(3)">[Chỉnh sửa]</button>
+              </div>
+              <div style="font-size: 14.5px;">
+                <div style="margin-bottom: 4px;">Ngày: <strong id="bk-review-date" style="color: var(--color-primary-dark);">Chưa chọn</strong></div>
+                <div>Khung giờ: <strong id="bk-review-time" style="color: var(--color-primary-dark);">Chưa chọn</strong></div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Customer Review Card -->
+          <div class="account-card">
+            <div class="account-card-header">
+              <h3 class="account-card-title" style="font-size: 1.15rem;">4. Thông Tin Khách Hàng</h3>
+              <button type="button" class="btn btn-text btn-sm" onclick="Lumiere.BookingController.goToStep(4)">[Chỉnh sửa]</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); font-size: 14px;">
+              <div>Họ và tên: <strong id="bk-review-cust-name">-</strong></div>
+              <div>Số điện thoại: <strong id="bk-review-cust-phone">-</strong></div>
+              <div>Email: <span id="bk-review-cust-email">-</span></div>
+              <div>Ghi chú: <span id="bk-review-cust-note" style="font-style: italic;">Không có</span></div>
+            </div>
+          </div>
+
+          <!-- Race Condition Simulation Testing Toggle -->
+          <div style="background-color: var(--color-bg-secondary); border: 1px dashed var(--color-accent-gold); border-radius: var(--radius-md); padding: var(--space-md); margin-top: var(--space-lg);">
+            <label class="form-checkbox" style="font-size: 13.5px; margin-bottom: 0;">
+              <input type="checkbox" id="bk-simulate-conflict-toggle">
+              <span><strong>Mô phỏng Xung đột khung giờ (Race Condition Testing)</strong>: Bật tùy chọn này để kiểm tra kịch bản khung giờ vừa có khách khác đặt trước. Hệ thống sẽ giữ nguyên Dịch vụ & Chuyên viên, đồng thời đưa bạn về Bước 3 để chọn lại giờ.</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             BƯỚC 6: BOOKING COMPLETE
+             =================================================================== -->
+        <section id="booking-step-6" class="booking-step-pane" style="display: none; text-align: center;">
+          <div style="width: 80px; height: 80px; border-radius: var(--radius-full); background: rgba(52, 67, 54, 0.1); color: var(--color-primary-dark); display: inline-grid; place-content: center; font-size: 2.5rem; margin-bottom: var(--space-md); border: 2px solid var(--color-accent-gold);">
+            ✧
+          </div>
+
+          <span class="badge" style="background-color: rgba(196, 164, 112, 0.2); color: #8C703D; font-weight: 700; margin-bottom: var(--space-xs); display: inline-block;">
+            KẾT QUẢ ĐẶT LỊCH DEMO
+          </span>
+
+          <h2 style="font-family: var(--font-serif); font-size: 2.25rem; margin-bottom: var(--space-xs);">
+            Đặt Lịch Hẹn Thành Công!
+          </h2>
+          <p style="color: var(--color-text-muted); max-width: 540px; margin: 0 auto var(--space-xl); font-size: 15px;">
+            Cảm ơn quý khách <strong id="bk-complete-cust-name" style="color: var(--color-primary-dark);"></strong> đã tin tưởng lựa chọn dịch vụ của LUMIÈRE SPA. Chúng tôi đã gửi email xác nhận và sẽ chủ động liên hệ trước 30 phút.
+          </p>
+
+          <!-- Receipt Card -->
+          <div class="account-card" style="max-width: 580px; margin: 0 auto var(--space-2xl); text-align: left;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-md); margin-bottom: var(--space-md);">
+              <span style="color: var(--color-text-muted);">Mã lịch hẹn:</span>
+              <strong id="bk-complete-code" style="font-family: monospace; font-size: 1.25rem; color: var(--color-primary-dark);">BK-20261109-041</strong>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); font-size: 14px; margin-bottom: var(--space-md); padding-bottom: var(--space-md); border-bottom: 1px solid var(--color-border-subtle);">
+              <div>Ngày hẹn: <strong id="bk-complete-date">-</strong></div>
+              <div>Khung giờ: <strong id="bk-complete-time">-</strong></div>
+              <div>Thời lượng: <span id="bk-complete-duration">-</span></div>
+              <div>Kỹ thuật viên: <strong id="bk-complete-emp">-</strong></div>
+            </div>
+
+            <div style="margin-bottom: var(--space-md);">
+              <div style="font-weight: 600; font-size: 13.5px; margin-bottom: 6px;">Dịch vụ thực hiện:</div>
+              <div id="bk-complete-services-list">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 1.2rem; font-weight: 700; color: var(--color-primary-dark);">
+              <span>Tổng thanh toán tại quầy:</span>
+              <span id="bk-complete-total">0đ</span>
+            </div>
+
+            <div style="margin-top: var(--space-md); padding: 10px 14px; background-color: var(--color-bg-secondary); border-radius: var(--radius-sm); font-size: 13px; color: var(--color-text-muted);">
+              ✧ <strong>Chính sách tiếp đón:</strong> Quý khách vui lòng có mặt trước 10 phút tại 128 Nguyễn Trãi, Q.1 để thưởng thức trà hoa cúc và chuẩn bị liệu trình.
+            </div>
+          </div>
+
+          <!-- Complete Actions -->
+          <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap;">
+            <a href="appointments.html" class="btn btn-primary btn-lg">Xem Lịch Hẹn Của Tôi</a>
+            <button type="button" class="btn btn-secondary btn-lg" onclick="window.print()">In Phiếu Hẹn</button>
+            <a href="../../index.html" class="btn btn-text btn-lg">Về Trang Chủ</a>
+          </div>
+        </section>
+
+        <!-- WIZARD BOTTOM NAVIGATION BAR (Steps 1 to 5) -->
+        <div id="wizard-actions-bar" class="wizard-actions">
+          <button type="button" id="wizard-prev-btn" class="btn btn-secondary" style="display: none;">
+            &larr; Quay Lại
+          </button>
+          <div style="margin-left: auto;">
+            <button type="button" id="wizard-next-btn" class="btn btn-primary btn-lg">
+              Tiếp Tục: Chọn Chuyên Viên &rarr;
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Sticky Booking Summary -->
+      <aside>
+        <div class="booking-summary-card">
+          <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-primary-dark); margin-bottom: var(--space-md); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--color-border-subtle);">
+            Tóm Tắt Lịch Hẹn
+          </h3>
+
+          <!-- Empty state when 0 services chosen -->
+          <div id="bk-summary-empty-state" class="empty-state" style="padding: var(--space-xl) 0; text-align: center;">
+            <div style="font-size: 1.75rem; color: var(--color-accent-gold); margin-bottom: 4px;">✧</div>
+            <p style="color: var(--color-text-muted); font-size: 13.5px; margin: 0;">
+              Chưa có dịch vụ nào được chọn. Vui lòng chọn ít nhất 01 liệu trình ở Bước 1.
+            </p>
+          </div>
+
+          <!-- Active Summary Content -->
+          <div id="bk-summary-content" style="display: none;">
+            
+            <!-- Services list -->
+            <div style="margin-bottom: var(--space-md);">
+              <div style="font-weight: 600; font-size: 13px; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 6px; letter-spacing: 0.5px;">
+                Dịch vụ đã chọn
+              </div>
+              <div id="bk-summary-services-list">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <!-- Durations -->
+            <div style="margin-bottom: var(--space-md);">
+              <div class="summary-item-row">
+                <span style="color: var(--color-text-muted);">Thời gian liệu trình:</span>
+                <span id="bk-summary-service-time" style="font-weight: 600;">0 phút</span>
+              </div>
+              <div class="summary-item-row" style="color: var(--color-primary);">
+                <span>Thời gian đệm chuẩn bị:</span>
+                <span id="bk-summary-buffer-time">+15 phút</span>
+              </div>
+              <div class="summary-item-row highlight">
+                <span>Tổng thời lượng:</span>
+                <span id="bk-summary-total-time">0 phút</span>
+              </div>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <!-- Specialist -->
+            <div style="margin-bottom: var(--space-md);">
+              <div style="color: var(--color-text-muted); font-size: 12.5px; margin-bottom: 2px;">Chuyên viên:</div>
+              <div id="bk-summary-employee-name" style="font-weight: 600; font-size: 14px; color: var(--color-primary-dark);">
+                Tự động phân công
+              </div>
+            </div>
+
+            <!-- Date & Time -->
+            <div style="margin-bottom: var(--space-md);">
+              <div style="color: var(--color-text-muted); font-size: 12.5px; margin-bottom: 2px;">Thời gian hẹn:</div>
+              <div id="bk-summary-datetime" style="font-weight: 600; font-size: 14px; color: var(--color-primary-dark);">
+                Chưa chọn ngày giờ
+              </div>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <!-- Total Price -->
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-md);">
+              <span style="font-size: 1rem; font-weight: 600;">Tổng thanh toán:</span>
+              <span id="bk-summary-total-price" style="font-size: 1.45rem; font-weight: 700; color: var(--color-primary-dark);">0đ</span>
+            </div>
+
+            <div style="font-size: 12px; color: var(--color-text-light); line-height: 1.4; text-align: center;">
+              ✧ Thanh toán trực tiếp tại quầy sau khi trải nghiệm &bull; Hủy lịch trực tuyến trước 2 giờ
+            </div>
+
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ===================================================================
+       MODAL 1: GUEST AUTH GATE (Bước 3 -> Bước 4)
+       =================================================================== -->
+  <div id="booking-auth-modal" class="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bk-auth-title" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 id="bk-auth-title" class="modal-title">Đăng Nhập Để Tiếp Tục</h3>
+        <button class="modal-close" onclick="Lumiere.Modal.close('booking-auth-modal')" aria-label="Đóng">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p style="color: var(--color-text-muted); font-size: 14px; margin-bottom: var(--space-md);">
+          Để lưu trữ lịch hẹn và tích lũy ưu đãi thành viên, quý khách vui lòng đăng nhập hoặc tạo tài khoản. Dịch vụ và khung giờ quý khách vừa chọn sẽ được <strong>giữ nguyên 100%</strong>.
+        </p>
+
+        <form id="bk-modal-login-form">
+          <div class="form-group">
+            <label for="bk-modal-login-email" class="form-label">Email hoặc Số điện thoại <span class="required">*</span></label>
+            <input type="text" id="bk-modal-login-email" class="form-input" placeholder="Nhập email hoặc số điện thoại" required>
+          </div>
+          <div class="form-group">
+            <label for="bk-modal-login-password" class="form-label">Mật khẩu <span class="required">*</span></label>
+            <input type="password" id="bk-modal-login-password" class="form-input" placeholder="Nhập mật khẩu" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top: var(--space-sm);">
+            Đăng Nhập & Tiếp Tục
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL 2: CONFIRMATION DIALOG (Bước 5)
+       =================================================================== -->
+  <div id="booking-confirm-modal" class="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bk-conf-title" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 id="bk-conf-title" class="modal-title">Xác Nhận Đặt Lịch Hẹn</h3>
+        <button class="modal-close" onclick="Lumiere.Modal.close('booking-confirm-modal')" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 14.5px; line-height: 1.5; margin-bottom: var(--space-md);">
+          Quý khách xác nhận đặt lịch hẹn tại <strong>LUMIÈRE SPA</strong> với thông tin sau:
+        </p>
+        <div style="background-color: var(--color-bg-secondary); padding: var(--space-md); border-radius: var(--radius-md); font-size: 13.5px; line-height: 1.6; margin-bottom: var(--space-md);">
+          <div>Thời gian: <strong id="bk-modal-confirm-date"></strong> lúc <strong id="bk-modal-confirm-time"></strong></div>
+          <div>Chuyên viên: <strong id="bk-modal-confirm-emp"></strong></div>
+          <div>Tổng chi phí: <strong id="bk-modal-confirm-total" style="color: var(--color-primary-dark);"></strong> (Thanh toán tại quầy)</div>
+        </div>
+        <p style="font-size: 13px; color: var(--color-text-muted); margin-bottom: 0;">
+          ✧ Đây là kịch bản trải nghiệm giao diện Demo. Hệ thống sẽ cấp mã lịch hẹn để quý khách theo dõi tại tài khoản cá nhân.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="Lumiere.Modal.close('booking-confirm-modal')">Xem Lại</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="Lumiere.BookingController.executeBookingSubmit()">Đồng Ý & Đặt Lịch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3 class="footer-brand-title">LUMIÈRE SPA</h3>
+        <p class="footer-tagline">
+          Không gian trị liệu tinh tế và chăm sóc sức khỏe toàn diện. Đánh thức các giác quan và tái tạo năng lượng nguyên bản.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Dịch Vụ Chữ Ký</h4>
+        <ul class="footer-links">
+          <li><a href="services.html">Massage Đá Nóng Thảo Dược</a></li>
+          <li><a href="services.html">Tái Sinh Da Mặt Hoa Sen</a></li>
+          <li><a href="services.html">Gội Đầu Dưỡng Sinh Chuyên Sâu</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Khám Phá</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">Về Chúng Tôi</a></li>
+          <li><a href="products.html">Mỹ Phẩm Hữu Cơ</a></li>
+          <li><a href="orders.html">Tra Cứu Đơn Hàng</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Thông Tin Liên Hệ</h4>
+        <div class="footer-contact-item">
+          <i data-lucide="map-pin"></i>
+          <span>128 Nguyễn Trãi, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh</span>
+        </div>
+        <div class="footer-contact-item">
+          <i data-lucide="phone"></i>
+          <span>Hotline: 028 3822 6868</span>
+        </div>
+        <div class="footer-contact-item">
+          <i data-lucide="clock"></i>
+          <span>08:30 – 20:30 hàng ngày</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LUMIÈRE SPA. Bản quyền đã được đăng ký.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/demo-data.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/customer.js"></script>
+  <script src="../../assets/js/booking.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

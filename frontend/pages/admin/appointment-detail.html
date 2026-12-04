@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Ca Trị Liệu & Lịch Hẹn — LUMIÈRE SPA ADMIN</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Foundation & Admin Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-brand">
+        <span class="sidebar-brand-text">LUMIÈRE</span>
+        <span class="sidebar-brand-badge">ADMIN</span>
+      </a>
+      <button class="sidebar-toggle-btn" title="Thu gọn menu" aria-label="Toggle Sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-menu">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Tổng quan</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📊</span>
+            <span class="sidebar-link-text">Dashboard Vận Hành</span>
+          </div>
+        </a>
+        <a href="reports.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📈</span>
+            <span class="sidebar-link-text">Báo Cáo Doanh Thu</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý kinh doanh</div>
+        <a href="products.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌿</span>
+            <span class="sidebar-link-text">Sản Phẩm & Kho</span>
+          </div>
+          <span class="sidebar-badge">2</span>
+        </a>
+        <a href="categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📁</span>
+            <span class="sidebar-link-text">Danh Mục SP & DV</span>
+          </div>
+        </a>
+        <a href="orders.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📦</span>
+            <span class="sidebar-link-text">Quản Lý Đơn Hàng</span>
+          </div>
+          <span class="sidebar-badge sidebar-badge-amber">2</span>
+        </a>
+        <a href="vouchers.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🎟️</span>
+            <span class="sidebar-link-text">Mã Ưu Đãi (Voucher)</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý dịch vụ</div>
+        <a href="services.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">✨</span>
+            <span class="sidebar-link-text">Menu Dịch Vụ Spa</span>
+          </div>
+        </a>
+        <a href="service-categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📂</span>
+            <span class="sidebar-link-text">Danh Mục Dịch Vụ</span>
+          </div>
+        </a>
+        <a href="appointments.html" class="sidebar-link active">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📅</span>
+            <span class="sidebar-link-text">Lịch Hẹn & Điều Phối</span>
+          </div>
+          <span class="sidebar-badge">3</span>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý nhân sự</div>
+        <a href="staff.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">👩‍⚕️</span>
+            <span class="sidebar-link-text">Đội Ngũ Kỹ Thuật Viên</span>
+          </div>
+        </a>
+        <a href="schedules.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🕒</span>
+            <span class="sidebar-link-text">Phân Ca & Ngày Nghỉ</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Chăm sóc khách hàng</div>
+        <a href="reviews.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">⭐</span>
+            <span class="sidebar-link-text">Kiểm Duyệt Đánh Giá</span>
+          </div>
+        </a>
+        <a href="chatbot.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🤖</span>
+            <span class="sidebar-link-text">Nhật Ký AI Chatbot</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Hệ thống</div>
+        <a href="activity-logs.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📝</span>
+            <span class="sidebar-link-text">Nhật Ký Hoạt Động</span>
+          </div>
+        </a>
+        <a href="../../index.html" class="sidebar-link" target="_blank">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌐</span>
+            <span class="sidebar-link-text">Xem Trang Khách Hàng</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="../customer/login.html" class="sidebar-link">
+        <div class="sidebar-link-content">
+          <span class="sidebar-link-icon">🚪</span>
+          <span class="sidebar-link-text">Đăng Xuất</span>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-toggle" aria-label="Open mobile menu">☰</button>
+        <div class="topbar-breadcrumb">
+          <a href="dashboard.html">Admin</a>
+          <span class="crumb-sep">/</span>
+          <a href="appointments.html">Lịch Hẹn</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current" id="apptBreadcrumbCode">Chi Tiết Ca Trị Liệu</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="admin-notification-btn" title="Thông báo hệ thống">
+          🔔<span class="notification-dot"></span>
+        </button>
+        <div class="admin-user-profile">
+          <div class="admin-avatar">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=80" alt="Avatar Admin">
+          </div>
+          <div class="admin-user-info">
+            <span class="admin-user-name">Trần Gia Bảo</span>
+            <span class="admin-user-role">Quản Trị Viên</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="page-header">
+        <div class="page-header-text">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px;">
+            <a href="appointments.html" class="btn btn-outline btn-sm">&larr; Quay Lại</a>
+            <h1 class="page-title" id="apptTitleHeading">Lịch Hẹn #LMR-7721</h1>
+            <span class="admin-badge badge-pending" id="apptStatusBadge">Chờ duyệt</span>
+            <span class="admin-badge badge-unpaid" id="apptPaymentBadge">Chưa thanh toán</span>
+          </div>
+          <p class="page-subtitle" id="apptTimeSubtitle">Khung giờ: 14:30 - 15:30 (Hôm nay 09/11/2026) · Thời lượng: 60 phút</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ In Phiếu Trị Liệu</button>
+        </div>
+      </div>
+
+      <!-- Layout: 2 Columns -->
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-xl);" class="form-grid-2">
+        <!-- Left: Customer, Health Notes & Service -->
+        <div>
+          <!-- Customer Profile & Health Notes (Confidential) -->
+          <div class="admin-card" style="margin-bottom: var(--space-xl);">
+            <div class="admin-card-header">
+              <h3 class="admin-card-title">Hồ Sơ Khách Hàng & Ghi Chú Thể Trạng (Bảo Mật Nội Bộ)</h3>
+            </div>
+            <div style="padding: var(--space-lg); line-height: 1.6; font-size: 13.5px;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-md);">
+                <div>
+                  <span style="color: var(--color-text-muted); font-size: 12px; display: block;">Họ tên khách:</span>
+                  <strong id="detCustName" style="color: var(--color-primary-dark); font-size: 15px;">Nguyễn Thu Thủy</strong>
+                </div>
+                <div>
+                  <span style="color: var(--color-text-muted); font-size: 12px; display: block;">Điện thoại liên hệ:</span>
+                  <strong id="detCustPhone">0912 345 678</strong>
+                </div>
+              </div>
+              <div style="margin-bottom: var(--space-md);">
+                <span style="color: var(--color-text-muted); font-size: 12px; display: block;">Email:</span>
+                <span id="detCustEmail">thuthuy@gmail.com</span>
+              </div>
+              <div style="background-color: #FAF8F5; border-left: 3px solid var(--color-accent-gold); padding: 12px; border-radius: 4px;">
+                <span style="color: var(--color-primary-dark); font-weight: 700; font-size: 12.5px; display: block; margin-bottom: 4px;">
+                  📋 Ghi chú thể trạng & vùng đau mỏi (Tùy chọn tự nguyện):
+                </span>
+                <p id="detHealthNotes" style="margin: 0; color: #4B5563; font-style: italic;">
+                  "Vùng vai gáy căng cứng sau chuyến bay dài. Áp lực massage: Trung bình khá. Thích chườm đá nóng nhiều ở thắt lưng."
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service Details Card -->
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3 class="admin-card-title">Thông Tin Liệu Trình Đã Chọn</h3>
+            </div>
+            <div style="padding: var(--space-lg); display: flex; gap: var(--space-lg); align-items: flex-start; flex-wrap: wrap;">
+              <img id="detServiceImg" src="" style="width: 140px; height: 100px; border-radius: var(--radius-sm); object-fit: cover; border: 1px solid var(--color-border-subtle);" alt="Service">
+              <div style="flex: 1; min-width: 240px;">
+                <h4 id="detServiceName" style="margin: 0 0 6px 0; font-family: var(--font-serif); font-size: 1.25rem; color: var(--color-primary-dark);">Massage Trị Liệu Đá Nóng</h4>
+                <div style="font-size: 13px; color: var(--color-text-muted); margin-bottom: 8px;">
+                  Mã gói: <strong id="detServiceCode">SRV-001</strong> · Thời lượng: <strong id="detServiceDuration">60 phút</strong>
+                </div>
+                <div style="font-size: 1.25rem; font-weight: 700; color: var(--color-primary-dark); margin-bottom: 8px;" id="detServicePrice">
+                  650.000 đ
+                </div>
+                <div style="font-size: 12px; color: var(--color-danger);" id="detServiceContra">
+                  ⚠️ Không áp dụng cho người đang sốt cao hoặc có vết thương hở.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Assigned Therapist & Action Controls -->
+        <div>
+          <!-- Assigned Staff Card -->
+          <div class="admin-card" style="margin-bottom: var(--space-xl);">
+            <div class="admin-card-header">
+              <h3 class="admin-card-title">Chuyên Viên Phụ Trách</h3>
+              <button class="btn btn-outline btn-sm" onclick="openReassignModal()">Đổi KTV</button>
+            </div>
+            <div style="padding: var(--space-lg); display: flex; align-items: center; gap: var(--space-md);">
+              <img id="detStaffAvatar" src="" class="admin-table-thumb" style="width: 56px; height: 56px; border-radius: 50%;" alt="Staff">
+              <div>
+                <strong id="detStaffName" style="font-size: 15px; color: var(--color-primary-dark); display: block;">Nguyễn Mai Phương</strong>
+                <div id="detStaffTitle" style="font-size: 12px; color: var(--color-text-muted); margin-bottom: 2px;">Chuyên Viên Massage Cấp Cao</div>
+                <div style="font-size: 11.5px; color: #D97706; font-weight: 600;">★ 5.0 (142 đánh giá)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin Action Control Box -->
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3 class="admin-card-title">Thao Tác Quản Trị Lịch Hẹn</h3>
+            </div>
+            <div style="padding: var(--space-lg);" id="apptActionsBox">
+              <!-- Dynamically populated buttons -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Reassign Therapist Modal -->
+  <div class="admin-modal-backdrop" id="reassignModal">
+    <div class="admin-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Phân Công Lại Kỹ Thuật Viên</h3>
+        <button class="modal-close-btn" data-close-modal="reassignModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Chọn chuyên viên thay thế khả dụng:</label>
+          <select id="modalStaffSelect" class="form-select">
+            <option value="1">Nguyễn Mai Phương</option>
+            <option value="2">Trần Thu Hà</option>
+            <option value="3">Lê Mỹ Linh</option>
+            <option value="4">Phạm Hoàng Nam</option>
+            <option value="5">Đỗ Lan Anh</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline btn-sm" data-close-modal="reassignModal">Hủy</button>
+        <button class="btn btn-primary btn-sm" onclick="confirmReassign()">Lưu Thay Đổi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/admin-demo-data.js"></script>
+  <script src="../../assets/js/admin.js"></script>
+  <script>
+    let currentAppt = null;
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const urlParams = new URLSearchParams(window.location.search);
+      const apptId = parseInt(urlParams.get('id'), 10) || 101;
+
+      currentAppt = window.AdminDemoData.appointments.find(a => a.id === apptId) || window.AdminDemoData.appointments[0];
+      renderApptDetail();
+    });
+
+    function renderApptDetail() {
+      const a = currentAppt;
+      const data = window.AdminDemoData;
+      const srv = data.services.find(s => s.id === a.serviceId) || data.services[0];
+      const stf = data.staff.find(s => s.id === a.staffId) || data.staff[0];
+
+      document.getElementById('apptBreadcrumbCode').innerText = a.code;
+      document.getElementById('apptTitleHeading').innerText = `Lịch Hẹn ${a.code}`;
+      document.getElementById('apptTimeSubtitle').innerText = `Khung giờ: ${a.time} (${a.date}) · Thời lượng: ${a.duration} phút`;
+
+      // Status Badges
+      const statusBadge = document.getElementById('apptStatusBadge');
+      statusBadge.className = `admin-badge badge-${a.status}`;
+      statusBadge.innerText = a.status === 'pending' ? 'Chờ duyệt' : a.status === 'confirmed' ? 'Đã duyệt' : a.status === 'in_progress' ? 'Đang phục vụ' : a.status === 'completed' ? 'Hoàn thành' : a.status === 'no_show' ? 'Vắng mặt (No-Show)' : 'Đã hủy';
+
+      const payBadge = document.getElementById('apptPaymentBadge');
+      payBadge.className = `admin-badge badge-${a.paymentStatus}`;
+      payBadge.innerText = a.paymentStatus === 'paid' ? 'Đã thanh toán' : 'Chưa thu tiền';
+
+      // Customer
+      document.getElementById('detCustName').innerText = a.customerName;
+      document.getElementById('detCustPhone').innerText = a.customerPhone;
+      document.getElementById('detCustEmail').innerText = a.customerEmail;
+      document.getElementById('detHealthNotes').innerText = `"${a.healthNotes || 'Không có ghi chú sức khỏe.'}"`;
+
+      // Service
+      document.getElementById('detServiceImg').src = srv.image;
+      document.getElementById('detServiceName').innerText = srv.name;
+      document.getElementById('detServiceCode').innerText = srv.code;
+      document.getElementById('detServiceDuration').innerText = `${srv.duration} phút`;
+      document.getElementById('detServicePrice').innerText = data.formatVND(a.price);
+      document.getElementById('detServiceContra').innerText = srv.contraindications ? `⚠️ ${srv.contraindications}` : '';
+
+      // Staff
+      document.getElementById('detStaffAvatar').src = stf.avatar;
+      document.getElementById('detStaffName').innerText = stf.name;
+      document.getElementById('detStaffTitle').innerText = stf.title;
+
+      renderActionsBox();
+    }
+
+    function renderActionsBox() {
+      const a = currentAppt;
+      const box = document.getElementById('apptActionsBox');
+      let html = '';
+
+      if (a.status === 'pending') {
+        html += `
+          <button class="btn btn-primary btn-sm" style="width: 100%; margin-bottom: 8px;" onclick="updateStatus('confirmed')">
+            ✓ Phê Duyệt Lịch Hẹn (Confirmed)
+          </button>
+        `;
+      } else if (a.status === 'confirmed') {
+        html += `
+          <button class="btn btn-primary btn-sm" style="width: 100%; margin-bottom: 8px;" onclick="updateStatus('in_progress')">
+            ▶ Bắt Đầu Thực Hiện Ca (In Progress)
+          </button>
+          <div style="background-color: #FEE2E2; border: 1px solid #FECACA; padding: 10px; border-radius: var(--radius-sm); margin-bottom: 8px;">
+            <div style="font-weight: 700; color: #991B1B; font-size: 12px; margin-bottom: 4px;">Quyền độc quyền Admin:</div>
+            <button class="btn btn-outline btn-sm" style="width: 100%; color: #991B1B; border-color: #991B1B;" onclick="updateStatus('no_show')">
+              🚫 Đánh Dấu Khách Vắng Mặt (No-Show)
+            </button>
+          </div>
+        `;
+      } else if (a.status === 'in_progress') {
+        html += `
+          <button class="btn btn-primary btn-sm" style="width: 100%; margin-bottom: 8px;" onclick="updateStatus('completed')">
+            ✓ Hoàn Tất Ca Liệu Trình (Completed)
+          </button>
+        `;
+      }
+
+      if (a.status !== 'completed' && a.status !== 'cancelled' && a.status !== 'no_show') {
+        html += `
+          <button class="btn btn-outline btn-sm" style="width: 100%; color: var(--color-danger); border-color: var(--color-danger);" onclick="updateStatus('cancelled')">
+            ❌ Hủy Lịch Hẹn
+          </button>
+        `;
+      }
+
+      box.innerHTML = html;
+    }
+
+    function updateStatus(newSt) {
+      const msgs = {
+        confirmed: 'phê duyệt lịch hẹn này',
+        in_progress: 'bắt đầu ca liệu trình này',
+        completed: 'hoàn tất ca liệu trình và thanh toán',
+        no_show: 'đánh dấu NO-SHOW khách không đến sau 30 phút gia hạn',
+        cancelled: 'hủy lịch hẹn này'
+      };
+
+      AdminApp.confirmDialog({
+        title: 'Cập nhật trạng thái lịch hẹn',
+        message: `Bạn có chắc muốn ${msgs[newSt]}?`,
+        confirmText: 'Xác nhận',
+        confirmClass: newSt === 'no_show' || newSt === 'cancelled' ? 'btn-danger' : 'btn-primary',
+        onConfirm: () => {
+          currentAppt.status = newSt;
+          if (newSt === 'completed') {
+            currentAppt.paymentStatus = 'paid';
+          }
+          AdminApp.showToast(`Lịch hẹn ${currentAppt.code} đã được chuyển sang "${newSt.toUpperCase()}"!`, 'success');
+          renderApptDetail();
+        }
+      });
+    }
+
+    function openReassignModal() {
+      document.getElementById('modalStaffSelect').value = currentAppt.staffId;
+      AdminApp.openModal('reassignModal');
+    }
+
+    function confirmReassign() {
+      const newStaffId = parseInt(document.getElementById('modalStaffSelect').value, 10);
+      const stf = window.AdminDemoData.staff.find(s => s.id === newStaffId);
+      if (stf) {
+        currentAppt.staffId = stf.id;
+        currentAppt.staffName = stf.name;
+        AdminApp.showToast(`Đã đổi chuyên viên phụ trách sang ${stf.name}!`, 'success');
+      }
+      AdminApp.closeModal('reassignModal');
+      renderApptDetail();
+    }
+  </script>
+</body>
+</html>

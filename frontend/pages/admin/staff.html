@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản Lý Nhân Sự & Kỹ Thuật Viên — LUMIÈRE SPA</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Foundation & Admin Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-brand">
+        <span class="sidebar-brand-text">LUMIÈRE</span>
+        <span class="sidebar-brand-badge">ADMIN</span>
+      </a>
+      <button class="sidebar-toggle-btn" title="Thu gọn menu" aria-label="Toggle Sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-menu">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Tổng quan</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📊</span>
+            <span class="sidebar-link-text">Dashboard Vận Hành</span>
+          </div>
+        </a>
+        <a href="reports.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📈</span>
+            <span class="sidebar-link-text">Báo Cáo Doanh Thu</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý kinh doanh</div>
+        <a href="products.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌿</span>
+            <span class="sidebar-link-text">Sản Phẩm & Kho</span>
+          </div>
+          <span class="sidebar-badge">2</span>
+        </a>
+        <a href="categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📁</span>
+            <span class="sidebar-link-text">Danh Mục SP & DV</span>
+          </div>
+        </a>
+        <a href="orders.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📦</span>
+            <span class="sidebar-link-text">Quản Lý Đơn Hàng</span>
+          </div>
+          <span class="sidebar-badge sidebar-badge-amber">2</span>
+        </a>
+        <a href="vouchers.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🎟️</span>
+            <span class="sidebar-link-text">Mã Ưu Đãi (Voucher)</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý dịch vụ</div>
+        <a href="services.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">✨</span>
+            <span class="sidebar-link-text">Menu Dịch Vụ Spa</span>
+          </div>
+        </a>
+        <a href="service-categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📂</span>
+            <span class="sidebar-link-text">Danh Mục Dịch Vụ</span>
+          </div>
+        </a>
+        <a href="appointments.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📅</span>
+            <span class="sidebar-link-text">Lịch Hẹn & Điều Phối</span>
+          </div>
+          <span class="sidebar-badge">3</span>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý nhân sự</div>
+        <a href="staff.html" class="sidebar-link active">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">👩‍⚕️</span>
+            <span class="sidebar-link-text">Đội Ngũ Kỹ Thuật Viên</span>
+          </div>
+        </a>
+        <a href="schedules.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🕒</span>
+            <span class="sidebar-link-text">Phân Ca & Ngày Nghỉ</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Chăm sóc khách hàng</div>
+        <a href="reviews.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">⭐</span>
+            <span class="sidebar-link-text">Kiểm Duyệt Đánh Giá</span>
+          </div>
+        </a>
+        <a href="chatbot.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🤖</span>
+            <span class="sidebar-link-text">Nhật Ký AI Chatbot</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Hệ thống</div>
+        <a href="activity-logs.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📝</span>
+            <span class="sidebar-link-text">Nhật Ký Hoạt Động</span>
+          </div>
+        </a>
+        <a href="../../index.html" class="sidebar-link" target="_blank">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌐</span>
+            <span class="sidebar-link-text">Xem Trang Khách Hàng</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="../customer/login.html" class="sidebar-link">
+        <div class="sidebar-link-content">
+          <span class="sidebar-link-icon">🚪</span>
+          <span class="sidebar-link-text">Đăng Xuất</span>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-toggle" aria-label="Open mobile menu">☰</button>
+        <div class="topbar-breadcrumb">
+          <a href="dashboard.html">Admin</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Đội Ngũ Nhân Sự</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="admin-notification-btn" title="Thông báo hệ thống">
+          🔔<span class="notification-dot"></span>
+        </button>
+        <div class="admin-user-profile">
+          <div class="admin-avatar">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=80" alt="Avatar Admin">
+          </div>
+          <div class="admin-user-info">
+            <span class="admin-user-name">Trần Gia Bảo</span>
+            <span class="admin-user-role">Quản Trị Viên</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 class="page-title">Quản Lý Nhân Sự & Kỹ Thuật Viên (FR-EMP-001, UC-07)</h1>
+          <p class="page-subtitle">Quản lý hồ sơ chuyên môn, cấp tài khoản Staff và khóa/mở quyền truy cập phân hệ nhân viên.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary btn-sm" onclick="openAddStaffModal()">+ Thêm Nhân Viên Mới</button>
+        </div>
+      </div>
+
+      <!-- Staff Table Card -->
+      <div class="admin-card">
+        <div class="table-toolbar">
+          <div class="toolbar-search">
+            <span class="toolbar-search-icon">🔍</span>
+            <input type="text" id="staffSearchInput" placeholder="Tìm tên nhân viên, mã KTV, SĐT..." oninput="filterStaff()">
+          </div>
+
+          <div class="toolbar-filters">
+            <select id="staffSpecialtyFilter" class="admin-select" onchange="filterStaff()">
+              <option value="all">Tất cả chuyên môn</option>
+              <option value="body-massage">Massage Trị Liệu</option>
+              <option value="facial-care">Chăm Sóc Da Mặt</option>
+              <option value="wellness">Dưỡng Sinh Thư Giãn</option>
+              <option value="body-care">Chăm Sóc Toàn Thân</option>
+            </select>
+
+            <select id="staffStatusFilter" class="admin-select" onchange="filterStaff()">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="active">Đang hoạt động</option>
+              <option value="locked">Tài khoản bị khóa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Ảnh</th>
+                <th>Mã NV</th>
+                <th>Họ & Tên</th>
+                <th>Chức Vụ & Chuyên Môn</th>
+                <th>Liên Hệ</th>
+                <th>Kinh Nghiệm</th>
+                <th>Đánh Giá TB</th>
+                <th>Trạng Thái</th>
+                <th>Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody id="staffTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add/Edit Staff Modal -->
+  <div class="admin-modal-backdrop" id="staffModal">
+    <div class="admin-modal lg">
+      <div class="modal-header">
+        <h3 class="modal-title" id="staffModalTitle">Thêm Nhân Viên Kỹ Thuật Mới</h3>
+        <button class="modal-close-btn" data-close-modal="staffModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="staffForm" onsubmit="handleStaffSubmit(event)">
+          <input type="hidden" id="staffEditId">
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Họ và tên nhân viên <span class="req">*</span></label>
+              <input type="text" id="stfName" class="form-input" required placeholder="Nguyễn Mai Phương">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mã nhân viên <span class="req">*</span></label>
+              <input type="text" id="stfCode" class="form-input" required placeholder="STF-006">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Email đăng nhập Staff <span class="req">*</span></label>
+              <input type="email" id="stfEmail" class="form-input" required placeholder="nhanvien@lumierespa.vn">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Số điện thoại <span class="req">*</span></label>
+              <input type="tel" id="stfPhone" class="form-input" required placeholder="0908 123 456">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Chức danh hiển thị <span class="req">*</span></label>
+              <input type="text" id="stfTitle" class="form-input" required placeholder="Chuyên Viên Massage Cấp Cao">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Số năm kinh nghiệm <span class="req">*</span></label>
+              <input type="text" id="stfExp" class="form-input" required placeholder="5 năm kinh nghiệm">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Chuyên môn chính (Phục vụ đặt lịch Bước 2)</label>
+            <input type="text" id="stfSpecialties" class="form-input" placeholder="Ví dụ: Massage Trị Liệu, Dưỡng Sinh Thảo Dược">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Ảnh chân dung đại diện</label>
+            <div class="image-upload-box" onclick="document.getElementById('stfImageFile').click()">
+              <input type="file" id="stfImageFile" style="display: none;" accept="image/*">
+              <div id="stfImagePreview">
+                <p style="margin: 0; font-size: 13px; color: var(--color-text-muted);">📁 Nhấp để chọn ảnh chân dung hoặc dán URL bên dưới</p>
+              </div>
+            </div>
+            <input type="text" id="stfImageUrl" class="form-input" style="margin-top: 8px;" placeholder="https://images.unsplash.com/...">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Trạng thái tài khoản</label>
+            <select id="stfStatus" class="form-select">
+              <option value="active">Đang hoạt động (Được phân ca)</option>
+              <option value="locked">Khóa tài khoản</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="staffModal">Hủy Bỏ</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('staffForm').requestSubmit()">Lưu Nhân Sự</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/admin-demo-data.js"></script>
+  <script src="../../assets/js/admin.js"></script>
+  <script>
+    let staffList = [];
+
+    document.addEventListener('DOMContentLoaded', function () {
+      staffList = [...window.AdminDemoData.staff];
+      renderStaff(staffList);
+      AdminApp.setupImagePreview(document.getElementById('stfImageFile'), document.getElementById('stfImagePreview'));
+    });
+
+    function renderStaff(items) {
+      const tbody = document.getElementById('staffTableBody');
+      if (!items || items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; padding: 40px; color: var(--color-text-muted);">Không tìm thấy nhân viên nào.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = items.map(s => {
+        const isLocked = s.status === 'locked';
+        const isAdmin = s.role === 'admin';
+
+        return `
+          <tr>
+            <td>
+              <img src="${s.avatar}" class="admin-table-thumb" style="border-radius: 50%;" alt="${s.name}">
+            </td>
+            <td><strong>${s.code}</strong></td>
+            <td>
+              <div style="font-weight: 600; color: var(--color-primary-dark); font-size: 14px;">${s.name}</div>
+              ${isAdmin ? '<span class="admin-badge badge-confirmed" style="font-size: 10px;">QUẢN TRỊ VIÊN</span>' : ''}
+            </td>
+            <td>
+              <div>${s.title}</div>
+              <div style="font-size: 11px; color: var(--color-text-muted);">${s.specialtyNames || ''}</div>
+            </td>
+            <td>
+              <div>${s.phone}</div>
+              <div style="font-size: 11px; color: var(--color-text-muted);">${s.email}</div>
+            </td>
+            <td>${s.experience}</td>
+            <td>
+              <span style="color: #D97706; font-weight: 700;">★ ${s.rating.toFixed(1)}</span>
+              <div style="font-size: 11px; color: var(--color-text-muted);">${s.totalAppointments || 0} ca phục vụ</div>
+            </td>
+            <td>
+              <span class="admin-badge ${isLocked ? 'badge-cancelled' : 'badge-active'}">
+                ${isLocked ? 'Đã khóa' : 'Đang hoạt động'}
+              </span>
+            </td>
+            <td>
+              <div class="admin-actions">
+                <button class="admin-btn-icon" title="Chỉnh sửa" onclick="openEditStaffModal(${s.id})">✏️</button>
+                ${!isAdmin ? `
+                  <button class="admin-btn-icon ${isLocked ? '' : 'danger'}" title="${isLocked ? 'Mở khóa' : 'Khóa tài khoản'}" onclick="toggleLockStaff(${s.id})">
+                    ${isLocked ? '🔓' : '🔒'}
+                  </button>
+                ` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterStaff() {
+      const q = document.getElementById('staffSearchInput').value.toLowerCase().trim();
+      const spec = document.getElementById('staffSpecialtyFilter').value;
+      const status = document.getElementById('staffStatusFilter').value;
+
+      const filtered = staffList.filter(s => {
+        const matchQ = s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q) || s.phone.includes(q);
+        const matchSpec = spec === 'all' || (s.specialties && s.specialties.includes(spec));
+        const matchStatus = status === 'all' || s.status === status;
+        return matchQ && matchSpec && matchStatus;
+      });
+
+      renderStaff(filtered);
+    }
+
+    function openAddStaffModal() {
+      document.getElementById('staffModalTitle').innerText = 'Thêm Kỹ Thuật Viên Mới';
+      document.getElementById('staffForm').reset();
+      document.getElementById('staffEditId').value = '';
+      document.getElementById('stfImagePreview').innerHTML = '<p style="margin: 0; font-size: 13px; color: var(--color-text-muted);">📁 Nhấp để chọn ảnh chân dung hoặc dán URL bên dưới</p>';
+      AdminApp.openModal('staffModal');
+    }
+
+    function openEditStaffModal(id) {
+      const s = staffList.find(item => item.id === id);
+      if (!s) return;
+
+      document.getElementById('staffModalTitle').innerText = `Chỉnh Sửa Nhân Sự: ${s.name}`;
+      document.getElementById('staffEditId').value = s.id;
+      document.getElementById('stfName').value = s.name;
+      document.getElementById('stfCode').value = s.code;
+      document.getElementById('stfEmail').value = s.email;
+      document.getElementById('stfPhone').value = s.phone;
+      document.getElementById('stfTitle').value = s.title;
+      document.getElementById('stfExp').value = s.experience;
+      document.getElementById('stfSpecialties').value = s.specialtyNames || '';
+      document.getElementById('stfImageUrl').value = s.avatar;
+      document.getElementById('stfStatus').value = s.status;
+      document.getElementById('stfImagePreview').innerHTML = `<img src="${s.avatar}" class="preview-thumbnail" style="border-radius: 50%;" alt="Preview">`;
+
+      AdminApp.openModal('staffModal');
+    }
+
+    function handleStaffSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('staffEditId').value;
+      const name = document.getElementById('stfName').value.trim();
+      const code = document.getElementById('stfCode').value.trim();
+      const email = document.getElementById('stfEmail').value.trim();
+      const phone = document.getElementById('stfPhone').value.trim();
+      const title = document.getElementById('stfTitle').value.trim();
+      const exp = document.getElementById('stfExp').value.trim();
+      const spec = document.getElementById('stfSpecialties').value.trim();
+      const status = document.getElementById('stfStatus').value;
+      const avatar = document.getElementById('stfImageUrl').value || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80';
+
+      if (editId) {
+        const item = staffList.find(s => s.id === parseInt(editId, 10));
+        if (item) {
+          item.name = name;
+          item.code = code;
+          item.email = email;
+          item.phone = phone;
+          item.title = title;
+          item.experience = exp;
+          item.specialtyNames = spec;
+          item.status = status;
+          item.avatar = avatar;
+        }
+        AdminApp.showToast(`Cập nhật hồ sơ nhân viên ${name} thành công!`, 'success');
+      } else {
+        const newStf = {
+          id: Date.now(),
+          code: code,
+          name: name,
+          email: email,
+          phone: phone,
+          role: 'staff',
+          title: title,
+          experience: exp,
+          specialties: ['body-massage'],
+          specialtyNames: spec,
+          status: status,
+          avatar: avatar,
+          rating: 5.0,
+          totalAppointments: 0,
+          completedAppointments: 0
+        };
+        staffList.push(newStf);
+        AdminApp.showToast(`Đã thêm mới nhân sự [${code}] vào danh sách!`, 'success');
+      }
+
+      AdminApp.closeModal('staffModal');
+      filterStaff();
+    }
+
+    function toggleLockStaff(id) {
+      const s = staffList.find(item => item.id === id);
+      if (!s) return;
+      const actionText = s.status === 'locked' ? 'MỞ KHÓA' : 'KHÓA';
+
+      AdminApp.confirmDialog({
+        title: `${actionText} tài khoản nhân viên`,
+        message: `Bạn có chắc muốn ${actionText.toLowerCase()} tài khoản của KTV ${s.name} (${s.code})? ${s.status === 'locked' ? 'Nhân viên sẽ được phân ca trở lại.' : 'Nhân viên sẽ tạm thời không thể đăng nhập hoặc nhận ca hẹn mới.'}`,
+        confirmText: actionText,
+        confirmClass: s.status === 'locked' ? 'btn-primary' : 'btn-danger',
+        onConfirm: () => {
+          s.status = s.status === 'locked' ? 'active' : 'locked';
+          AdminApp.showToast(`Đã ${actionText.toLowerCase()} tài khoản của ${s.name}!`, 'info');
+          filterStaff();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Dịch Vụ — LUMIÈRE SPA</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/customer.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body>
+
+  <!-- Customer Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <button class="hamburger-btn" aria-label="Mở menu di động">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <a href="../../index.html" class="brand-logo">
+        <span class="monogram">✧</span> LUMIÈRE SPA
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html" class="nav-link">Trang Chủ</a>
+        <a href="services.html" class="nav-link active">Dịch Vụ Spa</a>
+        <a href="products.html" class="nav-link">Sản Phẩm</a>
+        <a href="about.html" class="nav-link">Về Chúng Tôi</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="products.html" class="action-btn" aria-label="Tìm kiếm sản phẩm">
+          <i data-lucide="search"></i>
+        </a>
+        <a href="cart.html" class="action-btn" aria-label="Giỏ hàng">
+          <i data-lucide="shopping-bag"></i>
+          <span class="cart-badge">0</span>
+        </a>
+        <a href="profile.html" class="action-btn" aria-label="Tài khoản cá nhân">
+          <i data-lucide="user"></i>
+        </a>
+        <a href="booking.html" class="btn btn-primary btn-sm hide-on-mobile">
+          Đặt Lịch Hẹn
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer-backdrop"></div>
+  <aside class="mobile-drawer">
+    <div class="drawer-header">
+      <span class="brand-logo"><span class="monogram">✧</span> LUMIÈRE</span>
+      <button class="drawer-close-btn action-btn" aria-label="Đóng menu">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="../../index.html" class="drawer-link">Trang Chủ</a>
+      <a href="services.html" class="drawer-link">Dịch Vụ Spa</a>
+      <a href="booking.html" class="drawer-link" style="color: var(--color-primary-dark); font-weight: 700;">✧ Đặt Lịch Hẹn</a>
+      <a href="products.html" class="drawer-link">Sản Phẩm</a>
+      <a href="about.html" class="drawer-link">Về Chúng Tôi</a>
+      <a href="cart.html" class="drawer-link">Giỏ Hàng</a>
+      <a href="orders.html" class="drawer-link">Đơn Hàng</a>
+      <a href="appointments.html" class="drawer-link">Lịch Hẹn</a>
+      <a href="profile.html" class="drawer-link">Hồ Sơ Cá Nhân</a>
+    </nav>
+  </aside>
+
+  <!-- Breadcrumb -->
+  <div style="background-color: var(--color-bg-secondary); padding: var(--space-md) 0;">
+    <div class="container">
+      <nav class="breadcrumb">
+        <span class="breadcrumb-item"><a href="../../index.html">Trang chủ</a></span>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-item"><a href="services.html">Dịch vụ Spa</a></span>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-item active" id="sd-breadcrumb-name">Chi tiết dịch vụ</span>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container section">
+    <!-- Top Service Overview Grid -->
+    <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-3xl); margin-bottom: var(--space-4xl); align-items: center;">
+      <div style="aspect-ratio: 16/10; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-2);">
+        <img id="sd-image" src="" alt="Ảnh dịch vụ" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+
+      <div>
+        <span class="product-card-category" id="sd-category">Massage Trị Liệu</span>
+        <h1 id="sd-title" style="font-size: 2.25rem; line-height: 1.25; margin-bottom: var(--space-md);">Tên Dịch Vụ</h1>
+
+        <div style="display: flex; align-items: center; gap: var(--space-lg); margin-bottom: var(--space-lg);">
+          <div>
+            <div class="form-helper">Thời lượng thực hiện</div>
+            <strong style="font-size: 1.125rem; color: var(--color-primary-dark);" id="sd-duration">60 Phút</strong>
+          </div>
+          <div style="width: 1px; height: 32px; background-color: var(--color-border-subtle);"></div>
+          <div>
+            <div class="form-helper">Giá niêm yết trọn gói</div>
+            <strong style="font-size: 1.5rem; color: var(--color-primary-dark);" id="sd-price">0 đ</strong>
+          </div>
+        </div>
+
+        <p id="sd-desc" style="color: var(--color-text-muted); line-height: var(--line-height-relaxed); margin-bottom: var(--space-xl);">
+          Mô tả dịch vụ đang được tải...
+        </p>
+
+        <div style="display: flex; gap: var(--space-md); flex-wrap: wrap;">
+          <button id="sd-book-btn" class="btn btn-primary btn-lg" style="flex: 1; min-width: 220px;">
+            <i data-lucide="calendar" style="width: 18px; height: 18px;"></i> Đặt Lịch Liệu Trình Ngay
+          </button>
+          <a href="services.html" class="btn btn-secondary btn-lg">Xem Liệu Trình Khác</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Treatment Steps (Quy trình thực hiện) -->
+    <div style="max-width: 860px; margin: 0 auto var(--space-4xl);">
+      <div class="section-header" style="text-align: left; margin-bottom: var(--space-xl);">
+        <span class="section-subtitle">Quy Chuẩn Chăm Sóc</span>
+        <h2>Quy Trình Trị Liệu Từng Bước</h2>
+        <p class="lead">Mỗi bước được chăm chút tỉ mỉ mang đến sự an tĩnh trọn vẹn nhất</p>
+      </div>
+
+      <div class="card" id="sd-steps-container">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+    <!-- Benefits & Contraindications Box -->
+    <div style="max-width: 860px; margin: 0 auto var(--space-4xl); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl);">
+      <div class="card" style="border-left: 3px solid var(--color-success);">
+        <h4 style="color: var(--color-success); margin-bottom: var(--space-xs); display: flex; align-items: center; gap: 6px;">
+          <i data-lucide="check-circle" style="width: 18px; height: 18px;"></i> Lợi Ích Của Liệu Trình
+        </h4>
+        <p id="sd-benefits" style="color: var(--color-text-muted); line-height: var(--line-height-relaxed); margin-bottom: 0;">
+          Đang tải...
+        </p>
+      </div>
+
+      <div class="card" style="border-left: 3px solid var(--color-warning);">
+        <h4 style="color: var(--color-warning); margin-bottom: var(--space-xs); display: flex; align-items: center; gap: 6px;">
+          <i data-lucide="alert-triangle" style="width: 18px; height: 18px;"></i> Lưu Ý & Chống Chỉ Định
+        </h4>
+        <p id="sd-contraindications" style="color: var(--color-text-muted); line-height: var(--line-height-relaxed); margin-bottom: 0;">
+          Đang tải...
+        </p>
+      </div>
+    </div>
+
+    <!-- Medical Disclaimer Callout -->
+    <div style="max-width: 860px; margin: 0 auto var(--space-4xl); background-color: var(--color-bg-secondary); border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg); font-size: 13px; color: var(--color-text-muted); text-align: center;">
+      ℹ <strong>Lưu ý y tế</strong>: Các liệu trình tại LUMIÈRE SPA mang tính chất chăm sóc thể chất, phục hồi năng lượng và thư giãn tâm trí tự nhiên; không có giá trị chẩn đoán hoặc thay thế phác đồ điều trị bệnh lý y khoa.
+    </div>
+
+    <!-- Therapists Who Perform This Service -->
+    <div style="margin-bottom: var(--space-4xl);">
+      <div class="section-header">
+        <span class="section-subtitle">Chuyên Viên Trị Liệu</span>
+        <h2>Kỹ Thuật Viên Phụ Trách Liệu Trình</h2>
+      </div>
+
+      <div id="sd-staff-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xl);">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="../../index.html" class="brand-logo" style="margin-bottom: var(--space-sm); display: inline-block;">
+          <span class="monogram">✧</span> LUMIÈRE SPA
+        </a>
+        <p>Không gian chăm sóc sức khỏe và phục hồi năng lượng cao cấp dành riêng cho bạn. Tinh tế, an yên và thuần khiết thảo dược tự nhiên.</p>
+      </div>
+      <div>
+        <h4 class="footer-title">Dịch Vụ</h4>
+        <div class="footer-links">
+          <a href="services.html" class="footer-link">Massage trị liệu đá nóng</a>
+          <a href="services.html" class="footer-link">Chăm sóc da mặt hoa sen</a>
+          <a href="services.html" class="footer-link">Massage cổ vai gáy</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-title">Về Chúng Tôi</h4>
+        <div class="footer-links">
+          <a href="about.html" class="footer-link">Câu chuyện thương hiệu</a>
+          <a href="appointments.html" class="footer-link">Chính sách hủy lịch</a>
+          <a href="profile.html" class="footer-link">Tài khoản khách hàng</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-title">Thông Tin Liên Hệ</h4>
+        <div class="footer-links">
+          <span class="footer-link"><i data-lucide="clock" style="display:inline; width:14px; height:14px;"></i> Giờ mở cửa: 08:30 - 20:30 (T2 - CN)</span>
+          <span class="footer-link"><i data-lucide="phone" style="display:inline; width:14px; height:14px;"></i> Hotline: 1900 8888 (Dữ liệu Demo)</span>
+          <span class="footer-link"><i data-lucide="map-pin" style="display:inline; width:14px; height:14px;"></i> Cơ sở độc quyền LUMIÈRE SPA</span>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 LUMIÈRE SPA. Bản quyền thuộc về thương hiệu LUMIÈRE SPA.</span>
+      <span>Phong cách Luxury Wellness & Minimalist</span>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/demo-data.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/customer.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const id = parseInt(urlParams.get('id'), 10) || 1;
+      const s = window.LumiereData.services.find(item => item.id === id) || window.LumiereData.services[0];
+
+      document.title = `${s.name} — LUMIÈRE SPA`;
+      document.getElementById('sd-breadcrumb-name').textContent = s.name;
+      document.getElementById('sd-title').textContent = s.name;
+      document.getElementById('sd-category').textContent = s.categoryName;
+      document.getElementById('sd-duration').textContent = `${s.duration} Phút`;
+      document.getElementById('sd-price').textContent = Lumiere.formatCurrency(s.price);
+      document.getElementById('sd-desc').textContent = s.description;
+      document.getElementById('sd-benefits').textContent = s.benefits;
+      document.getElementById('sd-contraindications').textContent = s.contraindications;
+      document.getElementById('sd-image').src = s.image;
+
+      // Steps
+      const stepsContainer = document.getElementById('sd-steps-container');
+      if (stepsContainer && s.steps) {
+        stepsContainer.innerHTML = s.steps.map(st => `
+          <div style="display: flex; gap: var(--space-md); margin-bottom: var(--space-md); padding-bottom: var(--space-md); border-bottom: 1px solid var(--color-border-subtle);">
+            <div style="width: 32px; height: 32px; border-radius: var(--radius-full); background-color: var(--color-primary-dark); color: #fff; display: grid; place-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0;">
+              ${st.step}
+            </div>
+            <div>
+              <h4 style="margin-bottom: 2px;">${st.name}</h4>
+              <p style="color: var(--color-text-muted); font-size: 13.5px; margin-bottom: 0;">${st.desc}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Staff who perform
+      const staffGrid = document.getElementById('sd-staff-grid');
+      if (staffGrid) {
+        const staffList = window.LumiereData.staff.slice(0, 3);
+        staffGrid.innerHTML = staffList.map(stf => `
+          <div class="card" style="text-align: center;">
+            <img src="${stf.avatar}" alt="${stf.name}" style="width: 80px; height: 80px; border-radius: var(--radius-full); object-fit: cover; margin: 0 auto var(--space-sm); border: 2px solid var(--color-accent-gold);">
+            <h4>${stf.name}</h4>
+            <div class="form-helper" style="margin-bottom: var(--space-xs);">${stf.title}</div>
+            <div style="color: var(--color-accent-gold); font-size: 12px;">★★★★★ (${stf.rating})</div>
+          </div>
+        `).join('');
+      }
+
+      // Booking button redirect to 6-step booking wizard with service_id
+      document.getElementById('sd-book-btn').addEventListener('click', () => {
+        window.location.href = `booking.html?service_id=${s.id}`;
+      });
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

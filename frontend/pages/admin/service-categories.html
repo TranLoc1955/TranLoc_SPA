@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh Mục Dịch Vụ Spa — LUMIÈRE SPA ADMIN</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Foundation & Admin Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-brand">
+        <span class="sidebar-brand-text">LUMIÈRE</span>
+        <span class="sidebar-brand-badge">ADMIN</span>
+      </a>
+      <button class="sidebar-toggle-btn" title="Thu gọn menu" aria-label="Toggle Sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-menu">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Tổng quan</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📊</span>
+            <span class="sidebar-link-text">Dashboard Vận Hành</span>
+          </div>
+        </a>
+        <a href="reports.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📈</span>
+            <span class="sidebar-link-text">Báo Cáo Doanh Thu</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý kinh doanh</div>
+        <a href="products.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌿</span>
+            <span class="sidebar-link-text">Sản Phẩm & Kho</span>
+          </div>
+          <span class="sidebar-badge">2</span>
+        </a>
+        <a href="categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📁</span>
+            <span class="sidebar-link-text">Danh Mục SP & DV</span>
+          </div>
+        </a>
+        <a href="orders.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📦</span>
+            <span class="sidebar-link-text">Quản Lý Đơn Hàng</span>
+          </div>
+          <span class="sidebar-badge sidebar-badge-amber">2</span>
+        </a>
+        <a href="vouchers.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🎟️</span>
+            <span class="sidebar-link-text">Mã Ưu Đãi (Voucher)</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý dịch vụ</div>
+        <a href="services.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">✨</span>
+            <span class="sidebar-link-text">Menu Dịch Vụ Spa</span>
+          </div>
+        </a>
+        <a href="service-categories.html" class="sidebar-link active">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📂</span>
+            <span class="sidebar-link-text">Danh Mục Dịch Vụ</span>
+          </div>
+        </a>
+        <a href="appointments.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📅</span>
+            <span class="sidebar-link-text">Lịch Hẹn & Điều Phối</span>
+          </div>
+          <span class="sidebar-badge">3</span>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý nhân sự</div>
+        <a href="staff.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">👩‍⚕️</span>
+            <span class="sidebar-link-text">Đội Ngũ Kỹ Thuật Viên</span>
+          </div>
+        </a>
+        <a href="schedules.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🕒</span>
+            <span class="sidebar-link-text">Phân Ca & Ngày Nghỉ</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Chăm sóc khách hàng</div>
+        <a href="reviews.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">⭐</span>
+            <span class="sidebar-link-text">Kiểm Duyệt Đánh Giá</span>
+          </div>
+        </a>
+        <a href="chatbot.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🤖</span>
+            <span class="sidebar-link-text">Nhật Ký AI Chatbot</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Hệ thống</div>
+        <a href="activity-logs.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📝</span>
+            <span class="sidebar-link-text">Nhật Ký Hoạt Động</span>
+          </div>
+        </a>
+        <a href="../../index.html" class="sidebar-link" target="_blank">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌐</span>
+            <span class="sidebar-link-text">Xem Trang Khách Hàng</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="../customer/login.html" class="sidebar-link">
+        <div class="sidebar-link-content">
+          <span class="sidebar-link-icon">🚪</span>
+          <span class="sidebar-link-text">Đăng Xuất</span>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-toggle" aria-label="Open mobile menu">☰</button>
+        <div class="topbar-breadcrumb">
+          <a href="dashboard.html">Admin</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Danh Mục Dịch Vụ Spa</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="admin-notification-btn" title="Thông báo hệ thống">
+          🔔<span class="notification-dot"></span>
+        </button>
+        <div class="admin-user-profile">
+          <div class="admin-avatar">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=80" alt="Avatar Admin">
+          </div>
+          <div class="admin-user-info">
+            <span class="admin-user-name">Trần Gia Bảo</span>
+            <span class="admin-user-role">Quản Trị Viên</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 class="page-title">Quản Lý Danh Mục Liệu Trình Spa (Service Categories)</h1>
+          <p class="page-subtitle">Phân loại các nhóm liệu trình chuyên sâu: Massage trị liệu, Chăm sóc da mặt, Dưỡng sinh và Toàn thân.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary btn-sm" onclick="openAddSrvCatModal()">+ Thêm Nhóm Dịch Vụ Mới</button>
+        </div>
+      </div>
+
+      <!-- Categories Table Card -->
+      <div class="admin-card">
+        <div class="table-toolbar">
+          <div class="toolbar-search">
+            <span class="toolbar-search-icon">🔍</span>
+            <input type="text" id="srvCatSearchInput" placeholder="Tìm tên nhóm dịch vụ..." oninput="filterSrvCategories()">
+          </div>
+        </div>
+
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Mã Slug</th>
+                <th>Tên Nhóm Dịch Vụ</th>
+                <th>Mô Tả Chuyên Môn</th>
+                <th>Số Dịch Vụ Trực Thuộc</th>
+                <th>Trạng Thái</th>
+                <th>Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody id="srvCatTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add/Edit Service Category Modal -->
+  <div class="admin-modal-backdrop" id="srvCatModal">
+    <div class="admin-modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="srvCatModalTitle">Thêm Nhóm Dịch Vụ Mới</h3>
+        <button class="modal-close-btn" data-close-modal="srvCatModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="srvCatForm" onsubmit="handleSrvCatSubmit(event)">
+          <input type="hidden" id="srvCatEditId">
+          <div class="form-group">
+            <label class="form-label">Tên nhóm dịch vụ <span class="req">*</span></label>
+            <input type="text" id="srvCatName" class="form-input" required placeholder="Ví dụ: Dưỡng Nhan Hoàng Cung">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mã Slug định danh <span class="req">*</span></label>
+            <input type="text" id="srvCatSlug" class="form-input" required placeholder="duong-nhan-hoang-cung">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mô tả chi tiết nhóm liệu trình</label>
+            <textarea id="srvCatDescription" class="form-textarea" placeholder="Phương pháp trị liệu Đông y cổ truyền kết hợp..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Trạng thái áp dụng</label>
+            <select id="srvCatStatus" class="form-select">
+              <option value="active">Đang áp dụng</option>
+              <option value="inactive">Tạm ngưng</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="srvCatModal">Hủy Bỏ</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('srvCatForm').requestSubmit()">Lưu Danh Mục</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/admin-demo-data.js"></script>
+  <script src="../../assets/js/admin.js"></script>
+  <script>
+    let srvCatList = [];
+
+    document.addEventListener('DOMContentLoaded', function () {
+      srvCatList = [...window.AdminDemoData.serviceCategories];
+      renderSrvCategories(srvCatList);
+    });
+
+    function renderSrvCategories(items) {
+      const tbody = document.getElementById('srvCatTableBody');
+      if (!items || items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 40px; color: var(--color-text-muted);">Không tìm thấy nhóm dịch vụ nào.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = items.map(c => `
+        <tr>
+          <td><code>${c.id}</code></td>
+          <td><strong style="color: var(--color-primary-dark); font-size: 14px;">${c.name}</strong></td>
+          <td><div style="font-size: 12px; color: var(--color-text-muted); max-width: 360px;">${c.description}</div></td>
+          <td><strong style="color: var(--color-primary);">${c.serviceCount}</strong> liệu trình</td>
+          <td><span class="admin-badge ${c.status === 'active' ? 'badge-active' : 'badge-inactive'}">${c.status === 'active' ? 'Áp dụng' : 'Tạm ẩn'}</span></td>
+          <td>
+            <div class="admin-actions">
+              <button class="admin-btn-icon" title="Chỉnh sửa" onclick="openEditSrvCatModal('${c.id}')">✏️</button>
+              <button class="admin-btn-icon danger" title="Xóa nhóm dịch vụ" onclick="deleteSrvCategory('${c.id}')">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function filterSrvCategories() {
+      const q = document.getElementById('srvCatSearchInput').value.toLowerCase().trim();
+      const filtered = srvCatList.filter(c => c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q));
+      renderSrvCategories(filtered);
+    }
+
+    function openAddSrvCatModal() {
+      document.getElementById('srvCatModalTitle').innerText = 'Thêm Nhóm Dịch Vụ Mới';
+      document.getElementById('srvCatForm').reset();
+      document.getElementById('srvCatEditId').value = '';
+      AdminApp.openModal('srvCatModal');
+    }
+
+    function openEditSrvCatModal(id) {
+      const c = srvCatList.find(item => item.id === id);
+      if (!c) return;
+
+      document.getElementById('srvCatModalTitle').innerText = `Chỉnh Sửa Nhóm: ${c.name}`;
+      document.getElementById('srvCatEditId').value = c.id;
+      document.getElementById('srvCatName').value = c.name;
+      document.getElementById('srvCatSlug').value = c.id;
+      document.getElementById('srvCatDescription').value = c.description;
+      document.getElementById('srvCatStatus').value = c.status;
+
+      AdminApp.openModal('srvCatModal');
+    }
+
+    function handleSrvCatSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('srvCatEditId').value;
+      const name = document.getElementById('srvCatName').value.trim();
+      const slug = document.getElementById('srvCatSlug').value.trim();
+      const desc = document.getElementById('srvCatDescription').value.trim();
+      const status = document.getElementById('srvCatStatus').value;
+
+      if (editId) {
+        const item = srvCatList.find(c => c.id === editId);
+        if (item) {
+          item.name = name;
+          item.description = desc;
+          item.status = status;
+        }
+        AdminApp.showToast(`Đã cập nhật nhóm dịch vụ "${name}" thành công!`, 'success');
+      } else {
+        const newCat = {
+          id: slug,
+          name: name,
+          description: desc,
+          serviceCount: 0,
+          status: status
+        };
+        srvCatList.push(newCat);
+        AdminApp.showToast(`Đã tạo mới nhóm dịch vụ "${name}"!`, 'success');
+      }
+
+      AdminApp.closeModal('srvCatModal');
+      filterSrvCategories();
+    }
+
+    function deleteSrvCategory(id) {
+      AdminApp.confirmDialog({
+        title: 'Xóa nhóm dịch vụ',
+        message: `Bạn có chắc muốn xóa nhóm "${id}"? Lưu ý: Không thể hoàn tác nếu đang có dịch vụ liên kết.`,
+        confirmText: 'Xóa nhóm',
+        confirmClass: 'btn-danger',
+        onConfirm: () => {
+          srvCatList = srvCatList.filter(c => c.id !== id);
+          AdminApp.showToast(`Đã xóa nhóm dịch vụ "${id}"!`, 'success');
+          filterSrvCategories();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

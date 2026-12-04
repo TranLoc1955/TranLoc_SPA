@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng Ký Tài Khoản — LUMIÈRE SPA</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/customer.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body style="background-color: var(--color-bg-primary);">
+
+  <div class="auth-wrapper">
+    <div class="auth-card" style="max-width: 480px;">
+      <div class="auth-header">
+        <a href="../../index.html" class="brand-logo" style="margin-bottom: var(--space-sm);">
+          <span class="monogram">✧</span> LUMIÈRE SPA
+        </a>
+        <h1 style="font-size: 1.75rem; margin-bottom: 4px;">Đăng Ký Thành Viên</h1>
+        <p style="color: var(--color-text-muted); font-size: 14px; margin-bottom: 0;">
+          Gia nhập cộng đồng LUMIÈRE để nhận đặc quyền chăm sóc và ưu đãi riêng
+        </p>
+      </div>
+
+      <form id="customer-register-form">
+        <div class="form-group">
+          <label for="reg-name" class="form-label">Họ và tên <span class="required">*</span></label>
+          <input type="text" id="reg-name" class="form-input" placeholder="Ví dụ: Hoàng Yến" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+          <div class="form-group">
+            <label for="reg-phone" class="form-label">Số điện thoại <span class="required">*</span></label>
+            <input type="tel" id="reg-phone" class="form-input" placeholder="0912 345 678" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-email" class="form-label">Email <span class="required">*</span></label>
+            <input type="email" id="reg-email" class="form-input" placeholder="name@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password" class="form-label">Mật khẩu <span class="required">*</span></label>
+          <div style="position: relative;">
+            <input type="password" id="reg-password" class="form-input" placeholder="Tối thiểu 6 ký tự" required style="padding-right: 44px;">
+            <button type="button" class="password-toggle-btn" data-target="reg-password" aria-label="Hiện mật khẩu" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--color-text-muted);">
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-confirm-password" class="form-label">Xác nhận mật khẩu <span class="required">*</span></label>
+          <div style="position: relative;">
+            <input type="password" id="reg-confirm-password" class="form-input" placeholder="Nhập lại mật khẩu" required style="padding-right: 44px;">
+            <button type="button" class="password-toggle-btn" data-target="reg-confirm-password" aria-label="Hiện mật khẩu" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--color-text-muted);">
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: var(--space-xs); margin-bottom: var(--space-lg);">
+          <label class="form-checkbox" style="font-size: 13.5px; line-height: 1.4;">
+            <input type="checkbox" id="reg-terms" required>
+            <span>Tôi đã đọc và đồng ý với <a href="about.html" style="color: var(--color-primary-dark); text-decoration: underline;">Điều khoản dịch vụ</a> và <a href="about.html" style="color: var(--color-primary-dark); text-decoration: underline;">Chính sách bảo mật</a> của LUMIÈRE SPA.</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-bottom: var(--space-md);">
+          Đăng Ký Tài Khoản
+        </button>
+      </form>
+
+      <div style="text-align: center; font-size: 14px; margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--color-border-subtle);">
+        Đã có tài khoản thành viên? <a href="login.html" style="font-weight: 600; color: var(--color-primary-dark); text-decoration: underline;">Đăng nhập ngay</a>
+      </div>
+
+      <div style="text-align: center; margin-top: var(--space-lg);">
+        <a href="../../index.html" class="btn btn-text" style="font-size: 13px;">&larr; Quay lại trang chủ</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/demo-data.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/customer.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

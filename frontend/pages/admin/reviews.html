@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm Duyệt Đánh Giá Khách Hàng — LUMIÈRE SPA</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Foundation & Admin Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-brand">
+        <span class="sidebar-brand-text">LUMIÈRE</span>
+        <span class="sidebar-brand-badge">ADMIN</span>
+      </a>
+      <button class="sidebar-toggle-btn" title="Thu gọn menu" aria-label="Toggle Sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-menu">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Tổng quan</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📊</span>
+            <span class="sidebar-link-text">Dashboard Vận Hành</span>
+          </div>
+        </a>
+        <a href="reports.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📈</span>
+            <span class="sidebar-link-text">Báo Cáo Doanh Thu</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý kinh doanh</div>
+        <a href="products.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌿</span>
+            <span class="sidebar-link-text">Sản Phẩm & Kho</span>
+          </div>
+          <span class="sidebar-badge">2</span>
+        </a>
+        <a href="categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📁</span>
+            <span class="sidebar-link-text">Danh Mục SP & DV</span>
+          </div>
+        </a>
+        <a href="orders.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📦</span>
+            <span class="sidebar-link-text">Quản Lý Đơn Hàng</span>
+          </div>
+          <span class="sidebar-badge sidebar-badge-amber">2</span>
+        </a>
+        <a href="vouchers.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🎟️</span>
+            <span class="sidebar-link-text">Mã Ưu Đãi (Voucher)</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý dịch vụ</div>
+        <a href="services.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">✨</span>
+            <span class="sidebar-link-text">Menu Dịch Vụ Spa</span>
+          </div>
+        </a>
+        <a href="service-categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📂</span>
+            <span class="sidebar-link-text">Danh Mục Dịch Vụ</span>
+          </div>
+        </a>
+        <a href="appointments.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📅</span>
+            <span class="sidebar-link-text">Lịch Hẹn & Điều Phối</span>
+          </div>
+          <span class="sidebar-badge">3</span>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý nhân sự</div>
+        <a href="staff.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">👩‍⚕️</span>
+            <span class="sidebar-link-text">Đội Ngũ Kỹ Thuật Viên</span>
+          </div>
+        </a>
+        <a href="schedules.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🕒</span>
+            <span class="sidebar-link-text">Phân Ca & Ngày Nghỉ</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Chăm sóc khách hàng</div>
+        <a href="reviews.html" class="sidebar-link active">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">⭐</span>
+            <span class="sidebar-link-text">Kiểm Duyệt Đánh Giá</span>
+          </div>
+        </a>
+        <a href="chatbot.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🤖</span>
+            <span class="sidebar-link-text">Nhật Ký AI Chatbot</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Hệ thống</div>
+        <a href="activity-logs.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📝</span>
+            <span class="sidebar-link-text">Nhật Ký Hoạt Động</span>
+          </div>
+        </a>
+        <a href="../../index.html" class="sidebar-link" target="_blank">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌐</span>
+            <span class="sidebar-link-text">Xem Trang Khách Hàng</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="../customer/login.html" class="sidebar-link">
+        <div class="sidebar-link-content">
+          <span class="sidebar-link-icon">🚪</span>
+          <span class="sidebar-link-text">Đăng Xuất</span>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-toggle" aria-label="Open mobile menu">☰</button>
+        <div class="topbar-breadcrumb">
+          <a href="dashboard.html">Admin</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Kiểm Duyệt Đánh Giá</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="admin-notification-btn" title="Thông báo hệ thống">
+          🔔<span class="notification-dot"></span>
+        </button>
+        <div class="admin-user-profile">
+          <div class="admin-avatar">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=80" alt="Avatar Admin">
+          </div>
+          <div class="admin-user-info">
+            <span class="admin-user-name">Trần Gia Bảo</span>
+            <span class="admin-user-role">Quản Trị Viên</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 class="page-title">Kiểm Duyệt Phản Hồi & Đánh Giá Khách Hàng (FR-REV-002)</h1>
+          <p class="page-subtitle">Rà soát bình luận, duyệt hiển thị công khai hoặc ẩn các đánh giá chứa từ ngữ tiêu cực/vi phạm chính sách.</p>
+        </div>
+      </div>
+
+      <!-- Reviews Table Card -->
+      <div class="admin-card">
+        <div class="table-toolbar">
+          <div class="toolbar-search">
+            <span class="toolbar-search-icon">🔍</span>
+            <input type="text" id="reviewSearchInput" placeholder="Tìm tên khách hàng, nội dung..." oninput="filterReviews()">
+          </div>
+
+          <div class="toolbar-filters">
+            <select id="reviewRatingFilter" class="admin-select" onchange="filterReviews()">
+              <option value="all">Tất cả số sao</option>
+              <option value="5">5 Sao (★★★★★)</option>
+              <option value="4">4 Sao (★★★★☆)</option>
+              <option value="low">1 - 3 Sao (Cần kiểm tra)</option>
+            </select>
+
+            <select id="reviewStatusFilter" class="admin-select" onchange="filterReviews()">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="approved">Đã duyệt (Hiển thị website)</option>
+              <option value="hidden">Đã ẩn (Vi phạm / Rà soát)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Khách Hàng</th>
+                <th>Dịch Vụ / Sản Phẩm</th>
+                <th>Số Sao</th>
+                <th>Nội Dung Nhận Xét</th>
+                <th>Ngày Gửi</th>
+                <th>Trạng Thái</th>
+                <th>Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody id="reviewsTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/admin-demo-data.js"></script>
+  <script src="../../assets/js/admin.js"></script>
+  <script>
+    let reviewList = [];
+
+    document.addEventListener('DOMContentLoaded', function () {
+      reviewList = [...window.AdminDemoData.reviews];
+      renderReviews(reviewList);
+    });
+
+    function renderReviews(items) {
+      const tbody = document.getElementById('reviewsTableBody');
+      if (!items || items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 40px; color: var(--color-text-muted);">Không có đánh giá nào khớp bộ lọc.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = items.map(r => {
+        const isHidden = r.status === 'hidden';
+        const starStr = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+
+        return `
+          <tr>
+            <td>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <img src="${r.customerAvatar}" class="admin-table-thumb" style="width: 32px; height: 32px; border-radius: 50%;" alt="${r.customerName}">
+                <strong style="color: var(--color-primary-dark); font-size: 13.5px;">${r.customerName}</strong>
+              </div>
+            </td>
+            <td>
+              <span class="admin-badge ${r.targetType === 'service' ? 'badge-in_progress' : 'badge-confirmed'}" style="font-size: 10.5px; margin-bottom: 2px;">
+                ${r.targetType === 'service' ? 'Dịch Vụ' : 'Sản Phẩm'}
+              </span>
+              <div style="font-weight: 600; font-size: 12px; color: var(--color-primary-dark); max-width: 220px;">${r.targetName}</div>
+            </td>
+            <td>
+              <span style="color: #D97706; font-weight: 700; font-size: 14px;">${starStr}</span>
+            </td>
+            <td>
+              <div style="font-size: 12.5px; line-height: 1.5; color: var(--color-text-main); max-width: 340px;">
+                "${r.content}"
+              </div>
+            </td>
+            <td><div style="font-size: 12px; color: var(--color-text-muted);">${r.date}</div></td>
+            <td>
+              <span class="admin-badge ${isHidden ? 'badge-cancelled' : 'badge-completed'}">
+                ${isHidden ? 'Đã ẩn' : 'Hiển thị'}
+              </span>
+            </td>
+            <td>
+              <div class="admin-actions">
+                <button class="btn btn-outline btn-sm" style="font-size: 11px; padding: 3px 8px; ${isHidden ? 'color: var(--color-success); border-color: var(--color-success);' : 'color: var(--color-danger); border-color: var(--color-danger);'}" onclick="toggleReviewStatus(${r.id})">
+                  ${isHidden ? 'Duyệt Hiển Thị' : 'Ẩn Bình Luận'}
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterReviews() {
+      const q = document.getElementById('reviewSearchInput').value.toLowerCase().trim();
+      const rating = document.getElementById('reviewRatingFilter').value;
+      const status = document.getElementById('reviewStatusFilter').value;
+
+      const filtered = reviewList.filter(r => {
+        const matchQ = r.customerName.toLowerCase().includes(q) || r.content.toLowerCase().includes(q) || r.targetName.toLowerCase().includes(q);
+        const matchRating = rating === 'all' || (rating === '5' ? r.rating === 5 : rating === '4' ? r.rating === 4 : r.rating <= 3);
+        const matchStatus = status === 'all' || r.status === status;
+        return matchQ && matchRating && matchStatus;
+      });
+
+      renderReviews(filtered);
+    }
+
+    function toggleReviewStatus(id) {
+      const r = reviewList.find(item => item.id === id);
+      if (!r) return;
+      const willHide = r.status === 'approved';
+
+      AdminApp.confirmDialog({
+        title: willHide ? 'Ẩn bình luận đánh giá' : 'Duyệt hiển thị bình luận',
+        message: willHide ? `Bạn có chắc muốn ẩn bình luận của khách "${r.customerName}" khỏi website?` : `Hiển thị lại bình luận này trên trang dịch vụ/sản phẩm?`,
+        confirmText: willHide ? 'Ẩn bình luận' : 'Hiển thị lại',
+        confirmClass: willHide ? 'btn-danger' : 'btn-primary',
+        onConfirm: () => {
+          r.status = willHide ? 'hidden' : 'approved';
+          AdminApp.showToast(`Đã ${willHide ? 'ẩn' : 'duyệt hiển thị'} đánh giá của ${r.customerName}!`, 'info');
+          filterReviews();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

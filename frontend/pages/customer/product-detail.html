@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Sản Phẩm — LUMIÈRE SPA</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/customer.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body>
+
+  <!-- Customer Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <button class="hamburger-btn" aria-label="Mở menu di động">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <a href="../../index.html" class="brand-logo">
+        <span class="monogram">✧</span> LUMIÈRE SPA
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html" class="nav-link">Trang Chủ</a>
+        <a href="services.html" class="nav-link">Dịch Vụ Spa</a>
+        <a href="products.html" class="nav-link active">Sản Phẩm</a>
+        <a href="about.html" class="nav-link">Về Chúng Tôi</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="products.html" class="action-btn" aria-label="Tìm kiếm sản phẩm">
+          <i data-lucide="search"></i>
+        </a>
+        <a href="cart.html" class="action-btn" aria-label="Giỏ hàng">
+          <i data-lucide="shopping-bag"></i>
+          <span class="cart-badge">0</span>
+        </a>
+        <a href="profile.html" class="action-btn" aria-label="Tài khoản cá nhân">
+          <i data-lucide="user"></i>
+        </a>
+        <a href="services.html" class="btn btn-primary btn-sm hide-on-mobile">
+          Đặt Lịch Hẹn
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer-backdrop"></div>
+  <aside class="mobile-drawer">
+    <div class="drawer-header">
+      <span class="brand-logo"><span class="monogram">✧</span> LUMIÈRE</span>
+      <button class="drawer-close-btn action-btn" aria-label="Đóng menu">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="../../index.html" class="drawer-link">Trang Chủ</a>
+      <a href="services.html" class="drawer-link">Dịch Vụ Spa</a>
+      <a href="products.html" class="drawer-link">Sản Phẩm</a>
+      <a href="about.html" class="drawer-link">Về Chúng Tôi</a>
+      <a href="cart.html" class="drawer-link">Giỏ Hàng</a>
+      <a href="orders.html" class="drawer-link">Đơn Hàng</a>
+      <a href="appointments.html" class="drawer-link">Lịch Hẹn</a>
+      <a href="profile.html" class="drawer-link">Hồ Sơ Cá Nhân</a>
+    </nav>
+  </aside>
+
+  <!-- Page Breadcrumb -->
+  <div style="background-color: var(--color-bg-secondary); padding: var(--space-md) 0;">
+    <div class="container">
+      <nav class="breadcrumb">
+        <span class="breadcrumb-item"><a href="../../index.html">Trang chủ</a></span>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-item"><a href="products.html">Sản phẩm</a></span>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-item active" id="pd-category">Chăm Sóc Da</span>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container section">
+    <!-- Product Detail Two-Column Layout -->
+    <div class="pd-grid">
+      <!-- Gallery Column -->
+      <div>
+        <div class="pd-main-image-wrapper">
+          <img id="pd-main-img" src="" alt="Ảnh sản phẩm chi tiết">
+        </div>
+        <div class="pd-gallery" id="pd-gallery">
+          <!-- Thumbnail buttons injected by JS -->
+        </div>
+      </div>
+
+      <!-- Information Column -->
+      <div>
+        <span class="product-card-category" id="pd-category-badge" style="margin-bottom: var(--space-xs); display: block;">Mỹ Phẩm Cao Cấp</span>
+        <h1 id="pd-title" style="font-size: 2.25rem; line-height: 1.25; margin-bottom: var(--space-sm);">Tên Sản Phẩm</h1>
+
+        <div class="pd-meta-row">
+          <div style="color: var(--color-accent-gold); font-size: 1.125rem;">★★★★★ <span style="color: var(--color-text-muted); font-size: 13px;">(5.0 · 38 đánh giá)</span></div>
+          <span class="badge badge-completed" id="pd-stock">Còn hàng</span>
+        </div>
+
+        <div style="display: flex; align-items: baseline; gap: var(--space-md); margin-bottom: var(--space-lg);">
+          <span class="price-current" id="pd-price" style="font-size: 1.875rem;">0 đ</span>
+          <span class="price-original" id="pd-original-price" style="font-size: 1.125rem; display: none;">0 đ</span>
+        </div>
+
+        <p id="pd-desc" style="color: var(--color-text-muted); line-height: var(--line-height-relaxed); margin-bottom: var(--space-xl);">
+          Mô tả sản phẩm đang được tải...
+        </p>
+
+        <!-- Actions -->
+        <div style="display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-2xl); flex-wrap: wrap;">
+          <div class="quantity-stepper">
+            <button class="stepper-btn stepper-minus" aria-label="Giảm số lượng">&minus;</button>
+            <input type="text" class="stepper-input" value="1" min="1" max="99" readonly>
+            <button class="stepper-btn stepper-plus" aria-label="Tăng số lượng">&plus;</button>
+          </div>
+
+          <button id="pd-add-to-cart-btn" class="btn btn-primary" style="flex: 1; min-width: 200px;">
+            <i data-lucide="shopping-bag" style="width: 16px; height: 16px;"></i> Thêm Vào Giỏ Hàng
+          </button>
+
+          <button id="pd-buy-now-btn" class="btn btn-gold">
+            Mua Ngay
+          </button>
+        </div>
+
+        <!-- Guarantees -->
+        <div style="border-top: 1px solid var(--color-border-subtle); padding-top: var(--space-md); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); font-size: 13px; color: var(--color-text-muted);">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <i data-lucide="check-circle" style="color: var(--color-primary); width: 16px; height: 16px;"></i> 100% Thảo Dược Hữu Cơ
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <i data-lucide="truck" style="color: var(--color-primary); width: 16px; height: 16px;"></i> Giao Hàng Toàn Quốc
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accordion / Tabs: Ingredients & Usage -->
+    <div style="max-width: 860px; margin: 0 auto var(--space-4xl);">
+      <div class="tabs-nav">
+        <button class="tab-link active" data-tab="tab-desc">Mô Tả & Thành Phần</button>
+        <button class="tab-link" data-tab="tab-usage">Hướng Dẫn Sử Dụng</button>
+        <button class="tab-link" data-tab="tab-shipping">Chính Sách Giao Hàng</button>
+      </div>
+
+      <div class="tab-content card">
+        <div class="tab-pane active" id="tab-desc">
+          <h4 style="margin-bottom: var(--space-xs);">Bảng Thành Phần Hoạt Chất Hữu Cơ:</h4>
+          <p id="pd-ingredients" style="color: var(--color-text-muted); line-height: var(--line-height-relaxed);">
+            Đang tải thành phần...
+          </p>
+          <div class="form-helper" style="margin-top: var(--space-md);">
+            Cam kết: Không chứa Paraben, không Sulfate, không dầu khoáng và không thử nghiệm trên động vật.
+          </div>
+        </div>
+
+        <div class="tab-pane" id="tab-usage">
+          <h4 style="margin-bottom: var(--space-xs);">Quy Trình Sử Dụng Chuẩn Spa Tại Nhà:</h4>
+          <p id="pd-usage" style="color: var(--color-text-muted); line-height: var(--line-height-relaxed);">
+            Đang tải hướng dẫn...
+          </p>
+        </div>
+
+        <div class="tab-pane" id="tab-shipping">
+          <h4 style="margin-bottom: var(--space-xs);">Chính Sách Giao Nhận & Đổi Trả:</h4>
+          <p style="color: var(--color-text-muted); line-height: var(--line-height-relaxed);">
+            - Đơn hàng được đóng gói bọc quà cẩn thận và giao trong vòng 1-3 ngày làm việc.<br>
+            - Hỗ trợ đổi trả miễn phí trong vòng 7 ngày nếu sản phẩm có lỗi từ nhà sản xuất hoặc hư hại trong quá trình vận chuyển.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <div>
+      <div class="section-header">
+        <span class="section-subtitle">Gợi Ý Chăm Sóc</span>
+        <h2>Sản Phẩm Cùng Liệu Trình</h2>
+      </div>
+
+      <div id="pd-related-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xl);">
+        <!-- Injected by customer.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="../../index.html" class="brand-logo" style="margin-bottom: var(--space-sm); display: inline-block;">
+          <span class="monogram">✧</span> LUMIÈRE SPA
+        </a>
+        <p>Không gian chăm sóc sức khỏe và phục hồi năng lượng cao cấp dành riêng cho bạn. Tinh tế, an yên và thuần khiết thảo dược tự nhiên.</p>
+      </div>
+      <div>
+        <h4 class="footer-title">Dịch Vụ</h4>
+        <div class="footer-links">
+          <a href="services.html" class="footer-link">Massage trị liệu đá nóng</a>
+          <a href="services.html" class="footer-link">Chăm sóc da mặt hoa sen</a>
+          <a href="services.html" class="footer-link">Massage cổ vai gáy</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-title">Về Chúng Tôi</h4>
+        <div class="footer-links">
+          <a href="about.html" class="footer-link">Câu chuyện thương hiệu</a>
+          <a href="appointments.html" class="footer-link">Chính sách hủy lịch</a>
+          <a href="profile.html" class="footer-link">Tài khoản khách hàng</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-title">Thông Tin Liên Hệ</h4>
+        <div class="footer-links">
+          <span class="footer-link"><i data-lucide="clock" style="display:inline; width:14px; height:14px;"></i> Giờ mở cửa: 08:30 - 20:30 (T2 - CN)</span>
+          <span class="footer-link"><i data-lucide="phone" style="display:inline; width:14px; height:14px;"></i> Hotline: 1900 8888 (Dữ liệu Demo)</span>
+          <span class="footer-link"><i data-lucide="map-pin" style="display:inline; width:14px; height:14px;"></i> Cơ sở độc quyền LUMIÈRE SPA</span>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 LUMIÈRE SPA. Bản quyền thuộc về thương hiệu LUMIÈRE SPA.</span>
+      <span>Phong cách Luxury Wellness & Minimalist</span>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/demo-data.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/customer.js"></script>
+</body>
+</html>

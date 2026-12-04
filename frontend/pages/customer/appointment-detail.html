@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Lịch Hẹn — LUMIÈRE SPA</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/customer.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body>
+
+  <!-- Customer Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <button class="hamburger-btn" aria-label="Mở menu di động">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <a href="../../index.html" class="brand-logo">
+        <span class="monogram">✧</span> LUMIÈRE SPA
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html" class="nav-link">Trang Chủ</a>
+        <a href="services.html" class="nav-link">Dịch Vụ Spa</a>
+        <a href="products.html" class="nav-link">Sản Phẩm</a>
+        <a href="about.html" class="nav-link">Về Chúng Tôi</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cart.html" class="action-btn" aria-label="Giỏ hàng">
+          <i data-lucide="shopping-bag"></i>
+          <span class="cart-badge">0</span>
+        </a>
+        <a href="profile.html" class="action-btn" aria-label="Tài khoản cá nhân">
+          <i data-lucide="user"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer-backdrop"></div>
+  <aside class="mobile-drawer">
+    <div class="drawer-header">
+      <span class="brand-logo"><span class="monogram">✧</span> LUMIÈRE</span>
+      <button class="drawer-close-btn action-btn" aria-label="Đóng menu">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="../../index.html" class="drawer-link">Trang Chủ</a>
+      <a href="services.html" class="drawer-link">Dịch Vụ Spa</a>
+      <a href="products.html" class="drawer-link">Sản Phẩm</a>
+      <a href="about.html" class="drawer-link">Về Chúng Tôi</a>
+      <a href="cart.html" class="drawer-link">Giỏ Hàng</a>
+      <a href="orders.html" class="drawer-link">Đơn Hàng Của Tôi</a>
+      <a href="appointments.html" class="drawer-link">Lịch Hẹn Của Tôi</a>
+      <a href="profile.html" class="drawer-link">Hồ Sơ Cá Nhân</a>
+    </nav>
+  </aside>
+
+  <!-- Breadcrumb -->
+  <div style="background-color: var(--color-bg-secondary); padding: var(--space-md) 0;">
+    <div class="container">
+      <nav class="breadcrumb">
+        <span class="breadcrumb-item"><a href="../../index.html">Trang chủ</a></span>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-item"><a href="appointments.html">Lịch hẹn</a></span>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-item active">Chi tiết lịch hẹn</span>
+      </nav>
+      <h1 style="font-size: 2.25rem; margin-bottom: 0;">Thông Tin Chi Tiết Lịch Hẹn</h1>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="account-layout">
+
+      <!-- Left Sidebar -->
+      <aside class="account-sidebar">
+        <div class="account-profile-header">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80" alt="Chị Hoàng Yến" class="account-avatar">
+          <div class="account-name">Chị Hoàng Yến</div>
+          <span class="account-tier">Thành Viên Thân Thiết</span>
+        </div>
+        <nav class="account-nav">
+          <a href="profile.html" class="account-nav-link">
+            <i data-lucide="user" style="width: 18px; height: 18px;"></i>
+            <span>Hồ Sơ Cá Nhân</span>
+          </a>
+          <a href="orders.html" class="account-nav-link">
+            <i data-lucide="package" style="width: 18px; height: 18px;"></i>
+            <span>Lịch Sử Đơn Hàng</span>
+          </a>
+          <a href="appointments.html" class="account-nav-link active">
+            <i data-lucide="calendar" style="width: 18px; height: 18px;"></i>
+            <span>Lịch Hẹn Spa</span>
+          </a>
+          <a href="../../index.html" class="account-nav-link" style="color: var(--color-danger);" onclick="localStorage.removeItem('lumiere_user')">
+            <i data-lucide="log-out" style="width: 18px; height: 18px;"></i>
+            <span>Đăng Xuất</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Right Content -->
+      <div id="appointment-detail-view" class="account-content">
+
+        <div class="account-card">
+          <!-- Card Header -->
+          <div class="account-card-header">
+            <div>
+              <span style="font-size: 13.5px; color: var(--color-text-muted);">Mã lịch hẹn:</span>
+              <span id="apt-code" class="history-item-code" style="font-size: 1.35rem; margin-left: 6px;">BK-20261111-041</span>
+              <span class="form-helper" style="margin-left: 12px;">Ngày hẹn: <strong id="apt-date">11/11/2026</strong> &bull; <span id="apt-timeslot">14:30 - 15:45</span></span>
+            </div>
+            <div>
+              <span id="apt-status-badge" class="badge badge-confirmed">Đã Xác Nhận</span>
+            </div>
+          </div>
+
+          <!-- Therapist & Location Box -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); margin-bottom: var(--space-xl); padding-bottom: var(--space-xl); border-bottom: 1px solid var(--color-border-subtle);">
+            
+            <!-- Assigned Therapist -->
+            <div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.15rem; color: var(--color-primary-dark); margin-bottom: var(--space-sm);">
+                Kỹ Thuật Viên Phục Vụ
+              </h3>
+              <div style="display: flex; align-items: center; gap: var(--space-md);">
+                <img id="apt-therapist-avatar" src="" alt="Therapist" style="width: 64px; height: 64px; border-radius: var(--radius-full); object-fit: cover; border: 2px solid var(--color-accent-gold);">
+                <div>
+                  <h4 id="apt-therapist-name" style="font-size: 1.1rem; margin-bottom: 2px;">Nguyễn Mai Phương</h4>
+                  <div class="form-helper">Chuyên viên massage trị liệu chuyên sâu</div>
+                  <div style="color: var(--color-accent-gold); font-size: 13px; margin-top: 2px;">★★★★★ (4.9 / 5.0)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Location & Address -->
+            <div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.15rem; color: var(--color-primary-dark); margin-bottom: var(--space-sm);">
+                Địa Điểm Thực Hiện Liệu Trình
+              </h3>
+              <div style="font-size: 14.5px; line-height: 1.6;">
+                <div><strong>LUMIÈRE SPA VIỆT NAM</strong></div>
+                <div style="color: var(--color-text-muted);">128 Nguyễn Trãi, Phường Bến Thành, Quận 1, TP. HCM</div>
+                <div class="form-helper" style="margin-top: 4px;">✧ Quý khách vui lòng có mặt trước 10 phút để thưởng thức trà hoa cúc thảo mộc đón tiếp và ngâm chân hoa hồng.</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Services Breakdown -->
+          <h3 style="font-family: var(--font-serif); font-size: 1.25rem; color: var(--color-primary-dark); margin-bottom: var(--space-md);">
+            Dịch Vụ Đã Đặt
+          </h3>
+          <div id="apt-services-list" style="margin-bottom: var(--space-lg);">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Extra Metadata -->
+          <div style="background-color: var(--color-bg-secondary); padding: var(--space-md); border-radius: var(--radius-md); margin-bottom: var(--space-xl);">
+            <div style="margin-bottom: 6px; font-size: 14px;">
+              <strong>Thời lượng dự kiến:</strong> <span id="apt-duration">60 phút trị liệu (+15 phút nghỉ ngơi & vệ sinh phòng)</span>
+            </div>
+            <div style="font-size: 14px;">
+              <strong>Ghi chú sức khỏe:</strong> <span id="apt-health-notes" style="font-style: italic;">Khách mong muốn massage lực vừa phải vùng vai gáy</span>
+            </div>
+          </div>
+
+          <!-- Total Calculation -->
+          <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: var(--space-md); border-top: 1px solid var(--color-border-subtle); margin-bottom: var(--space-2xl);">
+            <span style="font-size: 1.125rem; font-weight: 600;">Tổng thanh toán tại quầy Spa:</span>
+            <span id="apt-total-price" style="font-size: 1.6rem; font-weight: 700; color: var(--color-primary-dark);">650.000đ</span>
+          </div>
+
+          <!-- Action Buttons -->
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+            <a href="appointments.html" class="btn btn-secondary btn-sm">&larr; Quay lại danh sách lịch hẹn</a>
+            <div style="display: flex; gap: var(--space-sm);">
+              <button id="apt-cancel-btn" class="btn btn-secondary btn-sm" style="color: var(--color-danger); border-color: var(--color-danger); display: none;">
+                Hủy Lịch Hẹn Này
+              </button>
+              <button id="apt-review-btn" class="btn btn-gold btn-sm" style="display: none;">
+                Đánh Giá Dịch Vụ
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Review Modal Component -->
+  <div id="review-modal" class="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+      <div class="modal-header">
+        <h3 id="review-modal-title" class="modal-title">Đánh Giá Dịch Vụ Spa</h3>
+        <button class="modal-close" onclick="Lumiere.Modal.close('review-modal')" aria-label="Đóng">&times;</button>
+      </div>
+
+      <form id="review-form">
+        <div class="modal-body">
+          <div style="margin-bottom: var(--space-md);">
+            <div id="review-item-type" style="font-size: 12px; text-transform: uppercase; color: var(--color-primary); letter-spacing: 1px;">Dịch vụ đã hoàn tất</div>
+            <h4 id="review-item-name" style="font-family: var(--font-serif); font-size: 1.25rem; margin: 4px 0 0;">Massage Trị Liệu Đá Nóng Thảo Dược</h4>
+          </div>
+
+          <div class="form-group" style="text-align: center; margin: var(--space-lg) 0;">
+            <label class="form-label" style="margin-bottom: var(--space-xs);">Mức độ hài lòng của quý khách</label>
+            <div id="review-stars" class="star-rating-input">
+              <span class="star active" data-value="1">★</span>
+              <span class="star active" data-value="2">★</span>
+              <span class="star active" data-value="3">★</span>
+              <span class="star active" data-value="4">★</span>
+              <span class="star active" data-value="5">★</span>
+            </div>
+            <input type="hidden" id="review-rating-value" value="5">
+          </div>
+
+          <div class="form-group">
+            <label for="review-comment" class="form-label">Cảm nhận chi tiết của quý khách <span class="required">*</span></label>
+            <textarea id="review-comment" class="form-textarea" rows="4" placeholder="Chia sẻ về tay nghề kỹ thuật viên, không gian phòng, mùi hương thảo mộc và cảm giác sau liệu trình..." required></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="Lumiere.Modal.close('review-modal')">Hủy</button>
+          <button type="submit" class="btn btn-primary btn-sm">Gửi Đánh Giá</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3 class="footer-brand-title">LUMIÈRE SPA</h3>
+        <p class="footer-tagline">
+          Không gian trị liệu tinh tế và chăm sóc sức khỏe toàn diện. Đánh thức các giác quan và tái tạo năng lượng nguyên bản.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Khám Phá</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">Về Chúng Tôi</a></li>
+          <li><a href="products.html">Mỹ Phẩm Hữu Cơ</a></li>
+          <li><a href="orders.html">Tra Cứu Đơn Hàng</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Thông Tin Liên Hệ</h4>
+        <div class="footer-contact-item">
+          <i data-lucide="map-pin"></i>
+          <span>128 Nguyễn Trãi, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh</span>
+        </div>
+        <div class="footer-contact-item">
+          <i data-lucide="phone"></i>
+          <span>Hotline: 028 3822 6868</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LUMIÈRE SPA. Bản quyền đã được đăng ký.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/demo-data.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/customer.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

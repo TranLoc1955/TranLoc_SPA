@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh Toán & Đặt Hàng — LUMIÈRE SPA</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/customer.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body>
+
+  <!-- Customer Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <button class="hamburger-btn" aria-label="Mở menu di động">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <a href="../../index.html" class="brand-logo">
+        <span class="monogram">✧</span> LUMIÈRE SPA
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html" class="nav-link">Trang Chủ</a>
+        <a href="services.html" class="nav-link">Dịch Vụ Spa</a>
+        <a href="products.html" class="nav-link">Sản Phẩm</a>
+        <a href="about.html" class="nav-link">Về Chúng Tôi</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cart.html" class="action-btn" aria-label="Giỏ hàng">
+          <i data-lucide="shopping-bag"></i>
+          <span class="cart-badge">0</span>
+        </a>
+        <a href="profile.html" class="action-btn" aria-label="Tài khoản cá nhân">
+          <i data-lucide="user"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div style="background-color: var(--color-bg-secondary); padding: var(--space-md) 0;">
+    <div class="container">
+      <nav class="breadcrumb">
+        <span class="breadcrumb-item"><a href="../../index.html">Trang chủ</a></span>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-item"><a href="cart.html">Giỏ hàng</a></span>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-item active">Thanh toán</span>
+      </nav>
+      <h1 style="font-size: 2.25rem; margin-bottom: 0;">Thông Tin Đặt Hàng & Giao Hàng</h1>
+    </div>
+  </div>
+
+  <main class="container section">
+    <form id="checkout-form" class="checkout-grid">
+
+      <!-- Left Column: Shipping & Payment Form -->
+      <div>
+        <!-- Shipping Address Card -->
+        <div class="account-card">
+          <div class="account-card-header">
+            <h2 class="account-card-title">1. Thông Tin Người Nhận</h2>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+            <div class="form-group">
+              <label for="chk-name" class="form-label">Họ và tên người nhận <span class="required">*</span></label>
+              <input type="text" id="chk-name" class="form-input" placeholder="Ví dụ: Hoàng Yến" value="Chị Hoàng Yến" required>
+            </div>
+            <div class="form-group">
+              <label for="chk-phone" class="form-label">Số điện thoại liên hệ <span class="required">*</span></label>
+              <input type="tel" id="chk-phone" class="form-input" placeholder="Ví dụ: 0912 345 678" value="0912345678" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="chk-email" class="form-label">Địa chỉ Email (Nhận mã đơn & hóa đơn)</label>
+            <input type="email" id="chk-email" class="form-input" placeholder="hoangyen@example.com" value="hoangyen@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="chk-address" class="form-label">Địa chỉ nhận hàng chi tiết <span class="required">*</span></label>
+            <textarea id="chk-address" class="form-textarea" rows="3" placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố..." required>Số 18 Phố Huế, Phường Hàng Bài, Quận Hoàn Kiếm, Hà Nội</textarea>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="chk-notes" class="form-label">Ghi chú giao hàng (Tùy chọn)</label>
+            <input type="text" id="chk-notes" class="form-input" placeholder="Ví dụ: Giao vào giờ hành chính, gọi trước khi đến...">
+          </div>
+        </div>
+
+        <!-- Payment Method Selection Card -->
+        <div class="account-card">
+          <div class="account-card-header">
+            <h2 class="account-card-title">2. Phương Thức Thanh Toán</h2>
+          </div>
+
+          <div class="form-group">
+            <label class="form-radio" style="padding: var(--space-md); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); margin-bottom: var(--space-sm);">
+              <input type="radio" name="payment_method" value="COD" checked>
+              <div>
+                <strong>Thanh toán khi nhận hàng (COD)</strong>
+                <div class="form-helper">Quý khách thanh toán tiền mặt trực tiếp cho nhân viên vận chuyển khi nhận kiện hàng.</div>
+              </div>
+            </label>
+
+            <label class="form-radio" style="padding: var(--space-md); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md);">
+              <input type="radio" name="payment_method" value="bank_transfer">
+              <div>
+                <strong>Chuyển khoản ngân hàng qua mã VietQR</strong>
+                <div class="form-helper">Chuyển khoản nhanh 24/7 qua ứng dụng ngân hàng di động, quét mã QR tự động điền số tiền.</div>
+              </div>
+            </label>
+          </div>
+
+          <!-- VietQR Preview Box (Shown if bank transfer is selected) -->
+          <div id="bank-transfer-info" class="vietqr-card" style="display: none;">
+            <div style="font-weight: 600; color: var(--color-primary-dark); margin-bottom: var(--space-xs);">
+              THÔNG TIN TÀI KHOẢN CHÍNH THỨC CỦA LUMIÈRE SPA
+            </div>
+            <div style="font-size: 13.5px; color: var(--color-text-muted); margin-bottom: var(--space-md);">
+              Ngân hàng Quân Đội (MB Bank) &bull; Chi nhánh TP. Hồ Chí Minh
+            </div>
+
+            <!-- Stylized QR Container -->
+            <div style="display: inline-block; padding: 12px; background: #fff; border-radius: var(--radius-md); border: 1px solid var(--color-border-subtle);">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://lumiere.vn/pay/DEMO" alt="VietQR Payment Code" style="width: 150px; height: 150px; display: block;">
+            </div>
+
+            <div style="margin-top: var(--space-md); font-size: 14px;">
+              <div>Số tài khoản: <strong style="font-size: 1.1rem; color: var(--color-primary-dark); font-family: monospace;">0988889999</strong></div>
+              <div>Chủ tài khoản: <strong>CÔNG TY TNHH LUMIERE WELLNESS SPA</strong></div>
+              <div style="margin-top: 6px;" class="form-helper">Cú pháp chuyển khoản sẽ được tự động tạo kèm mã đơn hàng sau khi ấn Xác nhận.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Sticky Summary -->
+      <div>
+        <div class="sticky-order-summary">
+          <h2 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: var(--space-md);">
+            Kiện Hàng Của Bạn
+          </h2>
+
+          <div id="checkout-items-list" style="margin-bottom: var(--space-md); max-height: 280px; overflow-y: auto; padding-right: 4px;">
+            <!-- Rendered by Lumiere.CheckoutPage -->
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+            <span style="color: var(--color-text-muted);">Tạm tính:</span>
+            <span id="checkout-subtotal" style="font-weight: 600;">0đ</span>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-md);">
+            <span style="color: var(--color-text-muted);">Phí vận chuyển:</span>
+            <span style="font-weight: 600; color: var(--color-primary);">Miễn phí toàn quốc</span>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-xl);">
+            <span style="font-size: 1.125rem; font-weight: 600;">Tổng thanh toán:</span>
+            <span id="checkout-total" style="font-size: 1.5rem; font-weight: 700; color: var(--color-primary-dark);">0đ</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-bottom: var(--space-md);">
+            Xác Nhận & Hoàn Tất Đặt Hàng
+          </button>
+
+          <div class="form-helper" style="text-align: center;">
+            Bằng việc nhấn đặt hàng, quý khách đồng ý với <a href="about.html" style="text-decoration: underline;">Điều khoản dịch vụ</a> của LUMIÈRE SPA.
+          </div>
+        </div>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3 class="footer-brand-title">LUMIÈRE SPA</h3>
+        <p class="footer-tagline">
+          Không gian trị liệu tinh tế và chăm sóc sức khỏe toàn diện. Đánh thức các giác quan và tái tạo năng lượng nguyên bản.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Dịch Vụ Chữ Ký</h4>
+        <ul class="footer-links">
+          <li><a href="services.html">Massage Đá Nóng Thảo Dược</a></li>
+          <li><a href="services.html">Tái Sinh Da Mặt Hoa Sen</a></li>
+          <li><a href="services.html">Gội Đầu Dưỡng Sinh Chuyên Sâu</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Khám Phá</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">Về Chúng Tôi</a></li>
+          <li><a href="products.html">Mỹ Phẩm Hữu Cơ</a></li>
+          <li><a href="orders.html">Tra Cứu Đơn Hàng</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Thông Tin Liên Hệ</h4>
+        <div class="footer-contact-item">
+          <i data-lucide="map-pin"></i>
+          <span>128 Nguyễn Trãi, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh</span>
+        </div>
+        <div class="footer-contact-item">
+          <i data-lucide="phone"></i>
+          <span>Hotline: 028 3822 6868</span>
+        </div>
+        <div class="footer-contact-item">
+          <i data-lucide="clock"></i>
+          <span>09:00 – 21:00 hàng ngày</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LUMIÈRE SPA. Bản quyền đã được đăng ký.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/demo-data.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/customer.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

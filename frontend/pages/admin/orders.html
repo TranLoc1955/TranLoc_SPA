@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản Lý Đơn Hàng & Duyệt Thanh Toán — LUMIÈRE SPA</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Foundation & Admin Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-brand">
+        <span class="sidebar-brand-text">LUMIÈRE</span>
+        <span class="sidebar-brand-badge">ADMIN</span>
+      </a>
+      <button class="sidebar-toggle-btn" title="Thu gọn menu" aria-label="Toggle Sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-menu">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Tổng quan</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📊</span>
+            <span class="sidebar-link-text">Dashboard Vận Hành</span>
+          </div>
+        </a>
+        <a href="reports.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📈</span>
+            <span class="sidebar-link-text">Báo Cáo Doanh Thu</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý kinh doanh</div>
+        <a href="products.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌿</span>
+            <span class="sidebar-link-text">Sản Phẩm & Kho</span>
+          </div>
+          <span class="sidebar-badge">2</span>
+        </a>
+        <a href="categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📁</span>
+            <span class="sidebar-link-text">Danh Mục SP & DV</span>
+          </div>
+        </a>
+        <a href="orders.html" class="sidebar-link active">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📦</span>
+            <span class="sidebar-link-text">Quản Lý Đơn Hàng</span>
+          </div>
+          <span class="sidebar-badge sidebar-badge-amber">2</span>
+        </a>
+        <a href="vouchers.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🎟️</span>
+            <span class="sidebar-link-text">Mã Ưu Đãi (Voucher)</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý dịch vụ</div>
+        <a href="services.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">✨</span>
+            <span class="sidebar-link-text">Menu Dịch Vụ Spa</span>
+          </div>
+        </a>
+        <a href="service-categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📂</span>
+            <span class="sidebar-link-text">Danh Mục Dịch Vụ</span>
+          </div>
+        </a>
+        <a href="appointments.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📅</span>
+            <span class="sidebar-link-text">Lịch Hẹn & Điều Phối</span>
+          </div>
+          <span class="sidebar-badge">3</span>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý nhân sự</div>
+        <a href="staff.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">👩‍⚕️</span>
+            <span class="sidebar-link-text">Đội Ngũ Kỹ Thuật Viên</span>
+          </div>
+        </a>
+        <a href="schedules.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🕒</span>
+            <span class="sidebar-link-text">Phân Ca & Ngày Nghỉ</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Chăm sóc khách hàng</div>
+        <a href="reviews.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">⭐</span>
+            <span class="sidebar-link-text">Kiểm Duyệt Đánh Giá</span>
+          </div>
+        </a>
+        <a href="chatbot.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🤖</span>
+            <span class="sidebar-link-text">Nhật Ký AI Chatbot</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Hệ thống</div>
+        <a href="activity-logs.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📝</span>
+            <span class="sidebar-link-text">Nhật Ký Hoạt Động</span>
+          </div>
+        </a>
+        <a href="../../index.html" class="sidebar-link" target="_blank">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌐</span>
+            <span class="sidebar-link-text">Xem Trang Khách Hàng</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="../customer/login.html" class="sidebar-link">
+        <div class="sidebar-link-content">
+          <span class="sidebar-link-icon">🚪</span>
+          <span class="sidebar-link-text">Đăng Xuất</span>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-toggle" aria-label="Open mobile menu">☰</button>
+        <div class="topbar-breadcrumb">
+          <a href="dashboard.html">Admin</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Quản Lý Đơn Hàng</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="admin-notification-btn" title="Thông báo hệ thống">
+          🔔<span class="notification-dot"></span>
+        </button>
+        <div class="admin-user-profile">
+          <div class="admin-avatar">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=80" alt="Avatar Admin">
+          </div>
+          <div class="admin-user-info">
+            <span class="admin-user-name">Trần Gia Bảo</span>
+            <span class="admin-user-role">Quản Trị Viên</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 class="page-title">Quản Lý Đơn Hàng & Đối Soát Thanh Toán (FR-ORD-002)</h1>
+          <p class="page-subtitle">Kiểm soát quy trình đóng gói, vận chuyển và đối soát giao dịch chuyển khoản VietQR.</p>
+        </div>
+      </div>
+
+      <!-- Table Card -->
+      <div class="admin-card">
+        <div class="table-toolbar">
+          <div class="toolbar-search">
+            <span class="toolbar-search-icon">🔍</span>
+            <input type="text" id="orderSearchInput" placeholder="Tìm mã đơn (#ORD-...), tên khách, SĐT..." oninput="filterOrders()">
+          </div>
+
+          <div class="toolbar-filters">
+            <select id="orderStatusFilter" class="admin-select" onchange="filterOrders()">
+              <option value="all">Tất cả trạng thái đơn</option>
+              <option value="pending">Chờ xử lý (Pending)</option>
+              <option value="confirmed">Đã xác nhận (Confirmed)</option>
+              <option value="processing">Đang đóng gói (Processing)</option>
+              <option value="shipping">Đang giao hàng (Shipping)</option>
+              <option value="delivered">Đã giao thành công (Delivered)</option>
+              <option value="cancelled">Đã hủy (Cancelled)</option>
+            </select>
+
+            <select id="paymentStatusFilter" class="admin-select" onchange="filterOrders()">
+              <option value="all">Tất cả trạng thái thanh toán</option>
+              <option value="paid">Đã thanh toán (Paid)</option>
+              <option value="unpaid">Chưa thu tiền (Unpaid)</option>
+            </select>
+
+            <select id="paymentMethodFilter" class="admin-select" onchange="filterOrders()">
+              <option value="all">Mọi phương thức</option>
+              <option value="bank_transfer">Chuyển khoản VietQR</option>
+              <option value="cod">Tiền mặt (COD)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Mã Đơn</th>
+                <th>Khách Hàng</th>
+                <th>Ngày Đặt</th>
+                <th>Tổng Tiền</th>
+                <th>Phương Thức</th>
+                <th>Thanh Toán</th>
+                <th>Trạng Thái Đơn</th>
+                <th>Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="admin-pagination">
+          <div id="orderPaginationInfo">Hiển thị 12 đơn hàng</div>
+          <div class="pagination-controls">
+            <button class="page-btn active">1</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Quick Status Change Modal -->
+  <div class="admin-modal-backdrop" id="statusChangeModal">
+    <div class="admin-modal" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Cập Nhật Trạng Thái Đơn Hàng</h3>
+        <button class="modal-close-btn" data-close-modal="statusChangeModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="changeOrderId">
+        <div class="form-group">
+          <label class="form-label">Mã đơn hàng: <strong id="changeOrderCode"></strong></label>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Chọn trạng thái mới <span class="req">*</span></label>
+          <select id="newStatusSelect" class="form-select">
+            <option value="pending">Chờ xử lý (Pending)</option>
+            <option value="confirmed">Đã xác nhận (Confirmed)</option>
+            <option value="processing">Đang đóng gói (Processing)</option>
+            <option value="shipping">Đang giao hàng (Shipping)</option>
+            <option value="delivered">Đã giao thành công (Delivered)</option>
+            <option value="cancelled">Hủy đơn hàng (Cancelled)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ghi chú vận hành / lý do thay đổi</label>
+          <textarea id="changeStatusNote" class="form-textarea" placeholder="Nhập ghi chú điều phối giao hàng nếu có..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="statusChangeModal">Đóng</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveOrderStatus()">Cập Nhật</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/admin-demo-data.js"></script>
+  <script src="../../assets/js/admin.js"></script>
+  <script>
+    let orderList = [];
+
+    document.addEventListener('DOMContentLoaded', function () {
+      orderList = [...window.AdminDemoData.orders];
+      renderOrders(orderList);
+    });
+
+    function renderOrders(items) {
+      const tbody = document.getElementById('ordersTableBody');
+      const formatVND = window.AdminDemoData.formatVND;
+
+      if (!items || items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 40px; color: var(--color-text-muted);">Không tìm thấy đơn hàng nào khớp với điều kiện lọc.</td></tr>`;
+        document.getElementById('orderPaginationInfo').innerText = 'Hiển thị 0 đơn hàng';
+        return;
+      }
+
+      tbody.innerHTML = items.map(o => {
+        const canApproveBank = o.paymentMethod === 'bank_transfer' && o.paymentStatus === 'unpaid';
+        return `
+          <tr>
+            <td>
+              <a href="order-detail.html?id=${o.id}" style="font-weight: 700; color: var(--color-primary-dark); text-decoration: none;">
+                ${o.code}
+              </a>
+            </td>
+            <td>
+              <div style="font-weight: 600;">${o.customerName}</div>
+              <div style="font-size: 11.5px; color: var(--color-text-muted);">${o.customerPhone}</div>
+            </td>
+            <td>
+              <div>${o.date}</div>
+              <div style="font-size: 11px; color: var(--color-text-muted);">${o.createdAt.split(' ')[1] || ''}</div>
+            </td>
+            <td><strong style="color: var(--color-primary-dark); font-size: 13.5px;">${formatVND(o.total)}</strong></td>
+            <td>
+              <span style="font-size: 12px; font-weight: 500;">
+                ${o.paymentMethod === 'bank_transfer' ? '🏦 VietQR' : '💵 Tiền mặt (COD)'}
+              </span>
+            </td>
+            <td>
+              <span class="admin-badge badge-${o.paymentStatus}">
+                ${o.paymentStatus === 'paid' ? 'Đã thanh toán' : 'Chưa thu tiền'}
+              </span>
+            </td>
+            <td>
+              <span class="admin-badge badge-${o.status}">
+                ${o.status === 'pending' ? 'Chờ xử lý' : o.status === 'confirmed' ? 'Đã xác nhận' : o.status === 'processing' ? 'Đang gói hàng' : o.status === 'shipping' ? 'Đang giao' : o.status === 'delivered' ? 'Đã nhận' : 'Đã hủy'}
+              </span>
+            </td>
+            <td>
+              <div class="admin-actions">
+                <a href="order-detail.html?id=${o.id}" class="admin-btn-icon" title="Xem chi tiết đơn">👁️</a>
+                <button class="admin-btn-icon" title="Cập nhật trạng thái" onclick="openStatusChangeModal(${o.id})">🔄</button>
+                ${canApproveBank ? `
+                  <button class="admin-btn-icon" style="color: #2D6A4F; font-weight: bold;" title="Duyệt chuyển khoản VietQR" onclick="quickApproveBank(${o.id})">💳</button>
+                ` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('orderPaginationInfo').innerText = `Hiển thị ${items.length} trên ${orderList.length} đơn hàng`;
+    }
+
+    function filterOrders() {
+      const q = document.getElementById('orderSearchInput').value.toLowerCase().trim();
+      const status = document.getElementById('orderStatusFilter').value;
+      const payStatus = document.getElementById('paymentStatusFilter').value;
+      const payMethod = document.getElementById('paymentMethodFilter').value;
+
+      const filtered = orderList.filter(o => {
+        const matchQ = o.code.toLowerCase().includes(q) || o.customerName.toLowerCase().includes(q) || o.customerPhone.includes(q);
+        const matchStatus = status === 'all' || o.status === status;
+        const matchPayStatus = payStatus === 'all' || o.paymentStatus === payStatus;
+        const matchPayMethod = payMethod === 'all' || o.paymentMethod === payMethod;
+        return matchQ && matchStatus && matchPayStatus && matchPayMethod;
+      });
+
+      renderOrders(filtered);
+    }
+
+    function quickApproveBank(id) {
+      const o = orderList.find(item => item.id === id);
+      if (!o) return;
+
+      AdminApp.confirmDialog({
+        title: 'Đối soát chuyển khoản VietQR',
+        message: `Bạn xác nhận đã kiểm tra tài khoản ngân hàng của Spa và nhận đủ số tiền ${window.AdminDemoData.formatVND(o.total)} từ khách ${o.customerName}?`,
+        confirmText: 'Xác nhận ĐÃ THANH TOÁN',
+        confirmClass: 'btn-primary',
+        onConfirm: () => {
+          o.paymentStatus = 'paid';
+          o.status = 'confirmed';
+          AdminApp.showToast(`Đã duyệt thanh toán thành công đơn ${o.code}! Trạng thái chuyển sang ĐÃ XÁC NHẬN.`, 'success');
+          filterOrders();
+        }
+      });
+    }
+
+    function openStatusChangeModal(id) {
+      const o = orderList.find(item => item.id === id);
+      if (!o) return;
+      document.getElementById('changeOrderId').value = o.id;
+      document.getElementById('changeOrderCode').innerText = o.code;
+      document.getElementById('newStatusSelect').value = o.status;
+      document.getElementById('changeStatusNote').value = '';
+      AdminApp.openModal('statusChangeModal');
+    }
+
+    function saveOrderStatus() {
+      const id = parseInt(document.getElementById('changeOrderId').value, 10);
+      const newStatus = document.getElementById('newStatusSelect').value;
+      const o = orderList.find(item => item.id === id);
+      if (o) {
+        o.status = newStatus;
+        if (newStatus === 'delivered' && o.paymentMethod === 'cod') {
+          o.paymentStatus = 'paid'; // Shipper collected COD
+        }
+        AdminApp.showToast(`Đã cập nhật đơn hàng ${o.code} sang trạng thái "${newStatus.toUpperCase()}"!`, 'success');
+      }
+      AdminApp.closeModal('statusChangeModal');
+      filterOrders();
+    }
+  </script>
+</body>
+</html>

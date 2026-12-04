@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Đơn Hàng — LUMIÈRE SPA</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/customer.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body>
+
+  <!-- Customer Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <button class="hamburger-btn" aria-label="Mở menu di động">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <a href="../../index.html" class="brand-logo">
+        <span class="monogram">✧</span> LUMIÈRE SPA
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="../../index.html" class="nav-link">Trang Chủ</a>
+        <a href="services.html" class="nav-link">Dịch Vụ Spa</a>
+        <a href="products.html" class="nav-link">Sản Phẩm</a>
+        <a href="about.html" class="nav-link">Về Chúng Tôi</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cart.html" class="action-btn" aria-label="Giỏ hàng">
+          <i data-lucide="shopping-bag"></i>
+          <span class="cart-badge">0</span>
+        </a>
+        <a href="profile.html" class="action-btn" aria-label="Tài khoản cá nhân">
+          <i data-lucide="user"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer-backdrop"></div>
+  <aside class="mobile-drawer">
+    <div class="drawer-header">
+      <span class="brand-logo"><span class="monogram">✧</span> LUMIÈRE</span>
+      <button class="drawer-close-btn action-btn" aria-label="Đóng menu">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="../../index.html" class="drawer-link">Trang Chủ</a>
+      <a href="services.html" class="drawer-link">Dịch Vụ Spa</a>
+      <a href="products.html" class="drawer-link">Sản Phẩm</a>
+      <a href="about.html" class="drawer-link">Về Chúng Tôi</a>
+      <a href="cart.html" class="drawer-link">Giỏ Hàng</a>
+      <a href="orders.html" class="drawer-link">Đơn Hàng Của Tôi</a>
+      <a href="profile.html" class="drawer-link">Hồ Sơ Cá Nhân</a>
+    </nav>
+  </aside>
+
+  <!-- Breadcrumb -->
+  <div style="background-color: var(--color-bg-secondary); padding: var(--space-md) 0;">
+    <div class="container">
+      <nav class="breadcrumb">
+        <span class="breadcrumb-item"><a href="../../index.html">Trang chủ</a></span>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-item"><a href="orders.html">Đơn hàng</a></span>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-item active">Chi tiết đơn hàng</span>
+      </nav>
+      <h1 style="font-size: 2.25rem; margin-bottom: 0;">Thông Tin Chi Tiết Đơn Hàng</h1>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="account-layout">
+
+      <!-- Left Sidebar -->
+      <aside class="account-sidebar">
+        <div class="account-profile-header">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80" alt="Chị Hoàng Yến" class="account-avatar">
+          <div class="account-name">Chị Hoàng Yến</div>
+          <span class="account-tier">Thành Viên Thân Thiết</span>
+        </div>
+        <nav class="account-nav">
+          <a href="profile.html" class="account-nav-link">
+            <i data-lucide="user" style="width: 18px; height: 18px;"></i>
+            <span>Hồ Sơ Cá Nhân</span>
+          </a>
+          <a href="orders.html" class="account-nav-link active">
+            <i data-lucide="package" style="width: 18px; height: 18px;"></i>
+            <span>Lịch Sử Đơn Hàng</span>
+          </a>
+          <a href="appointments.html" class="account-nav-link">
+            <i data-lucide="calendar" style="width: 18px; height: 18px;"></i>
+            <span>Lịch Hẹn Spa</span>
+          </a>
+          <a href="../../index.html" class="account-nav-link" style="color: var(--color-danger);" onclick="localStorage.removeItem('lumiere_user')">
+            <i data-lucide="log-out" style="width: 18px; height: 18px;"></i>
+            <span>Đăng Xuất</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Right Content -->
+      <div id="order-detail-view" class="account-content">
+
+        <!-- Header Card -->
+        <div class="account-card">
+          <div class="account-card-header">
+            <div>
+              <span style="font-size: 13.5px; color: var(--color-text-muted);">Mã đơn hàng:</span>
+              <span id="od-code" class="history-item-code" style="font-size: 1.35rem; margin-left: 6px;">ORD-20261109-082</span>
+              <span class="form-helper" style="margin-left: 12px;">Ngày đặt: <strong id="od-date">09/11/2026</strong></span>
+            </div>
+            <div>
+              <span id="od-status-badge" class="badge badge-pending">Chờ Xử Lý</span>
+            </div>
+          </div>
+
+          <!-- Recipient Snapshot -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); margin-bottom: var(--space-xl);">
+            <div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.15rem; color: var(--color-primary-dark); margin-bottom: var(--space-xs);">
+                Địa Chỉ Nhận Hàng
+              </h3>
+              <div style="font-size: 14.5px; line-height: 1.6;">
+                <div>Họ tên: <strong id="od-name">Chị Hoàng Yến</strong></div>
+                <div>Điện thoại: <strong id="od-phone">0912 345 678</strong></div>
+                <div>Địa chỉ: <span id="od-address">Số 18 Phố Huế, Hoàn Kiếm, Hà Nội</span></div>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.15rem; color: var(--color-primary-dark); margin-bottom: var(--space-xs);">
+                Thanh Toán
+              </h3>
+              <div style="font-size: 14.5px; line-height: 1.6;">
+                <div>Hình thức: <strong id="od-payment-method">Chuyển khoản VietQR</strong></div>
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+                  Trạng thái: <span id="od-payment-status" class="badge badge-pending">Chưa thanh toán</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Products Table -->
+          <h3 style="font-family: var(--font-serif); font-size: 1.25rem; color: var(--color-primary-dark); margin-bottom: var(--space-md);">
+            Danh Sách Sản Phẩm
+          </h3>
+          <div class="table-container" style="border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md);">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Sản phẩm</th>
+                  <th>Đơn giá</th>
+                  <th>Số lượng</th>
+                  <th>Tổng dòng</th>
+                </tr>
+              </thead>
+              <tbody id="od-items-tbody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Totals Breakdown -->
+          <div style="max-width: 320px; margin-left: auto; margin-top: var(--space-lg); font-size: 14px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="color: var(--color-text-muted);">Tạm tính:</span>
+              <span id="od-subtotal" style="font-weight: 600;">900.000đ</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px; color: var(--color-success);">
+              <span>Giảm giá voucher:</span>
+              <span id="od-discount">- 180.000đ</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="color: var(--color-text-muted);">Phí vận chuyển:</span>
+              <span id="od-shipping" style="color: var(--color-primary);">Miễn phí</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div style="display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 700; color: var(--color-primary-dark);">
+              <span>Tổng thanh toán:</span>
+              <span id="od-total">720.000đ</span>
+            </div>
+          </div>
+
+          <!-- Bottom Actions -->
+          <div style="margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+            <a href="orders.html" class="btn btn-secondary btn-sm">&larr; Quay lại danh sách đơn hàng</a>
+            <div style="display: flex; gap: var(--space-sm);">
+              <button id="od-cancel-order-btn" class="btn btn-secondary btn-sm" style="color: var(--color-danger); border-color: var(--color-danger); display: none;">
+                Hủy Đơn Hàng Này
+              </button>
+              <a href="order-tracking.html" class="btn btn-primary btn-sm">Theo Dõi Vận Chuyển</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3 class="footer-brand-title">LUMIÈRE SPA</h3>
+        <p class="footer-tagline">
+          Không gian trị liệu tinh tế và chăm sóc sức khỏe toàn diện. Đánh thức các giác quan và tái tạo năng lượng nguyên bản.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Khám Phá</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">Về Chúng Tôi</a></li>
+          <li><a href="products.html">Mỹ Phẩm Hữu Cơ</a></li>
+          <li><a href="orders.html">Tra Cứu Đơn Hàng</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Thông Tin Liên Hệ</h4>
+        <div class="footer-contact-item">
+          <i data-lucide="map-pin"></i>
+          <span>128 Nguyễn Trãi, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh</span>
+        </div>
+        <div class="footer-contact-item">
+          <i data-lucide="phone"></i>
+          <span>Hotline: 028 3822 6868</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LUMIÈRE SPA. Bản quyền đã được đăng ký.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/demo-data.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/customer.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

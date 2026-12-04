@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng Nhập — LUMIÈRE SPA</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/customer.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body style="background-color: var(--color-bg-primary);">
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <a href="../../index.html" class="brand-logo" style="margin-bottom: var(--space-sm);">
+          <span class="monogram">✧</span> TranLoc SPA
+        </a>
+        <h1 style="font-size: 1.75rem; margin-bottom: 4px;">Đăng Nhập Tài Khoản</h1>
+        <p style="color: var(--color-text-muted); font-size: 14px; margin-bottom: 0;">
+          Trải nghiệm dịch vụ cá nhân hóa và quản lý lịch hẹn
+        </p>
+      </div>
+
+      <form id="customer-login-form">
+        <div class="form-group">
+          <label for="login-ident" class="form-label">Email hoặc Số điện thoại <span class="required">*</span></label>
+          <input type="text" id="login-ident" class="form-input" placeholder="Nhập email hoặc số điện thoại" required>
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <label for="login-password" class="form-label">Mật khẩu <span class="required">*</span></label>
+            <a href="javascript:void(0)" onclick="Lumiere.Toast.show('Vui lòng liên hệ hotline 0778591167 để đặt lại mật khẩu!', 'info')" style="font-size: 12.5px; color: var(--color-text-muted); text-decoration: underline;">Quên mật khẩu?</a>
+          </div>
+          <div style="position: relative;">
+            <input type="password" id="login-password" class="form-input" placeholder="Nhập mật khẩu của bạn" required style="padding-right: 44px;">
+            <button type="button" class="password-toggle-btn" data-target="login-password" aria-label="Hiện mật khẩu" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--color-text-muted);">
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-lg); margin-top: var(--space-xs);">
+          <label class="form-checkbox" style="font-size: 13.5px; margin-bottom: 0;">
+            <input type="checkbox" id="login-remember" checked>
+            <span>Ghi nhớ đăng nhập</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-bottom: var(--space-md);">
+          Đăng Nhập
+        </button>
+      </form>
+
+      <div style="text-align: center; font-size: 14px; margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--color-border-subtle);">
+        Chưa có tài khoản tại LUMIÈRE? <a href="register.html" style="font-weight: 600; color: var(--color-primary-dark); text-decoration: underline;">Đăng ký ngay</a>
+      </div>
+
+      <div style="text-align: center; margin-top: var(--space-lg);">
+        <a href="../../index.html" class="btn btn-text" style="font-size: 13px;">&larr; Quay lại trang chủ</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/demo-data.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/customer.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

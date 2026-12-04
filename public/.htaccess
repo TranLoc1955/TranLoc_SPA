@@ -1,0 +1,16 @@
+# ==============================================================================
+# LUMIÈRE SPA - PUBLIC FRONT CONTROLLER REWRITE
+# ==============================================================================
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Chặn truy cập trực tiếp vào các tệp ẩn
+    RewriteRule (^|/)\.(?!well-known) - [F]
+
+    # Nếu truy vấn không phải là tệp hoặc thư mục có thật trên máy chủ thì chuyển hướng về index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>

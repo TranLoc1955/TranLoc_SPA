@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Điều Khiển Kỹ Thuật Viên — LUMIÈRE SPA</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/staff.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="staff-body">
+
+  <!-- Staff Sidebar -->
+  <aside id="staff-sidebar" class="staff-sidebar">
+    <div class="staff-sidebar-brand">
+      <span class="monogram">✧</span> LUMIÈRE <span class="staff-sidebar-role">Staff</span>
+    </div>
+
+    <nav class="staff-sidebar-nav">
+      <a href="dashboard.html" class="staff-nav-link active">
+        <i data-lucide="layout-dashboard" class="icon"></i>
+        <span>Tổng Quan Ca Trực</span>
+      </a>
+      <a href="appointments.html" class="staff-nav-link">
+        <i data-lucide="calendar-check" class="icon"></i>
+        <span>Lịch Hẹn Của Tôi</span>
+        <span class="staff-nav-badge">3 hôm nay</span>
+      </a>
+      <a href="schedule.html" class="staff-nav-link">
+        <i data-lucide="calendar" class="icon"></i>
+        <span>Lịch Làm Việc</span>
+      </a>
+      <a href="profile.html" class="staff-nav-link">
+        <i data-lucide="user-check" class="icon"></i>
+        <span>Hồ Sơ Chuyên Viên</span>
+      </a>
+    </nav>
+
+    <div class="staff-sidebar-footer">
+      <div class="staff-user-preview">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80" alt="Mai Phương">
+        <div class="staff-user-preview-info">
+          <div class="staff-user-preview-name">Nguyễn Mai Phương</div>
+          <div class="staff-user-preview-role">KTV Trị Liệu Cấp Cao</div>
+        </div>
+      </div>
+      <a href="../../index.html" class="btn btn-secondary btn-sm btn-block" style="font-size: 12px;" onclick="localStorage.removeItem('lumiere_user')">
+        <i data-lucide="log-out" style="width: 14px; height: 14px; display: inline;"></i> Đăng Xuất (Về Trang Chủ)
+      </a>
+    </div>
+  </aside>
+
+  <!-- Staff Main Content Wrapper -->
+  <div class="staff-main-wrapper">
+
+    <!-- Topbar -->
+    <header class="staff-topbar">
+      <div class="staff-topbar-left">
+        <button type="button" id="staff-sidebar-toggle" class="staff-hamburger-btn" aria-label="Menu">
+          <i data-lucide="menu"></i>
+        </button>
+        <nav class="breadcrumb" style="margin-bottom: 0;">
+          <span class="breadcrumb-item"><a href="dashboard.html">Staff Portal</a></span>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-item active">Tổng quan ca trực</span>
+        </nav>
+      </div>
+
+      <div class="staff-topbar-right">
+        <!-- Quick Shift Pill -->
+        <div class="topbar-shift-tag hide-on-mobile">
+          <span class="topbar-shift-dot"></span>
+          <span>Ca Sáng (08:30 – 17:30) &bull; Phòng VIP 02</span>
+        </div>
+
+        <!-- Notification Bell -->
+        <div style="position: relative;">
+          <button type="button" id="staff-notif-trigger" class="notification-bell-btn" aria-label="Thông báo">
+            <i data-lucide="bell"></i>
+            <span class="notification-badge"></span>
+          </button>
+
+          <!-- Notification Dropdown -->
+          <div id="staff-notif-dropdown" class="notification-dropdown">
+            <div class="notification-header">
+              <strong style="font-size: 13.5px; color: var(--color-primary-dark);">Thông Báo Ca Trực</strong>
+              <button type="button" class="btn btn-text btn-sm" onclick="LumiereStaff.markAllNotificationsRead()">Đọc tất cả</button>
+            </div>
+            <div id="staff-notif-list" class="notification-list">
+              <!-- Rendered dynamically -->
+            </div>
+            <div class="notification-footer">
+              <span class="form-helper">Dữ liệu thông báo nội bộ Demo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Profile Avatar Link -->
+        <a href="profile.html" style="display: flex; align-items: center; gap: 8px;">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80" alt="Avatar" style="width: 36px; height: 36px; border-radius: var(--radius-full); object-fit: cover; border: 1.5px solid var(--color-accent-gold);">
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content Body -->
+    <main id="staff-dashboard-root" class="staff-content">
+
+      <!-- Shift Info Banner -->
+      <div class="shift-banner">
+        <div>
+          <div class="shift-title">
+            Chào buổi sáng, Mai Phương! Chúc bạn một ngày trị liệu an lành.
+          </div>
+          <div style="font-size: 13.5px; color: var(--color-text-muted);">
+            Thứ Tư, ngày 11/11/2026 &bull; <strong>Ca Sáng Tiêu Chuẩn (08:30 – 17:30)</strong> &bull; Phòng chỉ định: <strong>Phòng VIP 02</strong>
+          </div>
+        </div>
+        <div style="display: flex; gap: var(--space-sm);">
+          <a href="schedule.html" class="btn btn-secondary btn-sm">Xem Lịch Tuần Này</a>
+          <a href="appointments.html" class="btn btn-primary btn-sm">Xem Toàn Bộ Lịch Hẹn</a>
+        </div>
+      </div>
+
+      <!-- KPI Cards (Today & Week) -->
+      <div class="staff-kpi-grid">
+        <div class="staff-kpi-card">
+          <div class="staff-kpi-icon">
+            <i data-lucide="calendar"></i>
+          </div>
+          <div>
+            <div id="kpi-today-total" class="staff-kpi-value">3</div>
+            <div class="staff-kpi-label">Tổng lịch hôm nay</div>
+          </div>
+        </div>
+
+        <div class="staff-kpi-card">
+          <div class="staff-kpi-icon" style="background-color: rgba(196, 164, 112, 0.15); color: #8C703D;">
+            <i data-lucide="clock"></i>
+          </div>
+          <div>
+            <div id="kpi-today-pending" class="staff-kpi-value">2</div>
+            <div class="staff-kpi-label">Lịch sắp tới / Chờ phục vụ</div>
+          </div>
+        </div>
+
+        <div class="staff-kpi-card">
+          <div class="staff-kpi-icon" style="background-color: rgba(62, 107, 76, 0.12); color: var(--color-success);">
+            <i data-lucide="check-circle-2"></i>
+          </div>
+          <div>
+            <div id="kpi-today-completed" class="staff-kpi-value">1</div>
+            <div class="staff-kpi-label">Đã hoàn thành hôm nay</div>
+          </div>
+        </div>
+
+        <div class="staff-kpi-card">
+          <div class="staff-kpi-icon" style="background-color: rgba(52, 67, 54, 0.08); color: var(--color-primary);">
+            <i data-lucide="list-checks"></i>
+          </div>
+          <div>
+            <div id="kpi-total-assigned" class="staff-kpi-value">13</div>
+            <div class="staff-kpi-label">Tổng ca được phân công</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOCAL NEXT CLIENT CARD (Highest Priority) -->
+      <div id="staff-focal-card-container">
+        <!-- Rendered dynamically by LumiereStaff.DashboardController -->
+      </div>
+
+      <!-- Two-Column Section: Today's Schedule Table & Upcoming Appointments -->
+      <div style="display: grid; grid-template-columns: 2fr 1.15fr; gap: var(--space-xl); align-items: start;">
+        
+        <!-- Left: Today's Schedule Table -->
+        <div class="card" style="padding: var(--space-lg);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--color-border-subtle);">
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; color: var(--color-primary-dark); margin: 0;">
+              Lịch Phục Vụ Hôm Nay (11/11)
+            </h3>
+            <a href="appointments.html" class="btn btn-text btn-sm">Xem tất cả &rarr;</a>
+          </div>
+
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Mã Hẹn</th>
+                  <th>Khung Giờ</th>
+                  <th>Khách Hàng</th>
+                  <th>Liệu Trình</th>
+                  <th>Trạng Thái</th>
+                  <th>Thao Tác</th>
+                </tr>
+              </thead>
+              <tbody id="staff-today-tbody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Upcoming Appointments -->
+        <div class="card" style="padding: var(--space-lg);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--color-border-subtle);">
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; color: var(--color-primary-dark); margin: 0;">
+              Lịch Hẹn Sắp Tới
+            </h3>
+            <span class="badge" style="background-color: var(--color-bg-secondary); color: var(--color-text-muted);">Các ngày tới</span>
+          </div>
+
+          <div id="staff-upcoming-list">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <div style="margin-top: var(--space-lg); text-align: center;">
+            <a href="schedule.html" class="btn btn-secondary btn-sm btn-block">Mở Lịch Tuần Chi Tiết</a>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Common Confirmation Modal for Status Updates -->
+  <div id="staff-status-modal" class="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" style="max-width: 420px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Xác Nhận Thao Tác</h3>
+        <button class="modal-close" onclick="Lumiere.Modal.close('staff-status-modal')" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="staff-status-modal-msg" style="font-size: 14.5px; margin-bottom: var(--space-sm); font-weight: 600;">
+          Xác nhận chuyển trạng thái?
+        </p>
+        <div style="font-size: 13px; color: var(--color-text-muted); background: var(--color-bg-secondary); padding: 8px 12px; border-radius: var(--radius-sm);">
+          Mã lịch hẹn: <strong id="staff-status-modal-code" style="font-family: monospace;">-</strong>
+        </div>
+        <p style="font-size: 12.5px; color: var(--color-text-light); margin-top: var(--space-md); margin-bottom: 0;">
+          ✧ <em>Lưu ý nghiệp vụ:</em> Thao tác này sẽ cập nhật trạng thái phục vụ khách và thông báo đến Lễ tân/Quản trị viên.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="Lumiere.Modal.close('staff-status-modal')">Hủy</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="LumiereStaff.confirmTransition()">Đồng Ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/demo-data.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/staff-demo-data.js"></script>
+  <script src="../../assets/js/staff.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

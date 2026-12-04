@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ Sơ Kỹ Thuật Viên — LUMIÈRE SPA</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/staff.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="staff-body">
+
+  <!-- Staff Sidebar -->
+  <aside id="staff-sidebar" class="staff-sidebar">
+    <div class="staff-sidebar-brand">
+      <span class="monogram">✧</span> LUMIÈRE <span class="staff-sidebar-role">Staff</span>
+    </div>
+
+    <nav class="staff-sidebar-nav">
+      <a href="dashboard.html" class="staff-nav-link">
+        <i data-lucide="layout-dashboard" class="icon"></i>
+        <span>Tổng Quan Ca Trực</span>
+      </a>
+      <a href="appointments.html" class="staff-nav-link">
+        <i data-lucide="calendar-check" class="icon"></i>
+        <span>Lịch Hẹn Của Tôi</span>
+      </a>
+      <a href="schedule.html" class="staff-nav-link">
+        <i data-lucide="calendar" class="icon"></i>
+        <span>Lịch Làm Việc</span>
+      </a>
+      <a href="profile.html" class="staff-nav-link active">
+        <i data-lucide="user-check" class="icon"></i>
+        <span>Hồ Sơ Chuyên Viên</span>
+      </a>
+    </nav>
+
+    <div class="staff-sidebar-footer">
+      <div class="staff-user-preview">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80" alt="Mai Phương">
+        <div class="staff-user-preview-info">
+          <div class="staff-user-preview-name">Nguyễn Mai Phương</div>
+          <div class="staff-user-preview-role">KTV Trị Liệu Cấp Cao</div>
+        </div>
+      </div>
+      <a href="../../index.html" class="btn btn-secondary btn-sm btn-block" style="font-size: 12px;" onclick="localStorage.removeItem('lumiere_user')">
+        <i data-lucide="log-out" style="width: 14px; height: 14px; display: inline;"></i> Đăng Xuất
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Wrapper -->
+  <div class="staff-main-wrapper">
+
+    <!-- Topbar -->
+    <header class="staff-topbar">
+      <div class="staff-topbar-left">
+        <button type="button" id="staff-sidebar-toggle" class="staff-hamburger-btn" aria-label="Menu">
+          <i data-lucide="menu"></i>
+        </button>
+        <nav class="breadcrumb" style="margin-bottom: 0;">
+          <span class="breadcrumb-item"><a href="dashboard.html">Staff Portal</a></span>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-item active">Hồ sơ chuyên viên</span>
+        </nav>
+      </div>
+
+      <div class="staff-topbar-right">
+        <div class="topbar-shift-tag hide-on-mobile">
+          <span class="topbar-shift-dot"></span>
+          <span>Ca Sáng (08:30 – 17:30)</span>
+        </div>
+
+        <div style="position: relative;">
+          <button type="button" id="staff-notif-trigger" class="notification-bell-btn" aria-label="Thông báo">
+            <i data-lucide="bell"></i>
+            <span class="notification-badge"></span>
+          </button>
+          <div id="staff-notif-dropdown" class="notification-dropdown">
+            <div class="notification-header">
+              <strong style="font-size: 13.5px; color: var(--color-primary-dark);">Thông Báo Ca Trực</strong>
+              <button type="button" class="btn btn-text btn-sm" onclick="LumiereStaff.markAllNotificationsRead()">Đọc tất cả</button>
+            </div>
+            <div id="staff-notif-list" class="notification-list"></div>
+          </div>
+        </div>
+
+        <a href="profile.html">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80" alt="Avatar" style="width: 36px; height: 36px; border-radius: var(--radius-full); object-fit: cover; border: 1.5px solid var(--color-accent-gold);">
+        </a>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="staff-content">
+      <div style="max-width: 860px; margin: 0 auto;">
+        
+        <!-- Profile Overview Card -->
+        <div class="card" style="padding: var(--space-xl); margin-bottom: var(--space-xl);">
+          <div style="display: flex; gap: var(--space-xl); align-items: center; flex-wrap: wrap;">
+            <div style="position: relative;">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80" alt="Mai Phương" style="width: 100px; height: 100px; border-radius: var(--radius-full); object-fit: cover; border: 3px solid var(--color-accent-gold); box-shadow: var(--shadow-2);">
+              <button type="button" class="btn btn-secondary btn-sm" style="position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10px; padding: 2px 8px;" onclick="Lumiere.Toast.show('Tính năng tải ảnh mới sẽ mở trong bản Backend!', 'info')">
+                Đổi Ảnh
+              </button>
+            </div>
+
+            <div style="flex: 1; min-width: 240px;">
+              <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                <h2 style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--color-primary-dark); margin: 0;">
+                  Nguyễn Mai Phương
+                </h2>
+                <span class="badge" style="background-color: rgba(52, 67, 54, 0.1); color: var(--color-primary-dark); font-weight: 700;">KỸ THUẬT VIÊN CẤP CAO</span>
+              </div>
+              <div style="color: var(--color-text-muted); font-size: 14px; margin-top: 4px;">
+                Mã nhân viên: <strong>STF-001</strong> &bull; 7 năm kinh nghiệm tại LUMIÈRE SPA &bull; Đánh giá: <strong style="color: var(--color-accent-gold);">★★★★★ (5.0 / 142 lượt)</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Specialties Breakdown -->
+          <div style="margin-top: var(--space-xl); padding-top: var(--space-md); border-top: 1px solid var(--color-border-subtle);">
+            <div style="font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-text-muted); margin-bottom: var(--space-xs);">
+              Chuyên môn & Dịch vụ được phân công phụ trách:
+            </div>
+            <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+              <span class="badge badge-confirmed">Massage Trị Liệu Đá Nóng</span>
+              <span class="badge badge-confirmed">Massage Cổ Vai Gáy Chuyên Sâu</span>
+              <span class="badge badge-confirmed">Gội Đầu Dưỡng Sinh Thảo Mộc</span>
+              <span class="badge badge-confirmed">Trị Liệu Mùi Hương (Aromatherapy)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personal Info Form Card -->
+        <div class="card" style="padding: var(--space-xl); margin-bottom: var(--space-xl);">
+          <h3 style="font-family: var(--font-serif); font-size: 1.25rem; color: var(--color-primary-dark); margin-bottom: var(--space-md); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--color-border-subtle);">
+            Thông Tin Cá Nhân
+          </h3>
+
+          <form id="staff-profile-form">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+              <div class="form-group">
+                <label class="form-label">Họ và tên (Read-only)</label>
+                <input type="text" class="form-input" value="Nguyễn Mai Phương" readonly style="background-color: var(--color-bg-secondary);">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Vai trò hệ thống</label>
+                <input type="text" class="form-input" value="Staff / Kỹ Thuật Viên Trị Liệu" readonly style="background-color: var(--color-bg-secondary);">
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+              <div class="form-group">
+                <label class="form-label">Email nội bộ</label>
+                <input type="email" class="form-input" value="maiphuong@lumiere.vn" readonly style="background-color: var(--color-bg-secondary);">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Số điện thoại liên hệ</label>
+                <input type="tel" class="form-input" value="0903 123 456" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Tiểu sử nghề nghiệp & Giới thiệu</label>
+              <textarea class="form-textarea" rows="3">Chuyên gia về trị liệu đau mỏi cơ sâu, kỹ thuật bấm huyệt Đông y chuẩn xác kết hợp năng lượng chữa lành nhẹ nhàng.</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: var(--space-xs);">
+              Lưu Thông Tin
+            </button>
+          </form>
+        </div>
+
+        <!-- Change Password Card -->
+        <div class="card" style="padding: var(--space-xl);">
+          <h3 style="font-family: var(--font-serif); font-size: 1.25rem; color: var(--color-primary-dark); margin-bottom: var(--space-md); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--color-border-subtle);">
+            Bảo Mật & Đổi Mật Khẩu Đăng Nhập
+          </h3>
+
+          <form id="staff-password-form" style="max-width: 520px;">
+            <div class="form-group">
+              <label class="form-label">Mật khẩu hiện tại</label>
+              <input type="password" class="form-input" placeholder="Nhập mật khẩu hiện tại" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mật khẩu mới</label>
+              <input type="password" id="stf-pwd-new" class="form-input" placeholder="Tối thiểu 6 ký tự" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Xác nhận mật khẩu mới</label>
+              <input type="password" id="stf-pwd-confirm" class="form-input" placeholder="Nhập lại mật khẩu mới" required>
+            </div>
+            <button type="submit" class="btn btn-secondary" style="margin-top: var(--space-xs);">
+              Cập Nhật Mật Khẩu
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/demo-data.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/staff-demo-data.js"></script>
+  <script src="../../assets/js/staff.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

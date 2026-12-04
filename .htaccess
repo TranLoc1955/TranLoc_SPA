@@ -1,0 +1,15 @@
+# ==============================================================================
+# LUMIÈRE SPA - ROOT REWRITE & PROTECTION
+# ==============================================================================
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Chặn truy cập trực tiếp vào các tệp tin cấu hình và thư mục mã nguồn cốt lõi
+    RewriteRule ^(\.env|\.git|app|routes|storage|database|docs|scratch)(/.*)?$ - [F,L]
+
+    # Chuyển hướng mọi truy vấn vào thư mục public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

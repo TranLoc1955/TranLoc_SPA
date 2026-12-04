@@ -1,0 +1,1234 @@
+/* ==========================================================================
+   LUMIÈRE SPA — CUSTOMER WEBSITE SPECIFIC STYLES
+   Header, Navigation, Footer, Section Layouts, Product Detail, Cart & Checkout
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SITE HEADER & NAVIGATION
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  background-color: var(--color-bg-primary);
+  border-bottom: 1px solid var(--color-border-subtle);
+  z-index: var(--z-header);
+  transition: all var(--transition-base);
+}
+
+.site-header.scrolled {
+  height: var(--header-height-scrolled);
+  background-color: rgba(253, 251, 247, 0.95);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-1);
+}
+
+.header-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Brand Wordmark */
+.brand-logo {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-logo);
+  color: var(--color-primary-dark);
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.brand-logo .monogram {
+  color: var(--color-accent-gold);
+}
+
+/* Main Navigation */
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.nav-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-text-main);
+  position: relative;
+  padding: 6px 0;
+  text-transform: uppercase;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-primary-dark);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background-color: var(--color-accent-gold);
+}
+
+/* Header Utility Actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  color: var(--color-primary-dark);
+  position: relative;
+  transition: background-color var(--transition-fast);
+}
+
+.action-btn:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+.cart-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  background-color: var(--color-primary-dark);
+  color: var(--color-text-inverse);
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  display: grid;
+  place-content: center;
+}
+
+.hamburger-btn {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. MOBILE NAVIGATION DRAWER
+   -------------------------------------------------------------------------- */
+.mobile-drawer-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(36, 38, 37, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: var(--z-drawer);
+  display: none;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.mobile-drawer-backdrop.active {
+  display: block;
+  opacity: 1;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 85%;
+  max-width: 340px;
+  height: 100vh;
+  background-color: var(--color-bg-primary);
+  z-index: calc(var(--z-drawer) + 1);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-3);
+  transform: translateX(-100%);
+  transition: transform var(--transition-smooth);
+}
+
+.mobile-drawer.active {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2xl);
+}
+
+.drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  flex: 1;
+}
+
+.drawer-link {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  color: var(--color-primary-dark);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.drawer-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* --------------------------------------------------------------------------
+   3. SITE FOOTER
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: var(--space-4xl);
+  padding-bottom: var(--space-2xl);
+  margin-top: var(--space-5xl);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: var(--space-2xl);
+  margin-bottom: var(--space-3xl);
+}
+
+.footer-brand p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-sm);
+  max-width: 320px;
+  line-height: var(--line-height-relaxed);
+}
+
+.footer-title {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-md);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.footer-link {
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-muted);
+}
+
+.footer-link:hover {
+  color: var(--color-primary-dark);
+}
+
+.footer-bottom {
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border-default);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   4. SECTION LAYOUTS & EDITORIAL HERO
+   -------------------------------------------------------------------------- */
+.section {
+  padding: var(--space-4xl) 0;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto var(--space-3xl);
+}
+
+.section-subtitle {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-widest);
+  color: var(--color-primary);
+  margin-bottom: var(--space-xs);
+  display: block;
+}
+
+.section-title {
+  font-size: var(--font-size-h2);
+  margin-bottom: var(--space-xs);
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-bg-secondary);
+  overflow: hidden;
+  padding: var(--space-3xl) 0;
+}
+
+.hero-content {
+  max-width: 580px;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: var(--font-size-display);
+  line-height: 1.15;
+  margin-bottom: var(--space-md);
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+/* --------------------------------------------------------------------------
+   5. PRODUCT DETAIL & GALLERY
+   -------------------------------------------------------------------------- */
+.pd-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+  margin-bottom: var(--space-4xl);
+}
+
+.pd-main-image-wrapper {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-subtle);
+  margin-bottom: var(--space-md);
+}
+
+.pd-main-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pd-gallery {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.pd-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  background: none;
+  opacity: 0.6;
+  transition: all var(--transition-fast);
+}
+
+.pd-thumb:hover,
+.pd-thumb.active {
+  border-color: var(--color-accent-gold);
+  opacity: 1;
+}
+
+.pd-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pd-meta-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+/* --------------------------------------------------------------------------
+   6. CHECKOUT & CART LAYOUTS
+   -------------------------------------------------------------------------- */
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.sticky-order-summary {
+  position: sticky;
+  top: 100px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-1);
+}
+
+.summary-divider {
+  height: 1px;
+  background-color: var(--color-border-subtle);
+  margin: var(--space-md) 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. ORDER TRACKING TIMELINE
+   -------------------------------------------------------------------------- */
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin: var(--space-2xl) 0;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 30px;
+  right: 30px;
+  height: 2px;
+  background-color: var(--color-border-default);
+  z-index: 1;
+}
+
+.timeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  flex: 1;
+}
+
+.timeline-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border-default);
+  display: grid;
+  place-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xs);
+}
+
+.timeline-step.completed .timeline-dot {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.timeline-step.active .timeline-dot {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: var(--color-text-inverse);
+  box-shadow: 0 0 0 4px rgba(52, 67, 54, 0.15);
+}
+
+.timeline-label {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.timeline-step.active .timeline-label {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   8. AUTH CARD WRAPPER & STANDALONE AUTH LAYOUT
+   -------------------------------------------------------------------------- */
+.auth-page-body {
+  min-height: 100vh;
+  background-color: var(--color-bg-primary);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(106, 141, 115, 0.10) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(196, 164, 112, 0.14) 0%, transparent 45%);
+}
+
+.auth-page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-md) var(--space-lg);
+}
+
+.auth-flash {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+  font-size: 13.5px;
+  line-height: 1.5;
+  box-shadow: var(--shadow-1);
+}
+
+.auth-flash-success {
+  background-color: var(--color-success-bg);
+  border: 1px solid rgba(62, 105, 77, 0.28);
+  color: var(--color-success);
+}
+
+.auth-flash-warning {
+  background-color: var(--color-warning-bg);
+  border: 1px solid rgba(150, 95, 34, 0.28);
+  color: var(--color-warning);
+}
+
+.auth-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: var(--space-xs) 0;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-top: 3px solid var(--color-accent-gold);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-3);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.auth-tagline {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent-gold-hover);
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+}
+
+.auth-mini-footer {
+  margin-top: var(--space-lg);
+  font-size: 12px;
+  color: var(--color-text-light);
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 520px) {
+  .auth-card {
+    padding: var(--space-xl) var(--space-lg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. BOOKING WIZARD SHELL
+   -------------------------------------------------------------------------- */
+.booking-progress-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: var(--space-3xl);
+  padding: 0 var(--space-md);
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-light);
+  font-weight: 500;
+  position: relative;
+  z-index: 2;
+}
+
+.step-number {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border-default);
+  display: grid;
+  place-content: center;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.step-item.active {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+.step-item.active .step-number {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: var(--color-text-inverse);
+}
+
+.step-item.completed {
+  color: var(--color-primary);
+}
+
+.step-item.completed .step-number {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+/* --------------------------------------------------------------------------
+   10. ACCOUNT PORTAL LAYOUT & COMPONENTS
+   -------------------------------------------------------------------------- */
+.account-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-2xl);
+  align-items: start;
+  margin: var(--space-2xl) 0 var(--space-4xl);
+}
+
+@media (max-width: 900px) {
+  .account-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.account-sidebar {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-1);
+}
+
+.account-profile-header {
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+  border-bottom: 1px solid var(--color-border-subtle);
+  background-color: var(--color-bg-primary);
+}
+
+.account-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-full);
+  margin: 0 auto var(--space-sm);
+  object-fit: cover;
+  border: 2px solid var(--color-accent-gold);
+}
+
+.account-name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin-bottom: 4px;
+}
+
+.account-tier {
+  display: inline-block;
+  font-size: var(--font-size-caption);
+  color: var(--color-accent-gold-dark, #8C703D);
+  background-color: rgba(196, 164, 112, 0.15);
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.account-nav {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-sm) 0;
+}
+
+.account-nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 12px var(--space-lg);
+  font-size: var(--font-size-body-sm);
+  font-weight: 500;
+  color: var(--color-text-main);
+  border-left: 3px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.account-nav-link:hover {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-primary-dark);
+}
+
+.account-nav-link.active {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  border-left-color: var(--color-accent-gold);
+}
+
+.account-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-1);
+  margin-bottom: var(--space-xl);
+}
+
+.account-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.account-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  color: var(--color-primary-dark);
+  margin: 0;
+}
+
+/* Order and Appointment Item Cards */
+.history-item-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  box-shadow: var(--shadow-1);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.history-item-card:hover {
+  border-color: var(--color-accent-gold);
+  box-shadow: var(--shadow-2);
+}
+
+.history-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.history-item-code {
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  font-family: monospace;
+  font-size: 1rem;
+}
+
+.history-item-body {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.history-item-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+/* VietQR Presentation Card */
+.vietqr-card {
+  background: linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-surface) 100%);
+  border: 1px dashed var(--color-accent-gold);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  text-align: center;
+  margin-top: var(--space-md);
+}
+
+.vietqr-code-img {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto var(--space-md);
+  background-color: #fff;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-1);
+}
+
+/* Star Rating Selector */
+.star-rating-input {
+  display: inline-flex;
+  gap: 6px;
+  font-size: 1.75rem;
+  color: var(--color-border-default);
+  cursor: pointer;
+}
+
+.star-rating-input .star {
+  transition: color var(--transition-fast);
+}
+
+.star-rating-input .star:hover,
+.star-rating-input .star.active {
+  color: var(--color-accent-gold);
+}
+
+/* --------------------------------------------------------------------------
+   11. BOOKING WIZARD ENHANCED STYLES
+   -------------------------------------------------------------------------- */
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: var(--space-2xl);
+  align-items: start;
+  margin-bottom: var(--space-4xl);
+}
+
+@media (max-width: 992px) {
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Progress Bar Track */
+.booking-progress-container {
+  position: relative;
+  margin: var(--space-xl) 0 var(--space-3xl);
+}
+
+.booking-progress-track {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  background-color: var(--color-border-subtle);
+  z-index: 1;
+}
+
+.booking-progress-fill {
+  height: 100%;
+  background-color: var(--color-primary);
+  width: 0%;
+  transition: width var(--transition-base);
+}
+
+.booking-progress-steps {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+}
+
+.booking-step-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  text-align: center;
+  gap: 6px;
+  max-width: 120px;
+}
+
+.booking-step-btn:disabled {
+  cursor: default;
+}
+
+.booking-step-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border-default);
+  display: grid;
+  place-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  transition: all var(--transition-fast);
+}
+
+.booking-step-btn.completed .booking-step-circle {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.booking-step-btn.active .booking-step-circle {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: var(--color-text-inverse);
+  box-shadow: 0 0 0 4px rgba(52, 67, 54, 0.15);
+}
+
+.booking-step-label {
+  font-size: var(--font-size-caption);
+  font-weight: 500;
+  color: var(--color-text-light);
+  line-height: 1.2;
+}
+
+.booking-step-btn.active .booking-step-label {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+.booking-step-btn.completed .booking-step-label {
+  color: var(--color-text-main);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .booking-step-label {
+    display: none;
+  }
+  .booking-step-circle {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+  .booking-progress-track {
+    top: 15px;
+  }
+}
+
+/* Service Selection Cards */
+.service-select-card {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.service-select-card:hover {
+  border-color: var(--color-accent-gold);
+  box-shadow: var(--shadow-1);
+}
+
+.service-select-card.selected {
+  border-color: var(--color-primary-dark);
+  background-color: rgba(52, 67, 54, 0.04);
+  box-shadow: 0 0 0 1px var(--color-primary-dark);
+}
+
+.service-select-checkbox {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border-default);
+  display: grid;
+  place-content: center;
+  align-self: flex-start;
+  margin-top: 4px;
+  transition: all var(--transition-fast);
+  background-color: var(--color-surface);
+}
+
+.service-select-card.selected .service-select-checkbox {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: #fff;
+}
+
+.service-select-img {
+  width: 90px;
+  height: 90px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.service-select-info {
+  flex: 1;
+}
+
+/* Employee Selection Cards */
+.employee-select-card {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  align-items: center;
+}
+
+.employee-select-card:hover:not(.incompatible) {
+  border-color: var(--color-accent-gold);
+  box-shadow: var(--shadow-1);
+}
+
+.employee-select-card.selected {
+  border-color: var(--color-accent-gold);
+  background-color: rgba(196, 164, 112, 0.07);
+  box-shadow: 0 0 0 1px var(--color-accent-gold);
+}
+
+.employee-select-card.incompatible {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: var(--color-bg-secondary);
+}
+
+.employee-select-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 2px solid var(--color-accent-gold);
+  flex-shrink: 0;
+}
+
+.employee-select-radio {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--color-border-default);
+  display: grid;
+  place-content: center;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.employee-select-card.selected .employee-select-radio {
+  border-color: var(--color-accent-gold);
+}
+
+.employee-select-card.selected .employee-select-radio::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-gold);
+}
+
+/* Interactive Calendar Widget */
+.calendar-widget {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-1);
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.calendar-month-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin: 0;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--color-border-subtle);
+  margin-bottom: var(--space-xs);
+}
+
+.calendar-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-day-btn {
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-content: center;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-main);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.calendar-day-btn:hover:not(:disabled) {
+  background-color: var(--color-bg-secondary);
+  border-color: var(--color-accent-gold);
+}
+
+.calendar-day-btn:disabled {
+  color: var(--color-text-light);
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.calendar-day-btn.today {
+  border-color: var(--color-accent-gold);
+  font-weight: 700;
+}
+
+.calendar-day-btn.selected {
+  background-color: var(--color-primary-dark) !important;
+  color: var(--color-text-inverse) !important;
+  font-weight: 700;
+  box-shadow: var(--shadow-1);
+}
+
+/* Time Slots Grid */
+.timeslot-session-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-text-muted);
+  margin: var(--space-md) 0 var(--space-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.timeslot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+  gap: var(--space-xs);
+}
+
+.timeslot-btn {
+  height: 42px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-default);
+  background-color: var(--color-surface);
+  color: var(--color-text-main);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: grid;
+  place-content: center;
+}
+
+.timeslot-btn:hover:not(:disabled) {
+  border-color: var(--color-primary-dark);
+  background-color: var(--color-bg-secondary);
+}
+
+.timeslot-btn.selected {
+  background-color: var(--color-primary-dark) !important;
+  border-color: var(--color-primary-dark) !important;
+  color: var(--color-text-inverse) !important;
+  box-shadow: var(--shadow-1);
+}
+
+.timeslot-btn:disabled,
+.timeslot-btn.unavailable {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-light);
+  cursor: not-allowed;
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* Wizard Navigation Bar */
+.wizard-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border-subtle);
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+/* Booking Summary Card */
+.booking-summary-card {
+  position: sticky;
+  top: 90px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-1);
+}
+
+.summary-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 13.5px;
+}
+
+.summary-item-row.highlight {
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+

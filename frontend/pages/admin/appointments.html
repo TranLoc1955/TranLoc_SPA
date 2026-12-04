@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản Lý Lịch Hẹn & Điều Phối KTV — LUMIÈRE SPA</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Foundation & Admin Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-brand">
+        <span class="sidebar-brand-text">LUMIÈRE</span>
+        <span class="sidebar-brand-badge">ADMIN</span>
+      </a>
+      <button class="sidebar-toggle-btn" title="Thu gọn menu" aria-label="Toggle Sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-menu">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Tổng quan</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📊</span>
+            <span class="sidebar-link-text">Dashboard Vận Hành</span>
+          </div>
+        </a>
+        <a href="reports.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📈</span>
+            <span class="sidebar-link-text">Báo Cáo Doanh Thu</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý kinh doanh</div>
+        <a href="products.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌿</span>
+            <span class="sidebar-link-text">Sản Phẩm & Kho</span>
+          </div>
+          <span class="sidebar-badge">2</span>
+        </a>
+        <a href="categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📁</span>
+            <span class="sidebar-link-text">Danh Mục SP & DV</span>
+          </div>
+        </a>
+        <a href="orders.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📦</span>
+            <span class="sidebar-link-text">Quản Lý Đơn Hàng</span>
+          </div>
+          <span class="sidebar-badge sidebar-badge-amber">2</span>
+        </a>
+        <a href="vouchers.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🎟️</span>
+            <span class="sidebar-link-text">Mã Ưu Đãi (Voucher)</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý dịch vụ</div>
+        <a href="services.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">✨</span>
+            <span class="sidebar-link-text">Menu Dịch Vụ Spa</span>
+          </div>
+        </a>
+        <a href="service-categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📂</span>
+            <span class="sidebar-link-text">Danh Mục Dịch Vụ</span>
+          </div>
+        </a>
+        <a href="appointments.html" class="sidebar-link active">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📅</span>
+            <span class="sidebar-link-text">Lịch Hẹn & Điều Phối</span>
+          </div>
+          <span class="sidebar-badge">3</span>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý nhân sự</div>
+        <a href="staff.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">👩‍⚕️</span>
+            <span class="sidebar-link-text">Đội Ngũ Kỹ Thuật Viên</span>
+          </div>
+        </a>
+        <a href="schedules.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🕒</span>
+            <span class="sidebar-link-text">Phân Ca & Ngày Nghỉ</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Chăm sóc khách hàng</div>
+        <a href="reviews.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">⭐</span>
+            <span class="sidebar-link-text">Kiểm Duyệt Đánh Giá</span>
+          </div>
+        </a>
+        <a href="chatbot.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🤖</span>
+            <span class="sidebar-link-text">Nhật Ký AI Chatbot</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Hệ thống</div>
+        <a href="activity-logs.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📝</span>
+            <span class="sidebar-link-text">Nhật Ký Hoạt Động</span>
+          </div>
+        </a>
+        <a href="../../index.html" class="sidebar-link" target="_blank">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌐</span>
+            <span class="sidebar-link-text">Xem Trang Khách Hàng</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="../customer/login.html" class="sidebar-link">
+        <div class="sidebar-link-content">
+          <span class="sidebar-link-icon">🚪</span>
+          <span class="sidebar-link-text">Đăng Xuất</span>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-toggle" aria-label="Open mobile menu">☰</button>
+        <div class="topbar-breadcrumb">
+          <a href="dashboard.html">Admin</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Quản Lý Lịch Hẹn Spa</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="admin-notification-btn" title="Thông báo hệ thống">
+          🔔<span class="notification-dot"></span>
+        </button>
+        <div class="admin-user-profile">
+          <div class="admin-avatar">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=80" alt="Avatar Admin">
+          </div>
+          <div class="admin-user-info">
+            <span class="admin-user-name">Trần Gia Bảo</span>
+            <span class="admin-user-role">Quản Trị Viên</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 class="page-title">Quản Lý Lịch Hẹn & Điều Phối Kỹ Thuật Viên (FR-BOK-005)</h1>
+          <p class="page-subtitle">Phê duyệt lịch hẹn, điều phối thay đổi chuyên viên khi bận việc và đánh dấu khách vắng mặt (Quyền độc quyền Admin).</p>
+        </div>
+        <div class="page-actions">
+          <div style="display: flex; gap: 4px; background: #EFEFEF; padding: 3px; border-radius: var(--radius-sm);">
+            <button class="page-btn active" id="btnViewTable" onclick="switchView('table')">📋 Dạng Bảng</button>
+            <button class="page-btn" id="btnViewCalendar" onclick="switchView('calendar')">📅 Lịch Biểu Ngày</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Filter Bar -->
+      <div class="admin-card">
+        <div class="table-toolbar">
+          <div class="toolbar-search">
+            <span class="toolbar-search-icon">🔍</span>
+            <input type="text" id="apptSearchInput" placeholder="Tìm mã lịch hẹn, tên khách, SĐT..." oninput="filterAppointments()">
+          </div>
+
+          <div class="toolbar-filters">
+            <select id="apptDateFilter" class="admin-select" onchange="filterAppointments()">
+              <option value="all">Tất cả ngày</option>
+              <option value="2026-11-09" selected>Hôm nay (09/11/2026)</option>
+              <option value="2026-11-10">Ngày mai (10/11/2026)</option>
+            </select>
+
+            <select id="apptStatusFilter" class="admin-select" onchange="filterAppointments()">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="pending">Chờ duyệt (Pending)</option>
+              <option value="confirmed">Đã xác nhận (Confirmed)</option>
+              <option value="in_progress">Đang phục vụ (In Progress)</option>
+              <option value="completed">Đã hoàn tất (Completed)</option>
+              <option value="no_show">Vắng mặt (No-Show)</option>
+              <option value="cancelled">Đã hủy (Cancelled)</option>
+            </select>
+
+            <select id="apptStaffFilter" class="admin-select" onchange="filterAppointments()">
+              <option value="all">Tất cả chuyên viên</option>
+              <option value="1">Nguyễn Mai Phương</option>
+              <option value="2">Trần Thu Hà</option>
+              <option value="3">Lê Mỹ Linh</option>
+              <option value="4">Phạm Hoàng Nam</option>
+              <option value="5">Đỗ Lan Anh</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Table View Container -->
+        <div class="admin-table-container" id="apptsTableView">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Mã Hẹn</th>
+                <th>Khách Hàng</th>
+                <th>Liệu Trình</th>
+                <th>KTV Phụ Trách</th>
+                <th>Ngày & Giờ</th>
+                <th>Giá Tiền</th>
+                <th>Trạng Thái</th>
+                <th>Thao Tác Quản Trị</th>
+              </tr>
+            </thead>
+            <tbody id="apptsTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Calendar Timeline View Container (Hidden by default) -->
+        <div id="apptsCalendarView" style="display: none; padding: var(--space-xl);">
+          <div style="margin-bottom: var(--space-md); font-weight: 700; color: var(--color-primary-dark);">
+            Sơ Đồ Phân Phối Ca Trị Liệu Trong Ngày: <span id="calCurrentDateText">09/11/2026</span>
+          </div>
+          <div class="schedule-matrix-container">
+            <table class="schedule-matrix">
+              <thead>
+                <tr>
+                  <th style="width: 160px;">Chuyên Viên</th>
+                  <th>08:30 - 11:30 (Sáng)</th>
+                  <th>11:30 - 14:30 (Trưa)</th>
+                  <th>14:30 - 17:30 (Chiều)</th>
+                  <th>17:30 - 20:30 (Tối)</th>
+                </tr>
+              </thead>
+              <tbody id="calTimelineBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="admin-pagination">
+          <div id="apptPaginationInfo">Hiển thị lịch hẹn</div>
+          <div class="pagination-controls">
+            <button class="page-btn active">1</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Reassign Therapist Modal (Điều phối KTV) -->
+  <div class="admin-modal-backdrop" id="reassignModal">
+    <div class="admin-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Điều Phối / Đổi Kỹ Thuật Viên</h3>
+        <button class="modal-close-btn" data-close-modal="reassignModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="reassignApptId">
+        <div class="form-group">
+          <label class="form-label">Mã lịch hẹn: <strong id="reassignApptCode"></strong></label>
+          <div style="font-size: 13px; color: var(--color-text-muted);">
+            Khách: <span id="reassignCustomer"></span> · Giờ hẹn: <span id="reassignTime"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">KTV đang phân công: <strong id="reassignCurrentStaff" style="color: var(--color-danger);"></strong></label>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Chọn KTV thay thế phù hợp <span class="req">*</span></label>
+          <select id="reassignNewStaffSelect" class="form-select">
+            <option value="1">Nguyễn Mai Phương (Trị liệu đá nóng / Dưỡng sinh)</option>
+            <option value="2">Trần Thu Hà (Chăm sóc da mặt / Trẻ hóa)</option>
+            <option value="3">Lê Mỹ Linh (Dưỡng sinh thảo dược / Toàn thân)</option>
+            <option value="4">Phạm Hoàng Nam (Trị liệu cơ sâu nam / Cổ vai gáy)</option>
+            <option value="5">Đỗ Lan Anh (Massage thảo dược / Tắm khoáng)</option>
+          </select>
+          <div style="font-size: 11.5px; color: var(--color-primary); margin-top: 5px;">
+            ℹ️ Hệ thống tự động xác thực chuyên viên không trùng lịch trong khung giờ này.
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Lý do điều phối nội bộ</label>
+          <textarea id="reassignReason" class="form-textarea" placeholder="Nhân viên bận ca đột xuất hoặc đổi theo nguyện vọng của khách..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="reassignModal">Hủy Bỏ</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveReassignTherapist()">Xác Nhận Điều Phối</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/admin-demo-data.js"></script>
+  <script src="../../assets/js/admin.js"></script>
+  <script>
+    let apptList = [];
+
+    document.addEventListener('DOMContentLoaded', function () {
+      apptList = [...window.AdminDemoData.appointments];
+      filterAppointments();
+    });
+
+    function switchView(view) {
+      if (view === 'table') {
+        document.getElementById('apptsTableView').style.display = 'block';
+        document.getElementById('apptsCalendarView').style.display = 'none';
+        document.getElementById('btnViewTable').className = 'page-btn active';
+        document.getElementById('btnViewCalendar').className = 'page-btn';
+      } else {
+        document.getElementById('apptsTableView').style.display = 'none';
+        document.getElementById('apptsCalendarView').style.display = 'block';
+        document.getElementById('btnViewTable').className = 'page-btn';
+        document.getElementById('btnViewCalendar').className = 'page-btn active';
+        renderCalendarView();
+      }
+    }
+
+    function renderTable(items) {
+      const tbody = document.getElementById('apptsTableBody');
+      const formatVND = window.AdminDemoData.formatVND;
+
+      if (!items || items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 40px; color: var(--color-text-muted);">Không có lịch hẹn nào khớp với bộ lọc.</td></tr>`;
+        document.getElementById('apptPaginationInfo').innerText = 'Hiển thị 0 lịch hẹn';
+        return;
+      }
+
+      tbody.innerHTML = items.map(a => {
+        const canApprove = a.status === 'pending';
+        const canNoShow = a.status === 'confirmed'; // EXCLUSIVE ADMIN ACTION
+        const canReassign = a.status === 'pending' || a.status === 'confirmed';
+
+        return `
+          <tr>
+            <td>
+              <a href="appointment-detail.html?id=${a.id}" style="font-weight: 700; color: var(--color-primary-dark); text-decoration: none;">
+                ${a.code}
+              </a>
+            </td>
+            <td>
+              <div style="font-weight: 600;">${a.customerName}</div>
+              <div style="font-size: 11.5px; color: var(--color-text-muted);">${a.customerPhone}</div>
+            </td>
+            <td>
+              <div style="font-size: 12.5px; font-weight: 500;">${a.serviceName}</div>
+              <div style="font-size: 11px; color: var(--color-text-muted);">⏱️ ${a.duration} phút</div>
+            </td>
+            <td>
+              <div style="font-weight: 600; color: var(--color-primary);">${a.staffName}</div>
+            </td>
+            <td>
+              <div style="font-weight: 600;">${a.time}</div>
+              <div style="font-size: 11px; color: var(--color-text-muted);">${a.date}</div>
+            </td>
+            <td><strong>${formatVND(a.price)}</strong></td>
+            <td>
+              <span class="admin-badge badge-${a.status}">
+                ${a.status === 'pending' ? 'Chờ duyệt' : a.status === 'confirmed' ? 'Đã duyệt' : a.status === 'in_progress' ? 'Đang phục vụ' : a.status === 'completed' ? 'Hoàn thành' : a.status === 'no_show' ? 'Vắng mặt (No-Show)' : 'Đã hủy'}
+              </span>
+            </td>
+            <td>
+              <div class="admin-actions">
+                <a href="appointment-detail.html?id=${a.id}" class="admin-btn-icon" title="Chi tiết ca">👁️</a>
+                ${canApprove ? `<button class="admin-btn-icon" style="color: var(--color-success);" title="Duyệt lịch" onclick="approveAppt(${a.id})">✓</button>` : ''}
+                ${canReassign ? `<button class="admin-btn-icon" title="Đổi KTV phụ trách" onclick="openReassignModal(${a.id})">🔄</button>` : ''}
+                ${canNoShow ? `<button class="admin-btn-icon danger" title="Đánh dấu No-Show (Quá 30 phút)" onclick="markNoShow(${a.id})">🚫</button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('apptPaginationInfo').innerText = `Hiển thị ${items.length} trên ${apptList.length} lịch hẹn`;
+    }
+
+    function renderCalendarView() {
+      const selectedDate = document.getElementById('apptDateFilter').value === 'all' ? '2026-11-09' : document.getElementById('apptDateFilter').value;
+      document.getElementById('calCurrentDateText').innerText = selectedDate;
+
+      const therapists = window.AdminDemoData.staff.filter(st => st.role === 'staff');
+      const dayAppts = apptList.filter(a => a.date === selectedDate && a.status !== 'cancelled');
+
+      const tbody = document.getElementById('calTimelineBody');
+      tbody.innerHTML = therapists.map(st => {
+        const stAppts = dayAppts.filter(a => a.staffId === st.id);
+
+        // slots
+        const mAppt = stAppts.find(a => a.time.includes('09:') || a.time.includes('10:'));
+        const lAppt = stAppts.find(a => a.time.includes('11:') || a.time.includes('12:'));
+        const aAppt = stAppts.find(a => a.time.includes('14:') || a.time.includes('15:') || a.time.includes('16:'));
+        const eAppt = stAppts.find(a => a.time.includes('17:') || a.time.includes('18:'));
+
+        function renderSlotCell(apt) {
+          if (!apt) return '<span style="color: #9CA3AF; font-size: 11.5px;">(Khung giờ trống)</span>';
+          return `
+            <div class="schedule-shift-pill" style="margin-bottom: 0; background: #FFFFFF; border: 1px solid var(--color-border-subtle); border-left: 3px solid var(--color-primary);">
+              <div style="font-weight: 700; color: var(--color-primary-dark);">${apt.code} · ${apt.time}</div>
+              <div style="font-size: 11px;">${apt.customerName}</div>
+              <div style="font-size: 10.5px; color: var(--color-text-muted);">${apt.serviceName.slice(0, 24)}...</div>
+            </div>
+          `;
+        }
+
+        return `
+          <tr>
+            <td class="schedule-therapist-cell">
+              <strong style="color: var(--color-primary-dark); font-size: 13.5px;">${st.name}</strong>
+              <div style="font-size: 11px; color: var(--color-text-muted);">${st.specialtyNames}</div>
+            </td>
+            <td>${renderSlotCell(mAppt)}</td>
+            <td>${renderSlotCell(lAppt)}</td>
+            <td>${renderSlotCell(aAppt)}</td>
+            <td>${renderSlotCell(eAppt)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterAppointments() {
+      const q = document.getElementById('apptSearchInput').value.toLowerCase().trim();
+      const dateVal = document.getElementById('apptDateFilter').value;
+      const statusVal = document.getElementById('apptStatusFilter').value;
+      const staffVal = document.getElementById('apptStaffFilter').value;
+
+      const filtered = apptList.filter(a => {
+        const matchQ = a.code.toLowerCase().includes(q) || a.customerName.toLowerCase().includes(q) || a.customerPhone.includes(q);
+        const matchDate = dateVal === 'all' || a.date === dateVal;
+        const matchStatus = statusVal === 'all' || a.status === statusVal;
+        const matchStaff = staffVal === 'all' || a.staffId.toString() === staffVal;
+        return matchQ && matchDate && matchStatus && matchStaff;
+      });
+
+      renderTable(filtered);
+      if (document.getElementById('apptsCalendarView').style.display === 'block') {
+        renderCalendarView();
+      }
+    }
+
+    function approveAppt(id) {
+      const a = apptList.find(item => item.id === id);
+      if (!a) return;
+      AdminApp.confirmDialog({
+        title: 'Phê duyệt lịch hẹn',
+        message: `Xác nhận lịch hẹn ${a.code} cho khách ${a.customerName} lúc ${a.time} ngày ${a.date}?`,
+        confirmText: 'Phê duyệt',
+        confirmClass: 'btn-primary',
+        onConfirm: () => {
+          a.status = 'confirmed';
+          AdminApp.showToast(`Đã duyệt lịch hẹn ${a.code} thành công!`, 'success');
+          filterAppointments();
+        }
+      });
+    }
+
+    function markNoShow(id) {
+      const a = apptList.find(item => item.id === id);
+      if (!a) return;
+      AdminApp.confirmDialog({
+        title: 'Đánh dấu Khách Vắng Mặt (No-Show)',
+        message: `CẢNH BÁO QUẢN TRỊ: Khách hàng ${a.customerName} không đến sau thời gian gia hạn 30 phút? Đánh dấu No-Show sẽ giải phóng khung giờ cho chuyên viên ${a.staffName}.`,
+        confirmText: 'Đánh dấu No-Show',
+        confirmClass: 'btn-danger',
+        onConfirm: () => {
+          a.status = 'no_show';
+          AdminApp.showToast(`Đã ghi nhận No-Show cho lịch ${a.code}. Khung giờ đã được mở lại!`, 'warning');
+          filterAppointments();
+        }
+      });
+    }
+
+    function openReassignModal(id) {
+      const a = apptList.find(item => item.id === id);
+      if (!a) return;
+
+      document.getElementById('reassignApptId').value = a.id;
+      document.getElementById('reassignApptCode').innerText = a.code;
+      document.getElementById('reassignCustomer').innerText = a.customerName;
+      document.getElementById('reassignTime').innerText = `${a.time} (${a.date})`;
+      document.getElementById('reassignCurrentStaff').innerText = a.staffName;
+      document.getElementById('reassignNewStaffSelect').value = a.staffId === 1 ? '2' : '1';
+      document.getElementById('reassignReason').value = '';
+
+      AdminApp.openModal('reassignModal');
+    }
+
+    function saveReassignTherapist() {
+      const id = parseInt(document.getElementById('reassignApptId').value, 10);
+      const newStaffId = parseInt(document.getElementById('reassignNewStaffSelect').value, 10);
+      const staffObj = window.AdminDemoData.staff.find(s => s.id === newStaffId);
+
+      const a = apptList.find(item => item.id === id);
+      if (a && staffObj) {
+        const oldStaffName = a.staffName;
+        a.staffId = staffObj.id;
+        a.staffName = staffObj.name;
+        AdminApp.showToast(`Đã điều phối ca hẹn ${a.code} từ [${oldStaffName}] sang [${staffObj.name}] thành công!`, 'success');
+      }
+
+      AdminApp.closeModal('reassignModal');
+      filterAppointments();
+    }
+  </script>
+</body>
+</html>

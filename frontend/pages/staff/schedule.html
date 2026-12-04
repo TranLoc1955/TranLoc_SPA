@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch Làm Việc Chuyên Viên — LUMIÈRE SPA</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/staff.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="staff-body">
+
+  <!-- Staff Sidebar -->
+  <aside id="staff-sidebar" class="staff-sidebar">
+    <div class="staff-sidebar-brand">
+      <span class="monogram">✧</span> LUMIÈRE <span class="staff-sidebar-role">Staff</span>
+    </div>
+
+    <nav class="staff-sidebar-nav">
+      <a href="dashboard.html" class="staff-nav-link">
+        <i data-lucide="layout-dashboard" class="icon"></i>
+        <span>Tổng Quan Ca Trực</span>
+      </a>
+      <a href="appointments.html" class="staff-nav-link">
+        <i data-lucide="calendar-check" class="icon"></i>
+        <span>Lịch Hẹn Của Tôi</span>
+      </a>
+      <a href="schedule.html" class="staff-nav-link active">
+        <i data-lucide="calendar" class="icon"></i>
+        <span>Lịch Làm Việc</span>
+      </a>
+      <a href="profile.html" class="staff-nav-link">
+        <i data-lucide="user-check" class="icon"></i>
+        <span>Hồ Sơ Chuyên Viên</span>
+      </a>
+    </nav>
+
+    <div class="staff-sidebar-footer">
+      <div class="staff-user-preview">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80" alt="Mai Phương">
+        <div class="staff-user-preview-info">
+          <div class="staff-user-preview-name">Nguyễn Mai Phương</div>
+          <div class="staff-user-preview-role">KTV Trị Liệu Cấp Cao</div>
+        </div>
+      </div>
+      <a href="../../index.html" class="btn btn-secondary btn-sm btn-block" style="font-size: 12px;" onclick="localStorage.removeItem('lumiere_user')">
+        <i data-lucide="log-out" style="width: 14px; height: 14px; display: inline;"></i> Đăng Xuất
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Wrapper -->
+  <div class="staff-main-wrapper">
+
+    <!-- Topbar -->
+    <header class="staff-topbar">
+      <div class="staff-topbar-left">
+        <button type="button" id="staff-sidebar-toggle" class="staff-hamburger-btn" aria-label="Menu">
+          <i data-lucide="menu"></i>
+        </button>
+        <nav class="breadcrumb" style="margin-bottom: 0;">
+          <span class="breadcrumb-item"><a href="dashboard.html">Staff Portal</a></span>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-item active">Lịch làm việc</span>
+        </nav>
+      </div>
+
+      <div class="staff-topbar-right">
+        <div class="topbar-shift-tag hide-on-mobile">
+          <span class="topbar-shift-dot"></span>
+          <span>Ca Sáng (08:30 – 17:30)</span>
+        </div>
+
+        <div style="position: relative;">
+          <button type="button" id="staff-notif-trigger" class="notification-bell-btn" aria-label="Thông báo">
+            <i data-lucide="bell"></i>
+            <span class="notification-badge"></span>
+          </button>
+          <div id="staff-notif-dropdown" class="notification-dropdown">
+            <div class="notification-header">
+              <strong style="font-size: 13.5px; color: var(--color-primary-dark);">Thông Báo Ca Trực</strong>
+              <button type="button" class="btn btn-text btn-sm" onclick="LumiereStaff.markAllNotificationsRead()">Đọc tất cả</button>
+            </div>
+            <div id="staff-notif-list" class="notification-list"></div>
+          </div>
+        </div>
+
+        <a href="profile.html">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80" alt="Avatar" style="width: 36px; height: 36px; border-radius: var(--radius-full); object-fit: cover; border: 1.5px solid var(--color-accent-gold);">
+        </a>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="staff-content">
+      <div id="staff-schedule-root">
+        
+        <!-- View Controls Header -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md); margin-bottom: var(--space-xl);">
+          <div>
+            <h1 style="font-size: 1.85rem; margin-bottom: 2px;">Lịch Làm Việc & Ca Trực Cá Nhân</h1>
+            <p style="color: var(--color-text-muted); font-size: 14px; margin-bottom: 0;">
+              Tuần từ 09/11/2026 đến 15/11/2026 &bull; Kỹ thuật viên Nguyễn Mai Phương
+            </p>
+          </div>
+
+          <div style="display: flex; gap: var(--space-sm); align-items: center;">
+            <div class="schedule-view-toggle">
+              <button type="button" id="sched-btn-week" class="pill-btn active">Theo Tuần</button>
+              <button type="button" id="sched-btn-day" class="pill-btn">Hôm Nay</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Working Hours & Policies Info Alert -->
+        <div style="background-color: var(--color-surface); border-left: 3px solid var(--color-primary); padding: 12px var(--space-lg); border-radius: var(--radius-sm); margin-bottom: var(--space-xl); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); box-shadow: var(--shadow-1);">
+          <div style="font-size: 13.5px;">
+            ✧ <strong>Quy định ca trực:</strong> Nhân viên có mặt trước 15 phút đầu ca để kiểm tra đồng phục, chuẩn bị phòng trị liệu và nguyên liệu thảo mộc.
+          </div>
+          <div style="font-size: 12.5px; color: var(--color-text-muted);">
+            Lịch làm việc do Quản lý phê duyệt (Chỉ đọc)
+          </div>
+        </div>
+
+        <!-- WEEKLY VIEW CONTAINER (Default) -->
+        <div id="sched-week-view" class="schedule-week-grid">
+          <!-- Rendered dynamically by LumiereStaff.ScheduleController -->
+        </div>
+
+        <!-- DAILY TIMELINE VIEW CONTAINER (Toggleable) -->
+        <div id="sched-day-view" style="display: none; margin-top: var(--space-md);">
+          <div id="sched-day-timeline"></div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/demo-data.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/staff-demo-data.js"></script>
+  <script src="../../assets/js/staff.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

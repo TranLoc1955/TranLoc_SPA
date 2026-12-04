@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhật Ký Hội Thoại & Quản Lý AI Chatbot — LUMIÈRE SPA</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Foundation & Admin Stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-brand">
+        <span class="sidebar-brand-text">LUMIÈRE</span>
+        <span class="sidebar-brand-badge">ADMIN</span>
+      </a>
+      <button class="sidebar-toggle-btn" title="Thu gọn menu" aria-label="Toggle Sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-menu">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Tổng quan</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📊</span>
+            <span class="sidebar-link-text">Dashboard Vận Hành</span>
+          </div>
+        </a>
+        <a href="reports.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📈</span>
+            <span class="sidebar-link-text">Báo Cáo Doanh Thu</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý kinh doanh</div>
+        <a href="products.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌿</span>
+            <span class="sidebar-link-text">Sản Phẩm & Kho</span>
+          </div>
+          <span class="sidebar-badge">2</span>
+        </a>
+        <a href="categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📁</span>
+            <span class="sidebar-link-text">Danh Mục SP & DV</span>
+          </div>
+        </a>
+        <a href="orders.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📦</span>
+            <span class="sidebar-link-text">Quản Lý Đơn Hàng</span>
+          </div>
+          <span class="sidebar-badge sidebar-badge-amber">2</span>
+        </a>
+        <a href="vouchers.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🎟️</span>
+            <span class="sidebar-link-text">Mã Ưu Đãi (Voucher)</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý dịch vụ</div>
+        <a href="services.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">✨</span>
+            <span class="sidebar-link-text">Menu Dịch Vụ Spa</span>
+          </div>
+        </a>
+        <a href="service-categories.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📂</span>
+            <span class="sidebar-link-text">Danh Mục Dịch Vụ</span>
+          </div>
+        </a>
+        <a href="appointments.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📅</span>
+            <span class="sidebar-link-text">Lịch Hẹn & Điều Phối</span>
+          </div>
+          <span class="sidebar-badge">3</span>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Quản lý nhân sự</div>
+        <a href="staff.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">👩‍⚕️</span>
+            <span class="sidebar-link-text">Đội Ngũ Kỹ Thuật Viên</span>
+          </div>
+        </a>
+        <a href="schedules.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🕒</span>
+            <span class="sidebar-link-text">Phân Ca & Ngày Nghỉ</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Chăm sóc khách hàng</div>
+        <a href="reviews.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">⭐</span>
+            <span class="sidebar-link-text">Kiểm Duyệt Đánh Giá</span>
+          </div>
+        </a>
+        <a href="chatbot.html" class="sidebar-link active">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🤖</span>
+            <span class="sidebar-link-text">Nhật Ký AI Chatbot</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Hệ thống</div>
+        <a href="activity-logs.html" class="sidebar-link">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">📝</span>
+            <span class="sidebar-link-text">Nhật Ký Hoạt Động</span>
+          </div>
+        </a>
+        <a href="../../index.html" class="sidebar-link" target="_blank">
+          <div class="sidebar-link-content">
+            <span class="sidebar-link-icon">🌐</span>
+            <span class="sidebar-link-text">Xem Trang Khách Hàng</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="../customer/login.html" class="sidebar-link">
+        <div class="sidebar-link-content">
+          <span class="sidebar-link-icon">🚪</span>
+          <span class="sidebar-link-text">Đăng Xuất</span>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-toggle" aria-label="Open mobile menu">☰</button>
+        <div class="topbar-breadcrumb">
+          <a href="dashboard.html">Admin</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Quản Lý AI Chatbot</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="admin-notification-btn" title="Thông báo hệ thống">
+          🔔<span class="notification-dot"></span>
+        </button>
+        <div class="admin-user-profile">
+          <div class="admin-avatar">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=80" alt="Avatar Admin">
+          </div>
+          <div class="admin-user-info">
+            <span class="admin-user-name">Trần Gia Bảo</span>
+            <span class="admin-user-role">Quản Trị Viên</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 class="page-title">Nhật Ký Tương Tác & Giám Sát AI Chatbot (FR-BOT-005)</h1>
+          <p class="page-subtitle">Kiểm tra lịch sử hỏi đáp của khách hàng để tinh chỉnh prompt tư vấn và đảm bảo tuân thủ quy tắc khước từ y tế.</p>
+        </div>
+      </div>
+
+      <!-- Security Notice Card (Strictly NO API Key exposed) -->
+      <div class="admin-card" style="margin-bottom: var(--space-xl); background-color: #FAF8F5; border-left: 4px solid var(--color-primary);">
+        <div style="padding: var(--space-md) var(--space-lg); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-md);">
+          <div style="font-size: 13px; line-height: 1.5;">
+            <strong style="color: var(--color-primary-dark); font-size: 14px;">🔒 Cấu hình Bảo mật Google Gemini API:</strong>
+            <p style="margin: 2px 0 0 0; color: #4B5563;">
+              Khóa API được lưu trữ độc quyền tại Backend (tệp biến môi trường máy chủ <code>.env</code>). Giao diện quản trị Frontend tuyệt đối không hiển thị hoặc cho phép sửa trực tiếp API Key để ngăn ngừa rủi ro rò rỉ mã bí mật.
+            </p>
+          </div>
+          <span class="admin-badge badge-active" style="padding: 6px 12px; font-size: 12px;">✓ Trạng Thái: Sẵn Sàng Vận Hành</span>
+        </div>
+      </div>
+
+      <!-- Overview KPI Cards -->
+      <div class="stat-grid stat-grid-3" style="margin-bottom: var(--space-xl);">
+        <div class="stat-card gold">
+          <div class="stat-header">
+            <span class="stat-title">Tổng Phiên Hội Thoại Demo</span>
+            <span class="stat-icon">💬</span>
+          </div>
+          <div class="stat-value">4 Phiên</div>
+          <p style="font-size: 12px; color: var(--color-text-muted); margin: 4px 0 0;">
+            100% được phản hồi trong vòng &lt; 2 giây
+          </p>
+        </div>
+
+        <div class="stat-card info">
+          <div class="stat-header">
+            <span class="stat-title">Tỷ Lệ Điều Hướng Đặt Lịch</span>
+            <span class="stat-icon">🎯</span>
+          </div>
+          <div class="stat-value">50.0%</div>
+          <p style="font-size: 12px; color: var(--color-text-muted); margin: 4px 0 0;">
+            2 phiên có ý định chuyển đổi (kèm Thẻ dịch vụ /booking)
+          </p>
+        </div>
+
+        <div class="stat-card amber">
+          <div class="stat-header">
+            <span class="stat-title">Khước Từ Y Khoa (An Toàn)</span>
+            <span class="stat-icon">🛡️</span>
+          </div>
+          <div class="stat-value">1 Phiên</div>
+          <p style="font-size: 12px; color: var(--color-text-muted); margin: 4px 0 0;">
+            Phát hiện từ khóa sẹo nặng &rarr; Khuyến nghị thăm khám bác sĩ
+          </p>
+        </div>
+      </div>
+
+      <!-- Two-Column Inspector Grid -->
+      <div class="chatbot-grid">
+        <!-- Left Panel: Session List -->
+        <div class="chat-sessions-list">
+          <div style="padding: var(--space-md); border-bottom: 1px solid var(--color-border-subtle); background: #FAF8F5; font-weight: 700; font-size: 13px; color: var(--color-primary-dark);">
+            Danh Sách Phiên Hỏi Đáp
+          </div>
+          <div id="chatSessionsContainer">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Right Panel: Dialogue Transcript Inspector -->
+        <div class="chat-dialog-panel">
+          <div class="chat-dialog-header">
+            <div>
+              <strong id="activeChatCustomer" style="color: var(--color-primary-dark); font-size: 14px;">Trần Hoàng Yến</strong>
+              <div id="activeChatTopic" style="font-size: 12px; color: var(--color-text-muted);">Tư vấn liệu trình massage giảm mỏi vai gáy</div>
+            </div>
+            <span class="admin-badge badge-completed" id="activeChatStatus">Hoàn tất</span>
+          </div>
+
+          <div class="chat-dialog-body" id="chatDialogueBody">
+            <!-- Dynamically populated dialogue bubbles -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="../../assets/js/admin-demo-data.js"></script>
+  <script src="../../assets/js/admin.js"></script>
+  <script>
+    let activeSessionId = "CONV-901";
+
+    document.addEventListener('DOMContentLoaded', function () {
+      renderChatSessions();
+      inspectSession(activeSessionId);
+    });
+
+    function renderChatSessions() {
+      const container = document.getElementById('chatSessionsContainer');
+      const sessions = window.AdminDemoData.chatbotSessions;
+
+      container.innerHTML = sessions.map(s => `
+        <div class="chat-session-item ${s.id === activeSessionId ? 'active' : ''}" onclick="inspectSession('${s.id}')">
+          <div class="chat-session-title">
+            <span>${s.id}</span> · <span>${s.customerName}</span>
+          </div>
+          <div class="chat-session-topic">${s.topic}</div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
+            <span class="admin-badge ${s.intent === 'booking_lead' ? 'badge-confirmed' : s.intent === 'medical_disclaimer' ? 'badge-no_show' : 'badge-pending'}" style="font-size: 10px;">
+              ${s.intent === 'booking_lead' ? 'Dẫn dắt đặt lịch' : s.intent === 'medical_disclaimer' ? 'Khước từ y khoa' : s.intent === 'product_inquiry' ? 'Hỏi sản phẩm' : 'Hỗ trợ chung'}
+            </span>
+            <span class="chat-session-time">${s.startTime}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function inspectSession(id) {
+      activeSessionId = id;
+      renderChatSessions();
+
+      const session = window.AdminDemoData.chatbotSessions.find(s => s.id === id);
+      if (!session) return;
+
+      document.getElementById('activeChatCustomer').innerText = session.customerName;
+      document.getElementById('activeChatTopic').innerText = `${session.id} · ${session.topic}`;
+
+      const body = document.getElementById('chatDialogueBody');
+      body.innerHTML = session.messages.map(m => {
+        const isUser = m.sender === 'user';
+        let cardHtml = '';
+
+        if (m.attachedCard) {
+          cardHtml = `
+            <div class="chat-bubble-card">
+              <strong style="color: var(--color-primary-dark); font-size: 13px;">${m.attachedCard.title}</strong>
+              <div style="font-size: 11.5px; color: var(--color-text-muted); margin: 2px 0 6px 0;">
+                Thời lượng: ${m.attachedCard.duration} · Giá: <strong style="color: var(--color-primary);">${m.attachedCard.price}</strong>
+              </div>
+              <a href="${m.attachedCard.link}" target="_blank" class="btn btn-primary btn-sm" style="display: inline-block; font-size: 11.5px; padding: 4px 10px; text-decoration: none;">
+                👉 Mở Liên Kết Đặt Lịch
+              </a>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="chat-bubble ${isUser ? 'user' : 'bot'}">
+            <div style="font-weight: 700; font-size: 11px; margin-bottom: 2px; color: ${isUser ? '#6B7280' : 'var(--color-primary)'};">
+              ${isUser ? 'Khách hàng' : 'Lumière AI Concierge'}
+            </div>
+            <div>${m.text}</div>
+            ${cardHtml}
+            <div class="chat-bubble-time">${m.time}</div>
+          </div>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
