@@ -70,11 +70,11 @@ class ChatbotConversation extends Model
      */
     public function getByUserId(int $userId, int $limit = 20): array
     {
-        $sql = "SELECT c.*, COUNT(m.id) AS message_count, MAX(m.created_at) AS last_message_at
+        $sql = "SELECT c.*,
+                       (SELECT COUNT(*) FROM chatbot_messages m WHERE m.conversation_id = c.id) AS message_count,
+                       (SELECT MAX(m.created_at) FROM chatbot_messages m WHERE m.conversation_id = c.id) AS last_message_at
                 FROM {$this->table} c
-                LEFT JOIN chatbot_messages m ON c.id = m.conversation_id
                 WHERE c.user_id = :user_id
-                GROUP BY c.id
                 ORDER BY c.updated_at DESC
                 LIMIT :limit";
 
@@ -90,11 +90,11 @@ class ChatbotConversation extends Model
      */
     public function getBySessionToken(string $sessionToken, int $limit = 20): array
     {
-        $sql = "SELECT c.*, COUNT(m.id) AS message_count, MAX(m.created_at) AS last_message_at
+        $sql = "SELECT c.*,
+                       (SELECT COUNT(*) FROM chatbot_messages m WHERE m.conversation_id = c.id) AS message_count,
+                       (SELECT MAX(m.created_at) FROM chatbot_messages m WHERE m.conversation_id = c.id) AS last_message_at
                 FROM {$this->table} c
-                LEFT JOIN chatbot_messages m ON c.id = m.conversation_id
                 WHERE c.session_token = :session_token AND c.user_id IS NULL
-                GROUP BY c.id
                 ORDER BY c.updated_at DESC
                 LIMIT :limit";
 

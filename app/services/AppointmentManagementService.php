@@ -47,13 +47,14 @@ class AppointmentManagementService
                        e.employee_code, e.title AS employee_title,
                        eu.full_name AS employee_name, eu.phone AS employee_phone, eu.avatar AS employee_avatar,
                        u.email AS user_email,
-                       GROUP_CONCAT(CONCAT(s.name, ' (', aps.duration_minutes, 'p)') SEPARATOR ', ') AS services_summary
+                       (SELECT GROUP_CONCAT(CONCAT(s.name, ' (', aps.duration_minutes, 'p)') SEPARATOR ', ')
+                        FROM appointment_services aps
+                        LEFT JOIN services s ON aps.service_id = s.id
+                        WHERE aps.appointment_id = a.id) AS services_summary
                 FROM appointments a
                 LEFT JOIN employees e ON a.employee_id = e.id
                 LEFT JOIN users eu ON e.user_id = eu.id
                 LEFT JOIN users u ON a.user_id = u.id
-                LEFT JOIN appointment_services aps ON a.id = aps.appointment_id
-                LEFT JOIN services s ON aps.service_id = s.id
                 WHERE 1=1";
 
         $params = [];
@@ -106,8 +107,6 @@ class AppointmentManagementService
             $sql .= " AND a.appointment_date <= :to_date";
             $params['to_date'] = $filters['to_date'];
         }
-
-        $sql .= " GROUP BY a.id";
 
         // Sắp xếp
         $sort = $filters['sort'] ?? 'date-desc';
@@ -231,19 +230,20 @@ class AppointmentManagementService
         // Lấy các lịch hẹn trong ngày này
         $apptSql = "SELECT a.*, 
                            eu.full_name AS employee_name,
-                           GROUP_CONCAT(s.name SEPARATOR ', ') AS services_summary
+                           (SELECT GROUP_CONCAT(s.name SEPARATOR ', ')
+                            FROM appointment_services aps
+                            LEFT JOIN services s ON aps.service_id = s.id
+                            WHERE aps.appointment_id = a.id) AS services_summary
                     FROM appointments a
                     LEFT JOIN employees e ON a.employee_id = e.id
                     LEFT JOIN users eu ON e.user_id = eu.id
-                    LEFT JOIN appointment_services aps ON a.id = aps.appointment_id
-                    LEFT JOIN services s ON aps.service_id = s.id
                     WHERE a.appointment_date = :apt_date";
         $apptParams = ['apt_date' => $date];
         if ($employeeId !== null && $employeeId > 0) {
             $apptSql .= " AND a.employee_id = :emp_id";
             $apptParams['emp_id'] = $employeeId;
         }
-        $apptSql .= " GROUP BY a.id ORDER BY a.start_time ASC";
+        $apptSql .= " ORDER BY a.start_time ASC";
         $apptStmt = $this->db->prepare($apptSql);
         $apptStmt->execute($apptParams);
         $appointments = $apptStmt->fetchAll(PDO::FETCH_ASSOC);

@@ -212,7 +212,7 @@ class AdminReportService
                 WHERE o.payment_status = 'paid' 
                   AND o.status != 'cancelled'
                   AND DATE(o.created_at) BETWEEN :s_date AND :e_date
-                GROUP BY oi.product_id
+                GROUP BY oi.product_id, p.name, p.sku, c.name
                 ORDER BY total_sold DESC, total_revenue DESC
                 LIMIT :limit";
 
@@ -242,7 +242,7 @@ class AdminReportService
                 LEFT JOIN service_categories sc ON s.category_id = sc.id
                 WHERE a.status != 'cancelled'
                   AND a.appointment_date BETWEEN :s_date AND :e_date
-                GROUP BY aps.service_id
+                GROUP BY aps.service_id, s.name, s.duration_minutes, s.price, sc.name
                 ORDER BY booking_count DESC, total_revenue DESC
                 LIMIT :limit";
 
@@ -307,7 +307,7 @@ class AdminReportService
                 LEFT JOIN appointments a ON e.id = a.employee_id 
                                         AND a.appointment_date BETWEEN :s_date AND :e_date
                 WHERE e.status = 'active'
-                GROUP BY e.id
+                GROUP BY e.id, e.employee_code, e.title, e.rating, e.review_count, u.full_name
                 ORDER BY completed_count DESC, total_revenue DESC, u.full_name ASC";
 
         $stmt = $this->db->prepare($sql);

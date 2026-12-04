@@ -204,15 +204,15 @@ class AdminDashboardService
     {
         $sql = "SELECT a.*, 
                        e.employee_code, u.full_name AS employee_name,
-                       GROUP_CONCAT(CONCAT(s.name, ' (', aps.duration_minutes, 'p)') SEPARATOR ', ') AS services_summary
+                       (SELECT GROUP_CONCAT(CONCAT(s.name, ' (', aps.duration_minutes, 'p)') SEPARATOR ', ')
+                        FROM appointment_services aps
+                        LEFT JOIN services s ON aps.service_id = s.id
+                        WHERE aps.appointment_id = a.id) AS services_summary
                 FROM appointments a
                 LEFT JOIN employees e ON a.employee_id = e.id
                 LEFT JOIN users u ON e.user_id = u.id
-                LEFT JOIN appointment_services aps ON a.id = aps.appointment_id
-                LEFT JOIN services s ON aps.service_id = s.id
                 WHERE (a.appointment_date > CURDATE() OR (a.appointment_date = CURDATE() AND a.end_time >= CURTIME()))
                   AND a.status IN ('pending', 'confirmed', 'in_progress')
-                GROUP BY a.id
                 ORDER BY a.appointment_date ASC, a.start_time ASC
                 LIMIT :limit";
 

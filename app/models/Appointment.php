@@ -39,15 +39,15 @@ class Appointment extends Model
                        e.employee_code, e.title AS employee_title,
                        eu.full_name AS employee_name, eu.phone AS employee_phone, eu.avatar AS employee_avatar,
                        u.email AS user_email,
-                       GROUP_CONCAT(CONCAT(s.name, ' (', aps.duration_minutes, 'p)') SEPARATOR ', ') AS services_summary
+                       (SELECT GROUP_CONCAT(CONCAT(s.name, ' (', aps.duration_minutes, 'p)') SEPARATOR ', ')
+                        FROM appointment_services aps
+                        LEFT JOIN services s ON aps.service_id = s.id
+                        WHERE aps.appointment_id = a.id) AS services_summary
                 FROM {$this->table} a
                 LEFT JOIN employees e ON a.employee_id = e.id
                 LEFT JOIN users eu ON e.user_id = eu.id
                 LEFT JOIN users u ON a.user_id = u.id
-                LEFT JOIN appointment_services aps ON a.id = aps.appointment_id
-                LEFT JOIN services s ON aps.service_id = s.id
                 WHERE a.id = :id
-                GROUP BY a.id
                 LIMIT 1";
 
         return $this->fetch($sql, ['id' => $id]);

@@ -21,12 +21,10 @@ class Employee extends Model
         $offset = ($page - 1) * $perPage;
 
         $sql = "SELECT e.*, u.full_name, u.email, u.phone, u.avatar, u.address, u.status AS user_status,
-                       COUNT(DISTINCT es.service_id) AS assigned_services_count,
-                       COUNT(DISTINCT a.id) AS appointments_count
+                       (SELECT COUNT(DISTINCT es.service_id) FROM employee_services es WHERE es.employee_id = e.id) AS assigned_services_count,
+                       (SELECT COUNT(DISTINCT a.id) FROM appointments a WHERE a.employee_id = e.id) AS appointments_count
                 FROM {$this->table} e
                 JOIN users u ON e.user_id = u.id
-                LEFT JOIN employee_services es ON e.id = es.employee_id
-                LEFT JOIN appointments a ON e.id = a.employee_id
                 WHERE 1=1";
         $params = [];
 
@@ -56,8 +54,6 @@ class Employee extends Model
             $sql .= " AND EXISTS (SELECT 1 FROM employee_services es2 WHERE es2.employee_id = e.id AND es2.service_id = :service_id)";
             $params['service_id'] = (int) $filters['service_id'];
         }
-
-        $sql .= " GROUP BY e.id";
 
         // Sắp xếp
         $sort = $filters['sort'] ?? 'id-asc';
@@ -129,14 +125,11 @@ class Employee extends Model
     public function findById(int $id): ?array
     {
         $sql = "SELECT e.*, u.full_name, u.email, u.phone, u.avatar, u.address, u.status AS user_status,
-                       COUNT(DISTINCT es.service_id) AS assigned_services_count,
-                       COUNT(DISTINCT a.id) AS appointments_count
+                       (SELECT COUNT(DISTINCT es.service_id) FROM employee_services es WHERE es.employee_id = e.id) AS assigned_services_count,
+                       (SELECT COUNT(DISTINCT a.id) FROM appointments a WHERE a.employee_id = e.id) AS appointments_count
                 FROM {$this->table} e
                 JOIN users u ON e.user_id = u.id
-                LEFT JOIN employee_services es ON e.id = es.employee_id
-                LEFT JOIN appointments a ON e.id = a.employee_id
                 WHERE e.id = :id
-                GROUP BY e.id
                 LIMIT 1";
 
         return $this->fetch($sql, ['id' => $id]);
@@ -193,12 +186,10 @@ class Employee extends Model
     public function getAllActive(): array
     {
         $sql = "SELECT e.*, u.full_name, u.email, u.phone, u.avatar,
-                       COUNT(DISTINCT es.service_id) AS assigned_services_count
+                       (SELECT COUNT(DISTINCT es.service_id) FROM employee_services es WHERE es.employee_id = e.id) AS assigned_services_count
                 FROM {$this->table} e
                 JOIN users u ON e.user_id = u.id
-                LEFT JOIN employee_services es ON e.id = es.employee_id
                 WHERE e.status = 'active'
-                GROUP BY e.id
                 ORDER BY e.id ASC";
 
         return $this->fetchAll($sql);

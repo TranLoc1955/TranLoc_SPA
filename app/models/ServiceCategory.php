@@ -16,9 +16,8 @@ class ServiceCategory extends Model
      */
     public function getAllWithServiceCount(bool $activeOnly = false, ?string $search = null): array
     {
-        $sql = "SELECT sc.*, COUNT(s.id) AS service_count
+        $sql = "SELECT sc.*, (SELECT COUNT(*) FROM services s WHERE s.category_id = sc.id) AS service_count
                 FROM {$this->table} sc
-                LEFT JOIN services s ON sc.id = s.category_id
                 WHERE 1=1";
         $params = [];
 
@@ -31,7 +30,7 @@ class ServiceCategory extends Model
             $params['search'] = '%' . trim($search) . '%';
         }
 
-        $sql .= " GROUP BY sc.id ORDER BY sc.display_order ASC, sc.id ASC";
+        $sql .= " ORDER BY sc.display_order ASC, sc.id ASC";
 
         return $this->fetchAll($sql, $params);
     }
@@ -41,11 +40,9 @@ class ServiceCategory extends Model
      */
     public function findById(int $id): ?array
     {
-        $sql = "SELECT sc.*, COUNT(s.id) AS service_count
+        $sql = "SELECT sc.*, (SELECT COUNT(*) FROM services s WHERE s.category_id = sc.id) AS service_count
                 FROM {$this->table} sc
-                LEFT JOIN services s ON sc.id = s.category_id
                 WHERE sc.id = :id
-                GROUP BY sc.id
                 LIMIT 1";
 
         return $this->fetch($sql, ['id' => $id]);

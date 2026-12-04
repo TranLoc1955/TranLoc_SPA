@@ -16,15 +16,14 @@ class Category extends Model
      */
     public function getAllWithProductCount(bool $activeOnly = false): array
     {
-        $sql = "SELECT c.*, COUNT(p.id) AS product_count
-                FROM {$this->table} c
-                LEFT JOIN products p ON c.id = p.category_id";
+        $sql = "SELECT c.*, (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id) AS product_count
+                FROM {$this->table} c";
 
         if ($activeOnly) {
             $sql .= " WHERE c.status = 'active'";
         }
 
-        $sql .= " GROUP BY c.id ORDER BY c.display_order ASC, c.id ASC";
+        $sql .= " ORDER BY c.display_order ASC, c.id ASC";
 
         return $this->fetchAll($sql);
     }
@@ -34,11 +33,9 @@ class Category extends Model
      */
     public function findById(int $id): ?array
     {
-        $sql = "SELECT c.*, COUNT(p.id) AS product_count
+        $sql = "SELECT c.*, (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id) AS product_count
                 FROM {$this->table} c
-                LEFT JOIN products p ON c.id = p.category_id
                 WHERE c.id = :id
-                GROUP BY c.id
                 LIMIT 1";
 
         return $this->fetch($sql, ['id' => $id]);
