@@ -11,21 +11,65 @@ if (!defined('BASE_DIR')) {
     define('BASE_DIR', dirname(__DIR__));
 }
 
-// Đăng ký Autoloader chuẩn PSR-4 thủ công cho namespace App\
+// Đăng ký Autoloader chuẩn PSR-4 cho namespace App\ (hỗ trợ cả Linux phân biệt hoa/thường)
 spl_autoload_register(function ($class) {
     $prefix = 'App\\';
     $baseDir = BASE_DIR . '/app/';
 
     $len = strlen($prefix);
-    if (strncmp($prefix, $class, $len) !== 0) {
+    if (strncasecmp($prefix, $class, $len) !== 0) {
         return;
     }
 
     $relativeClass = substr($class, $len);
-    $file = $baseDir . str_replace('\\', '/', $relativeClass) . '.php';
+    $relativePath = str_replace('\\', '/', $relativeClass) . '.php';
+    $file = $baseDir . $relativePath;
 
     if (file_exists($file)) {
         require_once $file;
+        return;
+    }
+
+    // Các thư mục gốc trong app/ dùng chữ thường trên đĩa (core, controllers, models, services, middlewares)
+    $parts = explode('/', $relativePath);
+    if (count($parts) > 1) {
+        $parts[0] = strtolower($parts[0]);
+        $mappedFile = $baseDir . implode('/', $parts);
+        if (file_exists($mappedFile)) {
+            require_once $mappedFile;
+            return;
+        }
+    }
+
+    // Fallback dò theo từng phân đoạn không phân biệt hoa/thường trên môi trường Linux
+    $currentPath = rtrim($baseDir, '/');
+    foreach (explode('/', $relativePath) as $segment) {
+        if (!is_dir($currentPath)) {
+            return;
+        }
+        $exact = $currentPath . '/' . $segment;
+        if (file_exists($exact)) {
+            $currentPath = $exact;
+            continue;
+        }
+        $matched = null;
+        $entries = @scandir($currentPath);
+        if (is_array($entries)) {
+            foreach ($entries as $entry) {
+                if ($entry !== '.' && $entry !== '..' && strcasecmp($entry, $segment) === 0) {
+                    $matched = $currentPath . '/' . $entry;
+                    break;
+                }
+            }
+        }
+        if ($matched === null) {
+            return;
+        }
+        $currentPath = $matched;
+    }
+
+    if (is_file($currentPath)) {
+        require_once $currentPath;
     }
 });
 
