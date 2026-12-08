@@ -6,7 +6,7 @@
     <title>500 - Sự Cố Hệ Thống | <?= e(config('app.name', 'TranLoc SPA')) ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= asset_url('css/variables.css') ?>">
     <link rel="stylesheet" href="<?= asset_url('css/reset.css') ?>">
     <link rel="stylesheet" href="<?= asset_url('css/components.css') ?>">
@@ -14,7 +14,7 @@
         body {
             background-color: var(--color-cream, #FDFBF7);
             color: var(--color-charcoal, #2D312E);
-            font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+            font-family: var(--font-body, 'Be Vietnam Pro', sans-serif);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -34,7 +34,7 @@
             text-align: center;
         }
         .error-code {
-            font-family: var(--font-heading, 'Playfair Display', serif);
+            font-family: var(--font-heading, 'Be Vietnam Pro', sans-serif);
             font-size: 88px;
             line-height: 1;
             color: var(--color-slate, #737A74);
@@ -42,7 +42,7 @@
             font-weight: 600;
         }
         .error-title {
-            font-family: var(--font-heading, 'Playfair Display', serif);
+            font-family: var(--font-heading, 'Be Vietnam Pro', sans-serif);
             font-size: 28px;
             color: var(--color-charcoal, #2D312E);
             margin: 0 0 16px 0;

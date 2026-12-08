@@ -175,29 +175,35 @@ if (!function_exists('payment_method_label')) {
     }
 }
 
+if (!function_exists('default_avatar_url')) {
+    /**
+     * Trả về URL ảnh đại diện mặc định nền xám kiểu Facebook khi chưa tải ảnh
+     */
+    function default_avatar_url(): string {
+        return asset_url('images/default-avatar.svg');
+    }
+}
+
 if (!function_exists('user_avatar_url')) {
     /**
-     * Lấy đường dẫn ảnh đại diện người dùng theo vai trò với fallback an toàn
+     * Lấy đường dẫn ảnh đại diện người dùng với fallback nền xám kiểu Facebook
      */
     function user_avatar_url(?string $avatar, string $role = 'customer'): string {
-        if (!empty($avatar)) {
+        $avatar = trim((string) ($avatar ?? ''));
+        if ($avatar !== '') {
             if (preg_match('#^https?://#i', $avatar) || str_starts_with($avatar, 'data:')) {
                 return $avatar;
             }
             return base_url(ltrim($avatar, '/'));
         }
 
-        if ($role === 'staff') {
-            return 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80';
-        }
-
-        return 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80';
+        return default_avatar_url();
     }
 }
 
 if (!function_exists('employee_avatar_url')) {
     /**
-     * Lấy đường dẫn ảnh đại diện nhân viên / KTV với fallback Luxury Spa
+     * Lấy đường dẫn ảnh đại diện nhân viên / KTV với fallback nền xám mặc định
      */
     function employee_avatar_url(?string $avatar): string {
         return user_avatar_url($avatar, 'staff');

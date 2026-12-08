@@ -775,7 +775,7 @@ class ChatbotContextService
             'role_title'    => 'Hệ thống tự động sắp xếp KTV kinh nghiệm và sẵn sàng nhất',
             'rating'        => 5.0,
             'review_count'  => 120,
-            'avatar'        => '/assets/images/default-avatar.jpg',
+            'avatar'        => '/assets/images/default-avatar.svg',
             'is_auto'       => true,
             'experience'    => 'Linh hoạt & Tối ưu thời gian'
         ];
@@ -784,13 +784,14 @@ class ChatbotContextService
 
         foreach ($qualified as $emp) {
             $empId = (int) $emp['id'];
+            $empAvatar = !empty($emp['avatar']) ? $this->formatThumbnail($emp['avatar']) : '/assets/images/default-avatar.svg';
             $items[] = [
                 'id'            => $empId,
                 'name'          => $emp['full_name'],
                 'role_title'    => $emp['title'] ?? 'Chuyên viên trị liệu Spa',
                 'rating'        => !empty($emp['rating']) ? (float)$emp['rating'] : 4.9,
                 'review_count'  => !empty($emp['total_reviews']) ? (int)$emp['total_reviews'] : 24,
-                'avatar'        => $this->formatThumbnail($emp['avatar'] ?? ''),
+                'avatar'        => $empAvatar,
                 'is_auto'       => false,
                 'experience'    => $emp['bio'] ?? ($emp['experience_years'] ? $emp['experience_years'] . ' năm kinh nghiệm' : 'Chuyên môn cao')
             ];

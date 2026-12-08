@@ -8,7 +8,7 @@
       <span class="breadcrumb-separator">/</span>
       <span class="breadcrumb-item active" style="color: var(--color-primary-dark, #2D312E); font-weight: 600;">Đặt lịch trực tuyến</span>
     </nav>
-    <h1 style="font-family: var(--font-serif, 'Playfair Display', serif); font-size: 2.25rem; margin-bottom: 4px; color: var(--color-primary-dark, #2D312E);">
+    <h1 style="font-family: var(--font-serif, 'Be Vietnam Pro', sans-serif); font-size: 2.25rem; margin-bottom: 4px; color: var(--color-primary-dark, #2D312E);">
       Đặt Lịch Trải Nghiệm Liệu Trình
     </h1>
     <p style="color: var(--color-text-muted, #6F7771); font-size: 14.5px; margin-bottom: 0;">
@@ -63,7 +63,7 @@
            =================================================================== -->
       <section id="booking-step-1" class="booking-step-pane">
         <div style="margin-bottom: var(--space-lg, 24px);">
-          <h2 style="font-family: var(--font-serif, 'Playfair Display', serif); font-size: 1.75rem; margin-bottom: 6px;">
+          <h2 style="font-family: var(--font-serif, 'Be Vietnam Pro', sans-serif); font-size: 1.75rem; margin-bottom: 6px;">
             Bước 1: Lựa Chọn Dịch Vụ Liệu Trình
           </h2>
           <p style="color: var(--color-text-muted, #6F7771); font-size: 14.5px;">
@@ -117,7 +117,7 @@
                       ⏱ <?= (int)$srv['duration_minutes'] ?> phút
                     </span>
                   </div>
-                  <h3 style="font-family: var(--font-serif, 'Playfair Display', serif); font-size: 1.15rem; margin-bottom: 4px; color: var(--color-primary-dark);">
+                  <h3 style="font-family: var(--font-serif, 'Be Vietnam Pro', sans-serif); font-size: 1.15rem; margin-bottom: 4px; color: var(--color-primary-dark);">
                     <?= e($srv['name']) ?>
                   </h3>
                   <p style="font-size: 13px; color: var(--color-text-muted); margin: 0; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
@@ -144,7 +144,7 @@
            =================================================================== -->
       <section id="booking-step-2" class="booking-step-pane" style="display: none;">
         <div style="margin-bottom: var(--space-lg, 24px);">
-          <h2 style="font-family: var(--font-serif, 'Playfair Display', serif); font-size: 1.75rem; margin-bottom: 6px;">
+          <h2 style="font-family: var(--font-serif, 'Be Vietnam Pro', sans-serif); font-size: 1.75rem; margin-bottom: 6px;">
             Bước 2: Lựa Chọn Chuyên Viên Phục Vụ
           </h2>
           <p style="color: var(--color-text-muted); font-size: 14.5px;">
@@ -187,7 +187,7 @@
            =================================================================== -->
       <section id="booking-step-3" class="booking-step-pane" style="display: none;">
         <div style="margin-bottom: var(--space-lg, 24px);">
-          <h2 style="font-family: var(--font-serif, 'Playfair Display', serif); font-size: 1.75rem; margin-bottom: 6px;">
+          <h2 style="font-family: var(--font-serif, 'Be Vietnam Pro', sans-serif); font-size: 1.75rem; margin-bottom: 6px;">
             Bước 3: Chọn Ngày & Khung Giờ Trải Nghiệm
           </h2>
           <p style="color: var(--color-text-muted); font-size: 14.5px;">
@@ -235,6 +235,8 @@
                 ⏳ Đang kiểm tra lịch trống chuyên viên...
               </div>
 
+              <div id="bk-slots-error" style="display: none; background: #FFF9E6; border: 1px solid #FFE58F; color: #874D00; padding: 16px; border-radius: var(--radius-md); font-size: 13.5px; line-height: 1.5; margin-bottom: 12px;"></div>
+
               <div id="bk-slots-content">
                 <div style="margin-bottom: 12px; font-weight: 600; font-size: 13.5px; color: var(--color-primary-dark);">
                   🌅 Buổi Sáng (08:00 – 12:00)
@@ -265,7 +267,7 @@
            =================================================================== -->
       <section id="booking-step-4" class="booking-step-pane" style="display: none;">
         <div style="margin-bottom: var(--space-lg, 24px);">
-          <h2 style="font-family: var(--font-serif, 'Playfair Display', serif); font-size: 1.75rem; margin-bottom: 6px;">
+          <h2 style="font-family: var(--font-serif, 'Be Vietnam Pro', sans-serif); font-size: 1.75rem; margin-bottom: 6px;">
             Bước 4: Thông Tin Người Đặt Lịch
           </h2>
           <p style="color: var(--color-text-muted); font-size: 14.5px;">
@@ -312,7 +314,7 @@
            =================================================================== -->
       <section id="booking-step-5" class="booking-step-pane" style="display: none;">
         <div style="margin-bottom: var(--space-lg, 24px);">
-          <h2 style="font-family: var(--font-serif, 'Playfair Display', serif); font-size: 1.75rem; margin-bottom: 6px;">
+          <h2 style="font-family: var(--font-serif, 'Be Vietnam Pro', sans-serif); font-size: 1.75rem; margin-bottom: 6px;">
             Bước 5: Kiểm Tra & Xác Nhận Lịch Hẹn
           </h2>
           <p style="color: var(--color-text-muted); font-size: 14.5px;">
@@ -372,7 +374,7 @@
               <button type="button" class="btn btn-text btn-sm" onclick="window.LumiereBooking.goToStep(2)">[Chỉnh sửa]</button>
             </div>
             <div style="display: flex; align-items: center; gap: 12px;">
-              <img id="bk-review-emp-avatar" src="<?= base_url('images/default-avatar.jpg') ?>" alt="Therapist" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-accent-gold);">
+              <img id="bk-review-emp-avatar" src="<?= e(default_avatar_url()) ?>" alt="Therapist" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-accent-gold); background: #E4E6EB;">
               <div>
                 <h4 id="bk-review-emp-name" style="font-size: 1rem; margin-bottom: 2px;">Tự động phân công</h4>
                 <div id="bk-review-emp-title" style="font-size: 12px; color: var(--color-text-muted);">Chuyên viên tay nghề cao</div>
@@ -525,7 +527,7 @@
   <div class="modal" role="dialog" aria-modal="true" style="background: #FFFFFF; border-radius: var(--radius-md); max-width: 460px; width: 90%; padding: 24px; box-shadow: var(--shadow-2);">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
       <h3 style="font-family: var(--font-serif); font-size: 1.35rem; margin: 0;">Đăng Nhập Để Tiếp Tục</h3>
-      <button type="button" onclick="document.getElementById('booking-auth-modal').style.display='none'" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+      <button type="button" onclick="window.LumiereBooking.closeModal('booking-auth-modal')" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
     </div>
     <div class="modal-body">
       <p style="color: var(--color-text-muted); font-size: 14px; margin-bottom: 20px;">
@@ -549,7 +551,7 @@
   <div class="modal" role="dialog" aria-modal="true" style="background: #FFFFFF; border-radius: var(--radius-md); max-width: 440px; width: 90%; padding: 24px; box-shadow: var(--shadow-2);">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
       <h3 style="font-family: var(--font-serif); font-size: 1.35rem; margin: 0;">Xác Nhận Đặt Lịch Hẹn</h3>
-      <button type="button" onclick="document.getElementById('booking-confirm-modal').style.display='none'" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+      <button type="button" onclick="window.LumiereBooking.closeModal('booking-confirm-modal')" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
     </div>
     <div class="modal-body">
       <p style="font-size: 14.5px; line-height: 1.5; margin-bottom: 16px;">
@@ -565,7 +567,7 @@
       </p>
     </div>
     <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px;">
-      <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('booking-confirm-modal').style.display='none'">Xem Lại</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="window.LumiereBooking.closeModal('booking-confirm-modal')">Xem Lại</button>
       <button type="button" id="btn-submit-booking-final" class="btn btn-primary btn-sm">Đồng Ý & Đặt Lịch</button>
     </div>
   </div>
@@ -579,15 +581,17 @@ window.LumiereBooking = (function() {
   const isLoggedIn = <?= json_encode(is_logged_in()) ?>;
   const csrfToken = <?= json_encode(csrf_token()) ?>;
   const baseUrl = <?= json_encode(base_url()) ?>;
+  const defaultAvatarUrl = <?= json_encode(default_avatar_url()) ?>;
 
   const State = {
     step: 1,
+    hasQualifiedEmployees: true,
     services: [], // [{ id, name, price, duration, image, category_name }]
     employee: {
       id: 'auto',
       name: 'Để hệ thống tự động phân công Chuyên viên phù hợp nhất',
       title: 'Hệ thống tự động chọn kỹ thuật viên tay nghề cao và sẵn sàng phục vụ',
-      avatar: '<?= base_url('images/default-avatar.jpg') ?>'
+      avatar: defaultAvatarUrl
     },
     appointment: {
       date: null,
@@ -613,7 +617,7 @@ window.LumiereBooking = (function() {
     const preEmpId = <?= json_encode($preselectedEmployeeId ?? null) ?>;
     if (preEmpId) {
       if (preEmpId === 'auto') {
-        State.employee = { id: 'auto', name: 'Hệ thống tự động phân công Chuyên viên', title: 'Tự động phân công', avatar: '' };
+        State.employee = { id: 'auto', name: 'Hệ thống tự động phân công Chuyên viên', title: 'Tự động phân công', avatar: defaultAvatarUrl };
       } else {
         State.employee.id = parseInt(preEmpId, 10);
       }
@@ -717,7 +721,7 @@ window.LumiereBooking = (function() {
 
     // Step 2: Auto employee card
     document.querySelector('.booking-employee-card[data-id="auto"]')?.addEventListener('click', function() {
-      selectEmployee('auto', 'Để hệ thống tự động phân công Chuyên viên phù hợp nhất', 'Chuyên viên tay nghề cao và sẵn sàng phục vụ', '<?= base_url('images/default-avatar.jpg') ?>');
+      selectEmployee('auto', 'Để hệ thống tự động phân công Chuyên viên phù hợp nhất', 'Chuyên viên tay nghề cao và sẵn sàng phục vụ', defaultAvatarUrl);
     });
 
     // Step 3: Calendar buttons
@@ -738,6 +742,33 @@ window.LumiereBooking = (function() {
 
     // Submit booking button
     document.getElementById('btn-submit-booking-final')?.addEventListener('click', submitBooking);
+
+    // Close modals when clicking on backdrop
+    ['booking-auth-modal', 'booking-confirm-modal'].forEach(modalId => {
+      document.getElementById(modalId)?.addEventListener('click', function(e) {
+        if (e.target === this) {
+          closeModal(modalId);
+        }
+      });
+    });
+  }
+
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = 'flex';
+    el.style.opacity = '1';
+    el.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('active');
+    el.style.opacity = '0';
+    el.style.display = 'none';
+    document.body.style.overflow = '';
   }
 
   function filterServices() {
@@ -763,7 +794,14 @@ window.LumiereBooking = (function() {
       loadAvailableEmployees();
       goToStep(2);
     } else if (State.step === 2) {
+      if (!State.hasQualifiedEmployees) {
+        alert('Hiện chưa có chuyên viên nào phụ trách trọn gói các dịch vụ bạn vừa chọn. Vui lòng quay lại Bước 1 để đổi dịch vụ.');
+        return;
+      }
       renderCalendar();
+      if (State.appointment.date) {
+        loadAvailableSlots();
+      }
       goToStep(3);
     } else if (State.step === 3) {
       if (!State.appointment.date || !State.appointment.startTime) {
@@ -772,7 +810,7 @@ window.LumiereBooking = (function() {
       }
       // Check auth gate
       if (!isLoggedIn) {
-        document.getElementById('booking-auth-modal').style.display = 'flex';
+        openModal('booking-auth-modal');
         return;
       }
       goToStep(4);
@@ -798,7 +836,7 @@ window.LumiereBooking = (function() {
       document.getElementById('bk-modal-confirm-time').textContent = State.appointment.timeString;
       document.getElementById('bk-modal-confirm-emp').textContent = State.employee.name;
       document.getElementById('bk-modal-confirm-total').textContent = formatVND(getTotalPrice());
-      document.getElementById('booking-confirm-modal').style.display = 'flex';
+      openModal('booking-confirm-modal');
     }
   }
 
@@ -832,16 +870,31 @@ window.LumiereBooking = (function() {
   function loadAvailableEmployees() {
     const serviceIds = State.services.map(s => s.id).join(',');
     const container = document.getElementById('bk-specialists-container');
+    const autoCard = document.querySelector('.booking-employee-card[data-id="auto"]');
     if (!container) return;
 
+    State.hasQualifiedEmployees = true;
     container.innerHTML = '<div style="text-align:center; padding:16px; color:#888;">⏳ Đang tìm kiếm chuyên viên đủ điều kiện...</div>';
 
     fetch(`${baseUrl}/booking/available-employees?service_ids=${serviceIds}`)
       .then(res => res.json())
       .then(data => {
         if (!data.success || !data.employees || data.employees.length === 0) {
-          container.innerHTML = '<div style="font-size:13px; color:#888; padding:8px;">(Hệ thống sẽ tự động chỉ định chuyên viên có lịch trình linh hoạt nhất)</div>';
+          State.hasQualifiedEmployees = false;
+          if (autoCard) autoCard.style.display = 'none';
+          container.innerHTML = `
+            <div style="background: #FFF9E6; border: 1px solid #FFE58F; color: #874D00; padding: 14px 16px; border-radius: 10px; font-size: 13.5px; line-height: 1.5;">
+              ⚠️ Hiện tại chưa có kỹ thuật viên nào được phân công phụ trách trọn gói các dịch vụ bạn vừa chọn. Vui lòng quay lại Bước 1 để chọn dịch vụ khác hoặc tách thành 2 lịch hẹn riêng.
+            </div>
+          `;
           return;
+        }
+
+        State.hasQualifiedEmployees = true;
+        if (autoCard) autoCard.style.display = 'grid';
+
+        if (State.employee.id !== 'auto' && !data.employees.some(e => Number(e.id) === Number(State.employee.id))) {
+          selectEmployee('auto', 'Để hệ thống tự động phân công Chuyên viên phù hợp nhất', 'Chuyên viên tay nghề cao và sẵn sàng phục vụ', defaultAvatarUrl);
         }
 
         container.innerHTML = data.employees.map(emp => `
@@ -866,7 +919,9 @@ window.LumiereBooking = (function() {
         `).join('');
       })
       .catch(() => {
-        container.innerHTML = '';
+        State.hasQualifiedEmployees = false;
+        if (autoCard) autoCard.style.display = 'none';
+        container.innerHTML = '<div style="background: #FFF1F0; border: 1px solid #FFA39E; color: #CF1322; padding: 12px 16px; border-radius: 10px; font-size: 13.5px;">❌ Không thể tải danh sách chuyên viên. Vui lòng thử lại.</div>';
       });
   }
 
@@ -965,17 +1020,20 @@ window.LumiereBooking = (function() {
     const notice = document.getElementById('bk-date-select-notice');
     const container = document.getElementById('bk-timeslots-container');
     const loading = document.getElementById('bk-slots-loading');
+    const errorBox = document.getElementById('bk-slots-error');
     const content = document.getElementById('bk-slots-content');
 
     if (!State.appointment.date) {
       if (notice) notice.style.display = 'block';
       if (container) container.style.display = 'none';
+      if (errorBox) errorBox.style.display = 'none';
       return;
     }
 
     if (notice) notice.style.display = 'none';
     if (container) container.style.display = 'block';
     if (loading) loading.style.display = 'block';
+    if (errorBox) errorBox.style.display = 'none';
     if (content) content.style.display = 'none';
 
     const serviceIds = State.services.map(s => s.id).join(',');
@@ -985,18 +1043,29 @@ window.LumiereBooking = (function() {
       .then(res => res.json())
       .then(data => {
         if (loading) loading.style.display = 'none';
-        if (content) content.style.display = 'block';
 
         if (!data.success || !data.slots) {
-          alert(data.message || 'Không thể tải khung giờ.');
+          const msg = data.message || 'Không thể tải khung giờ cho ngày và dịch vụ đã chọn.';
+          if (content) content.style.display = 'none';
+          if (errorBox) {
+            errorBox.textContent = '⚠️ ' + msg;
+            errorBox.style.display = 'block';
+          }
+          alert(msg);
           return;
         }
 
+        if (errorBox) errorBox.style.display = 'none';
+        if (content) content.style.display = 'block';
         renderSlotsGrid(data.slots);
       })
       .catch(() => {
         if (loading) loading.style.display = 'none';
-        if (content) content.style.display = 'block';
+        if (content) content.style.display = 'none';
+        if (errorBox) {
+          errorBox.textContent = '❌ Không thể kết nối để tải khung giờ. Vui lòng thử lại.';
+          errorBox.style.display = 'block';
+        }
       });
   }
 
@@ -1057,7 +1126,7 @@ window.LumiereBooking = (function() {
 
     document.getElementById('bk-review-emp-name').textContent = State.employee.name;
     document.getElementById('bk-review-emp-title').textContent = State.employee.title;
-    document.getElementById('bk-review-emp-avatar').src = State.employee.avatar;
+    document.getElementById('bk-review-emp-avatar').src = State.employee.avatar || defaultAvatarUrl;
 
     document.getElementById('bk-review-date').textContent = State.appointment.displayDate;
     document.getElementById('bk-review-time').textContent = State.appointment.timeString;
@@ -1069,7 +1138,7 @@ window.LumiereBooking = (function() {
   }
 
   function submitBooking() {
-    document.getElementById('booking-confirm-modal').style.display = 'none';
+    closeModal('booking-confirm-modal');
 
     // Simulate conflict test
     const simulateToggle = document.getElementById('bk-simulate-conflict-toggle');
@@ -1106,12 +1175,17 @@ window.LumiereBooking = (function() {
       },
       body: JSON.stringify(payload)
     })
-    .then(res => res.json())
-    .then(data => {
+    .then(async res => {
+      const data = await res.json().catch(() => ({}));
+      return { status: res.status, data };
+    })
+    .then(({ status, data }) => {
       if (submitBtn) submitBtn.disabled = false;
 
-      if (data.success) {
+      if (data.success && data.redirect_url) {
         window.location.href = data.redirect_url;
+      } else if (status === 401 || data.require_login) {
+        openModal('booking-auth-modal');
       } else if (data.error_code === 'SLOT_TAKEN') {
         alert('⚠️ ' + data.message);
         State.appointment.startTime = null;
@@ -1120,7 +1194,9 @@ window.LumiereBooking = (function() {
         goToStep(3);
         loadAvailableSlots();
       } else {
-        alert('❌ ' + (data.message || 'Có lỗi xảy ra khi tạo lịch hẹn.'));
+        const detailErrors = data.errors && typeof data.errors === 'object' ? Object.values(data.errors).join('\n') : '';
+        const errMsg = detailErrors || data.message || 'Có lỗi xảy ra khi tạo lịch hẹn.';
+        alert('❌ ' + errMsg);
       }
     })
     .catch(() => {
@@ -1210,7 +1286,8 @@ window.LumiereBooking = (function() {
   return {
     goToStep,
     selectEmployee,
-    removeService
+    removeService,
+    closeModal
   };
 })();
 </script>

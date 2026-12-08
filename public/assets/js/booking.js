@@ -10,6 +10,9 @@ window.Lumiere = window.Lumiere || {};
 (function() {
   'use strict';
 
+  const BASE_URL = (document.querySelector('meta[name="base-url"]')?.getAttribute('content') || '').replace(/\/+$/, '');
+  const DEFAULT_AVATAR_URL = BASE_URL + '/assets/images/default-avatar.svg';
+
   // -------------------------------------------------------------------------
   // 1. BOOKING STATE MANAGEMENT
   // -------------------------------------------------------------------------
@@ -21,7 +24,7 @@ window.Lumiere = window.Lumiere || {};
       employeeId: null,
       name: 'Để hệ thống tự động phân công Chuyên viên phù hợp nhất',
       title: 'Hệ thống tự động chọn chuyên viên tay nghề cao và sẵn sàng phục vụ',
-      avatar: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=200&auto=format&fit=crop&q=80'
+      avatar: DEFAULT_AVATAR_URL
     },
     appointment: {
       date: null, // 'YYYY-MM-DD'
@@ -556,7 +559,7 @@ window.Lumiere = window.Lumiere || {};
               employeeId: null,
               name: 'Tự động phân công Chuyên viên phù hợp',
               title: 'Hệ thống tự động sắp xếp chuyên viên tay nghề cao',
-              avatar: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=200&auto=format&fit=crop&q=80'
+              avatar: DEFAULT_AVATAR_URL
             };
             this.renderStep2();
             this.updateSummary();

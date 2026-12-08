@@ -656,6 +656,7 @@
   margin: 0 auto var(--space-sm);
   object-fit: cover;
   border: 2px solid var(--color-accent-gold);
+  background-color: #E4E6EB;
 }
 
 .account-name {

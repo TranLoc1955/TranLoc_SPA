@@ -72,10 +72,11 @@
       </div>
     </div>
 
-    <?php if (!empty($appointment['customer_note'])): ?>
+    <?php $displayNote = $appointment['health_notes'] ?? $appointment['customer_note'] ?? ''; ?>
+    <?php if (!empty($displayNote)): ?>
       <div style="margin-bottom: 16px; font-size: 13.5px; background: #FFF9E6; border: 1px solid #FFE58F; padding: 10px 14px; border-radius: var(--radius-sm);">
         <strong style="color: #874D00;">Ghi chú của quý khách:</strong>
-        <div style="color: #555; font-style: italic; margin-top: 2px;"><?= nl2br(e($appointment['customer_note'])) ?></div>
+        <div style="color: #555; font-style: italic; margin-top: 2px;"><?= nl2br(e($displayNote)) ?></div>
       </div>
     <?php endif; ?>
 

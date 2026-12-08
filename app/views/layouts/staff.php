@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($pageTitle ?? ('Staff Portal — Bảng Điều Khiển Kỹ Thuật Viên | ' . config('app.name', 'TranLoc SPA'))) ?></title>
 
-  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <!-- Google Fonts: Be Vietnam Pro -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
 
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -49,12 +49,8 @@
 
     <div class="staff-sidebar-footer">
       <div class="staff-user-card">
-        <div class="staff-avatar" style="overflow: hidden;">
-          <?php if (!empty(session_get('user_avatar'))): ?>
-            <img src="<?= e(user_avatar_url(session_get('user_avatar'), 'staff')) ?>" alt="<?= e(session_get('user_name', 'Kỹ Thuật Viên')) ?>" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; display: block;">
-          <?php else: ?>
-            <i data-lucide="user"></i>
-          <?php endif; ?>
+        <div class="staff-avatar" style="overflow: hidden; background: #E4E6EB;">
+          <img src="<?= e(user_avatar_url(session_get('user_avatar'), 'staff')) ?>" alt="<?= e(session_get('user_name', 'Kỹ Thuật Viên')) ?>" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; display: block; background: #E4E6EB;">
         </div>
         <div class="staff-info">
           <div class="staff-name"><?= e(session_get('user_name', 'Kỹ Thuật Viên')) ?></div>

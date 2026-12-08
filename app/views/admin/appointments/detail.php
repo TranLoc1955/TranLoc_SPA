@@ -59,10 +59,10 @@ $isPast30Min = ($aptTimestamp !== false && $now >= ($aptTimestamp + 1800));
 </div>
 
 <!-- Layout 2 Cột -->
-<div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-xl); align-items: start;">
+<div class="admin-detail-grid">
   
   <!-- CỘT TRÁI (NỘI DUNG CHÍNH) -->
-  <div style="display: flex; flex-direction: column; gap: var(--space-xl);">
+  <div style="display: flex; flex-direction: column; gap: var(--space-xl); min-width: 0;">
     
     <!-- 1. Thẻ Thông tin Lịch hẹn & Phòng Trị Liệu -->
     <div class="card" style="padding: var(--space-xl); border-radius: var(--radius-md);">
@@ -123,6 +123,7 @@ $isPast30Min = ($aptTimestamp !== false && $now >= ($aptTimestamp + 1800));
       <h3 style="font-family: var(--font-serif); font-size: 1.25rem; color: var(--color-primary-dark); margin-bottom: var(--space-md); border-bottom: 1px solid var(--color-border-subtle); padding-bottom: 8px;">
         Danh Sách Dịch Vụ Đã Đặt (Snapshot)
       </h3>
+      <div class="table-container" style="overflow-x: auto;">
       <table class="table" style="width: 100%; border-collapse: collapse; font-size: 14px;">
         <thead>
           <tr style="border-bottom: 2px solid var(--color-border-subtle); text-align: left; background: var(--color-bg-alt);">
@@ -166,6 +167,7 @@ $isPast30Min = ($aptTimestamp !== false && $now >= ($aptTimestamp + 1800));
           </tr>
         </tfoot>
       </table>
+      </div>
     </div>
 
     <!-- 3. Thẻ Ghi Chú & Tình Trạng Sức Khỏe -->

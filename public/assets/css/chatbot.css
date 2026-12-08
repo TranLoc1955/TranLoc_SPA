@@ -19,7 +19,7 @@
   bottom: 24px;
   right: 24px;
   z-index: 9999;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans, 'Be Vietnam Pro', system-ui, -apple-system, sans-serif);
 }
 
 .chat-toggle-btn {
@@ -131,7 +131,7 @@
 }
 
 .chat-title {
-  font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+  font-family: var(--font-heading, 'Be Vietnam Pro', system-ui, -apple-system, sans-serif);
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--chat-sage-dark);

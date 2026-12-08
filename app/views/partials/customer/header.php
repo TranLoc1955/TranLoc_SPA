@@ -47,11 +47,7 @@
         </div>
 
         <a href="<?= base_url('account') ?>" class="action-btn" aria-label="Tài khoản cá nhân" title="<?= e(session_get('user_name')) ?> (Tài khoản của tôi)">
-          <?php if (!empty(session_get('user_avatar'))): ?>
-            <img src="<?= e(user_avatar_url(session_get('user_avatar'), session_get('user_role', 'customer'))) ?>" alt="<?= e(session_get('user_name')) ?>" style="width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--color-accent-gold, #C4A470); display: block;">
-          <?php else: ?>
-            <i data-lucide="user-check" style="color: var(--color-primary-dark);"></i>
-          <?php endif; ?>
+          <img src="<?= e(user_avatar_url(session_get('user_avatar'), session_get('user_role', 'customer'))) ?>" alt="<?= e(session_get('user_name')) ?>" style="width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1.5px solid <?= !empty(session_get('user_avatar')) ? 'var(--color-accent-gold, #C4A470)' : '#D0D5DD' ?>; display: block; background: #E4E6EB;">
         </a>
       <?php else: ?>
         <a href="<?= base_url('login') ?>" class="action-btn" aria-label="Đăng nhập" title="Đăng nhập tài khoản">

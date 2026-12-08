@@ -309,6 +309,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-md);
   padding: 0 var(--space-xl);
   box-shadow: var(--shadow-1, 0 1px 3px rgba(0, 0, 0, 0.05));
   position: sticky;
@@ -320,6 +321,20 @@
   display: flex;
   align-items: center;
   gap: var(--space-md);
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar-page-title {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin: 0;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .mobile-menu-toggle {
@@ -362,6 +377,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-lg);
+  flex-shrink: 0;
   position: relative;
 }
 
@@ -497,6 +513,7 @@
 }
 
 /* User Profile Badge & Dropdown */
+.topbar-user,
 .admin-user-profile {
   display: flex;
   align-items: center;
@@ -507,10 +524,12 @@
   transition: background-color var(--transition-fast);
 }
 
+.topbar-user:hover,
 .admin-user-profile:hover {
   background-color: #F0EFEB;
 }
 
+.user-avatar,
 .admin-avatar {
   width: 36px;
   height: 36px;
@@ -521,6 +540,7 @@
   font-weight: 700;
   color: #FFFFFF;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .admin-avatar img {
@@ -529,18 +549,21 @@
   object-fit: cover;
 }
 
+.user-info,
 .admin-user-info {
   display: flex;
   flex-direction: column;
   line-height: 1.2;
 }
 
+.user-name,
 .admin-user-name {
   font-size: 13px;
   font-weight: 600;
   color: var(--color-primary-dark);
 }
 
+.user-role,
 .admin-user-role {
   font-size: 11px;
   color: var(--color-accent-gold);
@@ -1482,8 +1505,20 @@
   }
 }
 
+.admin-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.admin-detail-grid > * {
+  min-width: 0;
+}
+
 @media (max-width: 992px) {
-  .chatbot-grid {
+  .chatbot-grid,
+  .admin-detail-grid {
     grid-template-columns: 1fr;
   }
 }

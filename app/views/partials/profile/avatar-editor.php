@@ -17,7 +17,7 @@ $linkedSelector = $linkedSelector ?? '';
       id="profileAvatarPreview"
       src="<?= e($avatarUrl) ?>"
       alt="<?= e($userName) ?>"
-      style="width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 2.5px solid var(--color-accent-gold, #C4A470); box-shadow: var(--shadow-1); display: block; background: #FFF;"
+      style="width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 2.5px solid <?= !empty($hasCustomAvatar) ? 'var(--color-accent-gold, #C4A470)' : '#D0D5DD' ?>; box-shadow: var(--shadow-1); display: block; background: #E4E6EB;"
     >
   </div>
 
@@ -48,10 +48,10 @@ $linkedSelector = $linkedSelector ?? '';
       </form>
 
       <?php if (!empty($hasCustomAvatar) && !empty($removeAction)): ?>
-        <form method="POST" action="<?= e($removeAction) ?>" onsubmit="return confirm('Khôi phục lại ảnh đại diện mặc định?');" style="margin: 0;">
+        <form method="POST" action="<?= e($removeAction) ?>" onsubmit="return confirm('Xóa ảnh đại diện hiện tại và quay về nền xám mặc định?');" style="margin: 0;">
           <?= csrf_field() ?>
           <button type="submit" class="btn btn-outline btn-sm" style="color: #B45309; border-color: #FCD34D;">
-            ↺ Khôi Phục Mặc Định
+            ✕ Xóa Ảnh Đại Diện
           </button>
         </form>
       <?php endif; ?>

@@ -608,15 +608,15 @@
     // 9. AI Booking Assistant: Thẻ Chuyên viên KTV (booking_employees)
     if (type === 'booking_employees' && items.length > 0) {
       let cardsHtml = items.map(emp => {
-        const avatar = emp.avatar || '/assets/images/default-avatar.jpg';
-        const imgUrl = (avatar.startsWith('http') || avatar.startsWith('https')) ? avatar : (BASE_URL + avatar);
+        const avatar = emp.avatar || '/assets/images/default-avatar.svg';
+        const imgUrl = (avatar.startsWith('http') || avatar.startsWith('https') || avatar.startsWith('data:')) ? avatar : (BASE_URL + avatar);
         const promptText = emp.is_auto 
           ? 'Tôi chọn tự động phân công chuyên viên' 
           : `Tôi chọn chuyên viên #${emp.id} ${escapeHtml(emp.name)}`;
 
         return `
           <div class="chat-emp-card">
-            <img src="${imgUrl}" alt="${escapeHtml(emp.name)}" class="chat-emp-avatar" onerror="this.src='${BASE_URL}/assets/images/default-avatar.jpg'">
+            <img src="${imgUrl}" alt="${escapeHtml(emp.name)}" class="chat-emp-avatar" onerror="this.src='${BASE_URL}/assets/images/default-avatar.svg'">
             <div class="chat-emp-name">${escapeHtml(emp.name)}</div>
             <div class="chat-emp-role">${escapeHtml(emp.role_title || 'Chuyên viên trị liệu')}</div>
             <div class="chat-emp-rating">★ ${emp.rating} (${emp.review_count} đánh giá)</div>

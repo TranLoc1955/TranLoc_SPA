@@ -353,7 +353,7 @@ class AppointmentAvailabilityService
             $formattedStart = substr($startTime, 0, 5);
 
             foreach ($slots as $s) {
-                if ($s['start_time'] === $formattedStart) {
+                if ($s['start_time'] === $formattedStart && !empty($s['available'])) {
                     $availableCandidates[] = $emp;
                     break;
                 }

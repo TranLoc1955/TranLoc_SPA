@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($pageTitle ?? ('Admin Portal — Quản Trị Hệ Thống | ' . config('app.name', 'TranLoc SPA'))) ?></title>
   
-  <!-- Google Fonts: Cormorant Garamond & Montserrat -->
+  <!-- Google Fonts: Be Vietnam Pro -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
   
   <!-- Foundation & Admin Stylesheets -->
   <link rel="stylesheet" href="<?= asset_url('css/variables.css') ?>">
@@ -174,11 +174,7 @@
       </div>
       <div class="topbar-right">
         <a href="<?= base_url('admin/profile') ?>" class="topbar-user" title="Hồ sơ cá nhân & Thay đổi ảnh đại diện" style="text-decoration: none; color: inherit;">
-          <?php if (!empty(session_get('user_avatar'))): ?>
-            <img src="<?= e(user_avatar_url(session_get('user_avatar'), 'admin')) ?>" alt="<?= e(session_get('user_name', 'Quản Trị Viên')) ?>" class="admin-topbar-avatar" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--color-accent-gold, #C4A470);">
-          <?php else: ?>
-            <div class="user-avatar"><?= e(mb_substr(session_get('user_name', 'A'), 0, 1)) ?></div>
-          <?php endif; ?>
+          <img src="<?= e(user_avatar_url(session_get('user_avatar'), 'admin')) ?>" alt="<?= e(session_get('user_name', 'Quản Trị Viên')) ?>" class="admin-topbar-avatar" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1.5px solid <?= !empty(session_get('user_avatar')) ? 'var(--color-accent-gold, #C4A470)' : '#D0D5DD' ?>; background: #E4E6EB;">
           <div class="user-info">
             <span class="user-name"><?= e(session_get('user_name', 'Quản Trị Viên')) ?></span>
             <span class="user-role">Quản trị viên</span>

@@ -211,6 +211,7 @@ class BookingController extends Controller
 
         $this->json([
             'success' => $slotsResult['success'] ?? true,
+            'message' => $slotsResult['message'] ?? null,
             'date'    => $date,
             'slots'   => $slotsResult['slots'] ?? []
         ]);
