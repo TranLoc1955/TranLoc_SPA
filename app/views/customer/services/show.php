@@ -68,9 +68,9 @@
 
       <!-- Price & Duration Box -->
       <div style="background: #FAF9F6; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: 20px; margin-bottom: 24px;">
-        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
           <span style="font-size: 14px; color: var(--color-text-muted);">Giá liệu trình niêm yết:</span>
-          <strong style="font-size: 1.8rem; color: var(--color-primary-dark); font-family: var(--font-serif);">
+          <strong style="font-size: 1.55rem; color: var(--color-primary-dark); font-family: var(--font-serif); white-space: nowrap;">
             <?= format_vnd($service['price']) ?>
           </strong>
         </div>
@@ -108,23 +108,79 @@
       </div>
 
       <?php if (!empty($service['steps'])): ?>
+        <?php
+          $rawSteps = $service['steps'];
+          $stepsList = [];
+          if (is_array($rawSteps)) {
+              $stepsList = $rawSteps;
+          } elseif (is_string($rawSteps)) {
+              $decodedSteps = json_decode($rawSteps, true);
+              if (json_last_error() === JSON_ERROR_NONE && is_array($decodedSteps)) {
+                  $stepsList = $decodedSteps;
+              }
+          }
+        ?>
         <div style="margin-bottom: 28px;">
-          <h3 style="font-family: var(--font-serif); font-size: 1.2rem; color: var(--color-primary-dark); margin-bottom: 12px;">
+          <h3 style="font-family: var(--font-serif); font-size: 1.2rem; color: var(--color-primary-dark); margin-bottom: 14px;">
             Các Bước Thực Hiện:
           </h3>
-          <div style="background: #FFF; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: 16px 20px;">
-            <?= nl2br(e($service['steps'])) ?>
-          </div>
+          <?php if (!empty($stepsList)): ?>
+            <ol class="service-steps-list">
+              <?php foreach ($stepsList as $idx => $st): ?>
+                <?php
+                  if (is_array($st)) {
+                      $stepNum   = (int) ($st['step'] ?? ($idx + 1));
+                      $stepTitle = trim((string) ($st['title'] ?? ''));
+                      $stepDesc  = trim((string) ($st['desc'] ?? ($st['description'] ?? '')));
+                  } else {
+                      $stepNum   = $idx + 1;
+                      $stepTitle = "Bước {$stepNum}";
+                      $stepDesc  = trim((string) $st);
+                  }
+                ?>
+                <li class="service-step-item">
+                  <div class="service-step-badge"><?= $stepNum ?></div>
+                  <div class="service-step-content">
+                    <span class="service-step-kicker">Bước <?= $stepNum ?></span>
+                    <?php if ($stepTitle !== ''): ?>
+                      <h4 class="service-step-title"><?= e($stepTitle) ?></h4>
+                    <?php endif; ?>
+                    <?php if ($stepDesc !== ''): ?>
+                      <p class="service-step-desc"><?= nl2br(e($stepDesc)) ?></p>
+                    <?php endif; ?>
+                  </div>
+                </li>
+              <?php endforeach; ?>
+            </ol>
+          <?php else: ?>
+            <div style="background: #FFF; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: 16px 20px; line-height: 1.7;">
+              <?= nl2br(e((string) $rawSteps)) ?>
+            </div>
+          <?php endif; ?>
         </div>
       <?php endif; ?>
 
       <?php if (!empty($service['benefits'])): ?>
+        <?php
+          $benefitItems = array_values(array_filter(array_map('trim', preg_split('/[;\r\n]+/', (string) $service['benefits']))));
+        ?>
         <div style="margin-bottom: 28px;">
           <h3 style="font-family: var(--font-serif); font-size: 1.2rem; color: var(--color-primary-dark); margin-bottom: 12px;">
             Hiệu Quả & Lợi Ích Trị Liệu:
           </h3>
-          <div style="background: #FAF9F6; border-left: 4px solid var(--color-primary); padding: 14px 18px; font-size: 14.5px; line-height: 1.6;">
-            <?= nl2br(e($service['benefits'])) ?>
+          <div style="background: #FAF9F6; border-left: 4px solid var(--color-primary); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 14px 18px; font-size: 14.5px; line-height: 1.6;">
+            <?php if (count($benefitItems) > 1): ?>
+              <ul class="service-benefits-list">
+                <?php foreach ($benefitItems as $benefit): ?>
+                  <li>
+                    <span class="service-benefit-check">✓</span>
+                    <span><?= e($benefit) ?></span>
+                  </li>
+                <?php endforeach; ?>
+              </ul>
+            <?php else: ?>
+              <?= nl2br(e($service['benefits'])) ?>
+            <?php endif; ?>
           </div>
         </div>
       <?php endif; ?>

@@ -44,7 +44,7 @@
         <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&auto=format&fit=crop&q=80" alt="Phòng massage riêng tư" style="width: 100%; height: 100%; object-fit: cover;">
       </div>
       <div style="aspect-ratio: 4/3; border-radius: var(--radius-md); overflow: hidden;">
-        <img src="https://images.unsplash.com/photo-1519735777090-ec97164dc2a0?w=600&auto=format&fit=crop&q=80" alt="Bồn ngâm khoáng thảo mộc" style="width: 100%; height: 100%; object-fit: cover;">
+        <img src="https://charmspanhatrang.com/uploads/images/images/TNP07147.JPG" alt="Bồn ngâm khoáng thảo mộc" style="width: 100%; height: 100%; object-fit: cover;">
       </div>
       <div style="aspect-ratio: 4/3; border-radius: var(--radius-md); overflow: hidden;">
         <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?w=600&auto=format&fit=crop&q=80" alt="Trị liệu mùi hương xô thơm" style="width: 100%; height: 100%; object-fit: cover;">

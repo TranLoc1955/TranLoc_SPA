@@ -1,15 +1,100 @@
 <!-- Hero Section -->
-<section class="hero-section">
+<section class="hero-section" id="heroSection">
   <div class="container">
-    <div class="hero-content">
-      <span class="section-subtitle">Chữa Lành & Phục Hồi Năng Lượng</span>
-      <h1 class="hero-title">Nơi Thân - Tâm - Trí Tìm Về Miền Tĩnh Lặng</h1>
-      <p class="lead">
-        Trải nghiệm nghệ thuật trị liệu thảo dược phương Đông kết hợp công nghệ thẩm mỹ hữu cơ chuẩn Châu Âu trong không gian tĩnh tại thuần khiết.
-      </p>
-      <div class="hero-actions">
-        <a href="<?= base_url('booking') ?>" class="btn btn-primary">Đặt Lịch Trải Nghiệm</a>
-        <a href="<?= base_url('products') ?>" class="btn btn-secondary">Khám Phá Cửa Hàng</a>
+    <div class="hero-grid">
+      <div class="hero-content">
+        <span class="section-subtitle">Chữa Lành &amp; Phục Hồi Năng Lượng</span>
+        <h1 class="hero-title">Nơi Thân - Tâm - Trí Tìm Về Miền Tĩnh Lặng</h1>
+        <p class="lead">
+          Trải nghiệm nghệ thuật trị liệu thảo dược phương Đông kết hợp công nghệ thẩm mỹ hữu cơ chuẩn Châu Âu trong không gian tĩnh tại thuần khiết.
+        </p>
+        <div class="hero-actions">
+          <a href="<?= base_url('booking') ?>" class="btn btn-primary">Đặt Lịch Trải Nghiệm</a>
+          <a href="<?= base_url('products') ?>" class="btn btn-secondary">Khám Phá Cửa Hàng</a>
+        </div>
+      </div>
+
+      <!-- 3D Interactive Luxury Spa Sanctuary Scene -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-3d-stage" id="hero3dStage">
+          <div class="hero-3d-rig" id="hero3dRig">
+            <div class="hero-3d-idle">
+              <div class="hero-aura-glow"></div>
+
+              <!-- 3D Gyroscopic Orbital Rings -->
+              <div class="hero-orbit hero-orbit--outer">
+                <span class="hero-orbit-dot hero-orbit-dot--gold"></span>
+              </div>
+              <div class="hero-orbit hero-orbit--inner">
+                <span class="hero-orbit-dot hero-orbit-dot--sage"></span>
+              </div>
+
+              <!-- Mindful Breathing Ripple Rings -->
+              <div class="hero-pulse-ring hero-pulse-ring--1"></div>
+              <div class="hero-pulse-ring hero-pulse-ring--2"></div>
+
+              <!-- Central 3D Sanctuary Medallion -->
+              <div class="hero-3d-medallion">
+                <div class="hero-medallion-rim"></div>
+                <div class="hero-medallion-core">
+                  <svg class="hero-lotus-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="heroLotusGold" x1="30" y1="20" x2="150" y2="160" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#E8D2A6"/>
+                        <stop offset="50%" stop-color="#C4A470"/>
+                        <stop offset="100%" stop-color="#9A7C4A"/>
+                      </linearGradient>
+                      <linearGradient id="heroLotusSage" x1="40" y1="40" x2="140" y2="150" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#B8D4BE"/>
+                        <stop offset="100%" stop-color="#6A8D73"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="90" cy="90" r="74" stroke="url(#heroLotusGold)" stroke-width="1" stroke-dasharray="4 6" opacity="0.7"/>
+                    <circle cx="90" cy="90" r="56" stroke="url(#heroLotusSage)" stroke-width="1" opacity="0.5"/>
+                    <path d="M90 124C64 114 48 92 52 64C68 74 82 94 90 124Z" fill="url(#heroLotusSage)" fill-opacity="0.35" stroke="url(#heroLotusGold)" stroke-width="1.2"/>
+                    <path d="M90 124C116 114 132 92 128 64C112 74 98 94 90 124Z" fill="url(#heroLotusSage)" fill-opacity="0.35" stroke="url(#heroLotusGold)" stroke-width="1.2"/>
+                    <path d="M90 126C70 106 66 76 74 48C86 64 90 92 90 126Z" fill="url(#heroLotusGold)" fill-opacity="0.24" stroke="url(#heroLotusGold)" stroke-width="1.3"/>
+                    <path d="M90 126C110 106 114 76 106 48C94 64 90 92 90 126Z" fill="url(#heroLotusGold)" fill-opacity="0.24" stroke="url(#heroLotusGold)" stroke-width="1.3"/>
+                    <path d="M90 32C106 60 108 98 90 128C72 98 74 60 90 32Z" fill="url(#heroLotusGold)" fill-opacity="0.45" stroke="#E8D2A6" stroke-width="1.5"/>
+                    <path d="M52 134C68 140 112 140 128 134" stroke="url(#heroLotusGold)" stroke-width="1.4" stroke-linecap="round" opacity="0.88"/>
+                    <path d="M66 144C78 148 102 148 114 144" stroke="url(#heroLotusSage)" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
+                    <circle cx="90" cy="22" r="3.2" fill="#E8D2A6"/>
+                  </svg>
+                  <div class="hero-medallion-caption">
+                    <span class="hero-medallion-kicker"><?= e(mb_strtoupper(config('app.name', 'TranLoc SPA'))) ?></span>
+                    <span class="hero-medallion-sub">Thân &bull; Tâm &bull; Trí</span>
+                  </div>
+                </div>
+                <div class="hero-medallion-shine"></div>
+              </div>
+
+              <!-- 3 Floating 3D Depth Pillar Cards -->
+              <div class="hero-float-card hero-float-card--body">
+                <span class="hero-float-icon">🌿</span>
+                <div>
+                  <div class="hero-float-title">Thân Tĩnh Tại</div>
+                  <div class="hero-float-desc">Thảo mộc &amp; Đá bazan</div>
+                </div>
+              </div>
+
+              <div class="hero-float-card hero-float-card--mind">
+                <span class="hero-float-icon">✧</span>
+                <div>
+                  <div class="hero-float-title">Tâm An Nhiên</div>
+                  <div class="hero-float-desc">Hương liệu hữu cơ 100%</div>
+                </div>
+              </div>
+
+              <div class="hero-float-card hero-float-card--spirit">
+                <span class="hero-float-icon">✦</span>
+                <div>
+                  <div class="hero-float-title">Trí Khai Thông</div>
+                  <div class="hero-float-desc">Tái tạo năng lượng sâu</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>

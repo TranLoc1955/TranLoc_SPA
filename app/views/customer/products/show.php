@@ -85,15 +85,15 @@
       </div>
 
       <!-- Pricing -->
-      <div style="display: flex; align-items: baseline; gap: var(--space-md); margin-bottom: var(--space-lg);">
-        <span class="price-current" style="font-size: 2rem; color: var(--color-primary-dark);">
+      <div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm) var(--space-md); margin-bottom: var(--space-lg);">
+        <span class="price-current" style="font-size: 1.65rem; color: var(--color-primary-dark);">
           <?= format_vnd($product['price']) ?>
         </span>
         <?php if (!empty($product['original_price']) && (float)$product['original_price'] > (float)$product['price']): ?>
-          <span class="price-original" style="font-size: 1.25rem;">
+          <span class="price-original" style="font-size: 1.1rem;">
             <?= format_vnd($product['original_price']) ?>
           </span>
-          <span style="background: #FFF1F0; color: #CF1322; border: 1px solid #FFA39E; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 4px;">
+          <span style="background: #FFF1F0; color: #CF1322; border: 1px solid #FFA39E; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap;">
             Tiết kiệm <?= format_vnd((float)$product['original_price'] - (float)$product['price']) ?>
           </span>
         <?php endif; ?>

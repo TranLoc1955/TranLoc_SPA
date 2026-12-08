@@ -27,6 +27,14 @@
     gap: var(--space-xl);
   }
 
+  .hero-grid {
+    gap: var(--space-xl);
+  }
+
+  .hero-3d-stage {
+    max-width: 380px;
+  }
+
   .admin-sidebar {
     width: var(--admin-sidebar-collapsed);
   }
@@ -78,6 +86,59 @@
     padding: var(--space-2xl) 0;
   }
 
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .hero-content {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .hero-3d-stage {
+    max-width: 330px;
+  }
+
+  .hero-lotus-svg {
+    width: 96px;
+    height: 96px;
+  }
+
+  .hero-float-card {
+    padding: 7px 10px;
+    gap: 8px;
+  }
+
+  .hero-float-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+
+  .hero-float-title {
+    font-size: 12px;
+  }
+
+  .hero-float-desc {
+    font-size: 10px;
+  }
+
+  .hero-float-card--body {
+    top: 4%;
+    left: 0;
+  }
+
+  .hero-float-card--mind {
+    top: 42%;
+    right: 0;
+  }
+
+  .hero-float-card--spirit {
+    bottom: 4%;
+    left: 0;
+  }
+
   .hero-actions {
     flex-direction: column;
   }
@@ -86,6 +147,14 @@
   .product-grid {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: var(--space-sm) !important;
+  }
+
+  .price-current {
+    font-size: 0.95rem;
+  }
+
+  .price-original {
+    font-size: 0.75rem;
   }
 
   .service-grid {

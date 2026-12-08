@@ -409,20 +409,23 @@
   margin-top: auto;
   display: flex;
   align-items: baseline;
-  gap: var(--space-xs);
+  flex-wrap: wrap;
+  gap: 4px var(--space-xs);
   margin-bottom: var(--space-sm);
 }
 
 .price-current {
   font-weight: 700;
-  font-size: 1.125rem;
+  font-size: 1.05rem;
   color: var(--color-primary-dark);
+  white-space: nowrap;
 }
 
 .price-original {
   font-size: var(--font-size-body-sm);
   color: var(--color-text-light);
   text-decoration: line-through;
+  white-space: nowrap;
 }
 
 /* Service Card */

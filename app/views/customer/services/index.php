@@ -162,18 +162,18 @@
             </div>
 
             <!-- Price & Actions -->
-            <div style="margin-top: auto; padding-top: 14px; border-top: 1px solid var(--color-border-subtle); display: flex; justify-content: space-between; align-items: center;">
-              <div>
+            <div style="margin-top: auto; padding-top: 14px; border-top: 1px solid var(--color-border-subtle); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <div style="min-width: 0;">
                 <span style="font-size: 11px; color: var(--color-text-muted); display: block;">Chi phí liệu trình</span>
-                <strong style="font-size: 1.2rem; color: var(--color-primary-dark);">
+                <strong style="font-size: 1.05rem; color: var(--color-primary-dark); white-space: nowrap; display: inline-block;">
                   <?= format_vnd($srv['price']) ?>
                 </strong>
               </div>
-              <div style="display: flex; gap: 6px;">
-                <a href="<?= base_url('services/' . ($srv['slug'] ?: $srv['id'])) ?>" class="btn btn-outline btn-sm" style="font-size: 12px; padding: 6px 10px; border-radius: 4px;">
+              <div style="display: flex; gap: 6px; flex-shrink: 0;">
+                <a href="<?= base_url('services/' . ($srv['slug'] ?: $srv['id'])) ?>" class="btn btn-outline btn-sm" style="font-size: 12px; padding: 6px 10px; border-radius: 4px; letter-spacing: 0.03em; white-space: nowrap;">
                   Chi tiết
                 </a>
-                <a href="<?= base_url('booking?service_id=' . $srv['id']) ?>" class="btn btn-primary btn-sm" style="background: var(--color-accent-gold); border-color: var(--color-accent-gold); color: #FFF; font-size: 12px; padding: 6px 12px; border-radius: 4px; font-weight: 600;">
+                <a href="<?= base_url('booking?service_id=' . $srv['id']) ?>" class="btn btn-primary btn-sm" style="background: var(--color-accent-gold); border-color: var(--color-accent-gold); color: #FFF; font-size: 12px; padding: 6px 10px; border-radius: 4px; font-weight: 600; letter-spacing: 0.03em; white-space: nowrap;">
                   Đặt lịch
                 </a>
               </div>

@@ -126,7 +126,7 @@
                 </div>
 
                 <div style="text-align: right; min-width: 130px;">
-                  <div style="font-size: 1.15rem; font-weight: 700; color: var(--color-primary-dark, #2D312E); margin-bottom: 8px;">
+                  <div style="font-size: 1.05rem; font-weight: 700; color: var(--color-primary-dark, #2D312E); margin-bottom: 8px; white-space: nowrap;">
                     <?= format_vnd($srv['price']) ?>
                   </div>
                   <button type="button" class="btn btn-sm btn-select-service <?= ($preselectedServiceId === (int)$srv['id']) ? 'btn-primary' : 'btn-secondary' ?>" style="pointer-events: none;">

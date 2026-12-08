@@ -1347,9 +1347,54 @@ window.Lumiere = window.Lumiere || {};
   };
 
   // -------------------------------------------------------------------------
+  // 14. HERO 3D PARALLAX INTERACTION (Home Page)
+  // -------------------------------------------------------------------------
+  const Hero3D = {
+    init() {
+      const section = document.getElementById('heroSection');
+      const rig = document.getElementById('hero3dRig');
+      if (!section || !rig) return;
+
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) return;
+
+      let rafId = null;
+      let targetX = 0;
+      let targetY = 0;
+
+      const applyTilt = () => {
+        rig.style.setProperty('--tilt-x', `${targetX.toFixed(2)}deg`);
+        rig.style.setProperty('--tilt-y', `${targetY.toFixed(2)}deg`);
+        rafId = null;
+      };
+
+      section.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        const rect = section.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        targetY = nx * 10;
+        targetX = -ny * 8;
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(applyTilt);
+        }
+      });
+
+      section.addEventListener('pointerleave', () => {
+        targetX = 0;
+        targetY = 0;
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(applyTilt);
+        }
+      });
+    }
+  };
+
+  // -------------------------------------------------------------------------
   // INITIALIZATION DISPATCHER
   // -------------------------------------------------------------------------
   document.addEventListener('DOMContentLoaded', () => {
+    Hero3D.init();
     Cart.updateBadge();
     ProductCatalog.init();
     ProductDetail.init();
