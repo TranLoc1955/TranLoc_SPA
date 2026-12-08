@@ -2,7 +2,7 @@
 // app/views/partials/customer/header.php
 ?>
 <!-- Top Notice Bar -->
-<aside style="background-color: var(--color-primary-dark, #586854); color: var(--color-text-inverse, #FFFFFF); padding: 8px 16px; font-size: 12px; text-align: center; letter-spacing: 0.05em;">
+<aside class="top-notice-bar">
   ✨ <strong><?= e(config('app.name', 'TranLoc SPA')) ?></strong> &middot; <?= e(config('app.address', '150/8 Nguyễn Như Hạnh, Thanh Khê, Đà Nẵng')) ?> &middot; Hotline: <?= e(config('app.hotline', '0778591167')) ?> &middot; Giờ mở cửa: <?= e(config('app.opening_hours', '08:00 - 20:30')) ?>
 </aside>
 
@@ -26,12 +26,21 @@
     </nav>
 
     <div class="header-actions">
+      <button type="button" class="action-btn theme-toggle-icon-btn" data-theme-toggle aria-pressed="false" aria-label="Chuyển sang chế độ tối" title="Chuyển chế độ Sáng / Tối">
+        <span data-theme-icon="moon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </span>
+        <span data-theme-icon="sun" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </span>
+      </button>
       <a href="<?= base_url('products') ?>" class="action-btn" aria-label="Tìm kiếm sản phẩm">
         <i data-lucide="search"></i>
       </a>
+      <?php $headerCartCount = cart_count(); ?>
       <a href="<?= base_url('cart') ?>" class="action-btn" aria-label="Giỏ hàng">
         <i data-lucide="shopping-bag"></i>
-        <span class="cart-badge"><?= cart_count() ?></span>
+        <span id="headerCartBadge" class="cart-badge" style="display: <?= $headerCartCount > 0 ? 'grid' : 'none' ?>;"><?= (int)$headerCartCount ?></span>
       </a>
       <?php if (is_logged_in()): ?>
         <?php
@@ -42,7 +51,7 @@
         <div class="notification-dropdown-wrapper" style="position: relative; display: inline-block;">
           <a href="<?= base_url('account/notifications') ?>" class="action-btn" id="notifBellBtn" aria-label="Thông báo" title="Thông báo của bạn" style="position: relative;">
             <i data-lucide="bell"></i>
-            <span id="notifBadge" class="cart-badge" style="display: <?= $headerUnreadCount > 0 ? 'inline-flex' : 'none' ?>; background: #CF1322; color: #FFF;"><?= (int)$headerUnreadCount ?></span>
+            <span id="notifBadge" class="notif-badge" style="display: <?= $headerUnreadCount > 0 ? 'inline-flex' : 'none' ?>;"><?= (int)$headerUnreadCount ?></span>
           </a>
         </div>
 

@@ -64,6 +64,9 @@ class Notification extends Model
             $sql .= " AND is_read = 0";
         } elseif ($filter === 'read') {
             $sql .= " AND is_read = 1";
+        } elseif (in_array($filter, ['order', 'appointment', 'promo'], true)) {
+            $sql .= " AND type = :type";
+            $params['type'] = $filter;
         }
 
         $sql .= " ORDER BY created_at DESC LIMIT :limit OFFSET :offset";
@@ -91,6 +94,9 @@ class Notification extends Model
             $sql .= " AND is_read = 0";
         } elseif ($filter === 'read') {
             $sql .= " AND is_read = 1";
+        } elseif (in_array($filter, ['order', 'appointment', 'promo'], true)) {
+            $sql .= " AND type = :type";
+            $params['type'] = $filter;
         }
 
         $stmt = $this->db->prepare($sql);

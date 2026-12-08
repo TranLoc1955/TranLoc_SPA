@@ -19,6 +19,20 @@
   <link rel="stylesheet" href="<?= asset_url('css/components.css') ?>">
   <link rel="stylesheet" href="<?= asset_url('css/staff.css') ?>">
   <link rel="stylesheet" href="<?= asset_url('css/responsive.css') ?>">
+  <link rel="stylesheet" href="<?= asset_url('css/theme.css') ?>">
+  <script>
+    (function () {
+      try {
+        var t = window.localStorage.getItem('tranloc_theme');
+        if (!t) {
+          t = window.localStorage.getItem('tranloc_auth_ambiance') === 'night' ? 'dark' : 'light';
+        }
+        t = (t === 'dark') ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="staff-body">
 
@@ -77,6 +91,15 @@
         <h1 class="staff-topbar-title"><?= e($pageTitle ?? 'Bảng Điều Khiển KTV') ?></h1>
       </div>
       <div class="staff-topbar-right">
+        <button type="button" class="theme-toggle-pill" data-theme-toggle aria-pressed="false" aria-label="Chuyển sang chế độ tối">
+          <span data-theme-icon="moon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+          <span data-theme-icon="sun" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-toggle-text">Chế độ tối</span>
+        </button>
         <span class="staff-status-badge status-online">● Đang trong ca</span>
       </div>
     </header>
@@ -88,6 +111,7 @@
   </div>
 
   <!-- Scripts -->
+  <script src="<?= asset_url('js/theme.js') ?>"></script>
   <script src="<?= asset_url('js/main.js') ?>"></script>
   <script>
     if (typeof lucide !== 'undefined') {

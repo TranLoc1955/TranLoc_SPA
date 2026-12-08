@@ -83,8 +83,12 @@ window.Lumiere = window.Lumiere || {};
     },
 
     updateBadge() {
+      // Do not override PHP MySQL cart/notification badges when running inside the MVC backend
+      if (document.querySelector('meta[name="base-url"]')) {
+        return;
+      }
       const count = this.getTotalCount();
-      document.querySelectorAll('.cart-badge').forEach(badge => {
+      document.querySelectorAll('.cart-badge:not(#notifBadge)').forEach(badge => {
         badge.textContent = count;
         badge.style.display = count > 0 ? 'grid' : 'none';
       });

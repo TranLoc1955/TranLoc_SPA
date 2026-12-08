@@ -62,21 +62,21 @@
 
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xl);">
       <div class="card" style="text-align: center;">
-        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&auto=format&fit=crop&q=80" alt="KTV Mai Phương" style="width: 100px; height: 100px; border-radius: var(--radius-full); object-fit: cover; margin: 0 auto var(--space-md); border: 2px solid var(--color-accent-gold);">
+        <img src="<?= e(employee_avatar_url(null)) ?>" alt="KTV Mai Phương" style="width: 100px; height: 100px; border-radius: var(--radius-full); object-fit: cover; margin: 0 auto var(--space-md); border: 2px solid #D0D5DD; background: #E4E6EB;">
         <h3>Nguyễn Mai Phương</h3>
         <span class="badge badge-confirmed" style="margin-bottom: var(--space-sm);">7 Năm Kinh Nghiệm</span>
         <p class="form-helper">Chuyên viên Massage Trị liệu Cấp cao, bàn tay bấm huyệt giải tỏa đau mỏi cơ sâu xuất sắc.</p>
       </div>
 
       <div class="card" style="text-align: center;">
-        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&auto=format&fit=crop&q=80" alt="KTV Thu Hà" style="width: 100px; height: 100px; border-radius: var(--radius-full); object-fit: cover; margin: 0 auto var(--space-md); border: 2px solid var(--color-accent-gold);">
+        <img src="<?= e(employee_avatar_url(null)) ?>" alt="KTV Thu Hà" style="width: 100px; height: 100px; border-radius: var(--radius-full); object-fit: cover; margin: 0 auto var(--space-md); border: 2px solid #D0D5DD; background: #E4E6EB;">
         <h3>Trần Thu Hà</h3>
         <span class="badge badge-confirmed" style="margin-bottom: var(--space-sm);">5 Năm Kinh Nghiệm</span>
         <p class="form-helper">Chuyên gia Chăm sóc da sinh học & Nâng cơ mặt tế bào gốc hoa sen, am hiểu sâu sắc về làn da.</p>
       </div>
 
       <div class="card" style="text-align: center;">
-        <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=300&auto=format&fit=crop&q=80" alt="KTV Mỹ Linh" style="width: 100px; height: 100px; border-radius: var(--radius-full); object-fit: cover; margin: 0 auto var(--space-md); border: 2px solid var(--color-accent-gold);">
+        <img src="<?= e(employee_avatar_url(null)) ?>" alt="KTV Mỹ Linh" style="width: 100px; height: 100px; border-radius: var(--radius-full); object-fit: cover; margin: 0 auto var(--space-md); border: 2px solid #D0D5DD; background: #E4E6EB;">
         <h3>Lê Mỹ Linh</h3>
         <span class="badge badge-confirmed" style="margin-bottom: var(--space-sm);">6 Năm Kinh Nghiệm</span>
         <p class="form-helper">Chuyên viên Dưỡng sinh & Khai thông kinh lạc vùng đầu, mang đến giấc ngủ sâu và bình yên.</p>

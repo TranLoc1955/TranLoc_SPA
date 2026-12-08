@@ -196,7 +196,11 @@ class Cart extends Model
      */
     public function getTotalQuantity(int $cartId): int
     {
-        $sql = "SELECT COALESCE(SUM(quantity), 0) AS total_qty FROM cart_items WHERE cart_id = :cart_id";
+        $sql = "SELECT COALESCE(SUM(ci.quantity), 0) AS total_qty
+                FROM cart_items ci
+                JOIN products p ON ci.product_id = p.id
+                JOIN categories c ON p.category_id = c.id
+                WHERE ci.cart_id = :cart_id";
         $row = $this->fetch($sql, ['cart_id' => $cartId]);
         return (int) ($row['total_qty'] ?? 0);
     }

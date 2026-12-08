@@ -60,15 +60,15 @@
     <table class="table" style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
       <thead>
         <tr style="background-color: #FAF9F6; border-bottom: 1px solid var(--color-border-subtle); text-align: left;">
-          <th style="padding: 14px 16px; width: 60px;">ID</th>
-          <th style="padding: 14px 16px; width: 80px;">Hình Ảnh</th>
-          <th style="padding: 14px 16px;">Tên Danh Mục</th>
-          <th style="padding: 14px 16px;">Slug URL</th>
-          <th style="padding: 14px 16px;">Mô Tả</th>
-          <th style="padding: 14px 16px; text-align: center;">Số Dịch Vụ</th>
-          <th style="padding: 14px 16px; text-align: center;">Thứ Tự</th>
-          <th style="padding: 14px 16px; text-align: center;">Trạng Thái</th>
-          <th style="padding: 14px 16px; text-align: right; width: 180px;">Thao Tác</th>
+          <th style="padding: 9px 8px;">ID</th>
+          <th style="padding: 9px 8px;">Hình Ảnh</th>
+          <th style="padding: 9px 8px;">Tên Danh Mục</th>
+          <th style="padding: 9px 8px;">Slug URL</th>
+          <th style="padding: 9px 8px; min-width: 165px;">Mô Tả</th>
+          <th style="padding: 9px 8px; text-align: center;">Số Dịch Vụ</th>
+          <th style="padding: 9px 8px; text-align: center;">Thứ Tự</th>
+          <th style="padding: 9px 8px; text-align: center;">Trạng Thái</th>
+          <th style="padding: 9px 8px; text-align: right;">Thao Tác</th>
         </tr>
       </thead>
       <tbody>
@@ -99,19 +99,19 @@
               </td>
 
               <!-- Tên Danh Mục -->
-              <td style="padding: 14px 16px;">
-                <strong style="color: var(--color-primary-dark); font-size: 14.5px;">
+              <td style="padding: 10px 10px; white-space: nowrap;">
+                <strong style="color: var(--color-primary-dark); font-size: 13px;">
                   <?= e($cat['name']) ?>
                 </strong>
               </td>
 
               <!-- Slug -->
-              <td style="padding: 14px 16px; font-family: monospace; font-size: 12.5px; color: var(--color-text-muted);">
+              <td style="padding: 10px 10px; font-family: monospace; font-size: 11.5px; color: var(--color-text-muted); white-space: nowrap;">
                 <?= e($cat['slug']) ?>
               </td>
 
               <!-- Mô Tả -->
-              <td style="padding: 14px 16px; color: var(--color-text-muted); font-size: 13px; max-width: 250px;">
+              <td style="padding: 9px 8px; color: var(--color-text-muted); font-size: 12px; min-width: 165px; max-width: 240px;">
                 <?= e($cat['description'] ? mb_strimwidth($cat['description'], 0, 75, '...') : '—') ?>
               </td>
 

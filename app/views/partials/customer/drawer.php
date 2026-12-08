@@ -24,6 +24,15 @@
     <a href="<?= base_url('account') ?>" class="drawer-link">Hồ Sơ Cá Nhân</a>
   </nav>
   <div class="drawer-footer">
+    <button type="button" class="theme-toggle-pill theme-toggle-pill--full" data-theme-toggle data-theme-prefix="Giao diện" aria-pressed="false" style="margin-bottom: var(--space-sm);">
+      <span data-theme-icon="moon" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </span>
+      <span data-theme-icon="sun" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </span>
+      <span class="theme-toggle-text">Giao diện: Chế độ tối</span>
+    </button>
     <?php if (is_logged_in()): ?>
       <div style="margin-bottom: var(--space-xs); font-size: 13px; color: var(--color-primary-dark); font-weight: 600;">
         ✧ <?= e(session_get('user_name')) ?> (<?= e(strtoupper(session_get('user_role', 'customer'))) ?>)

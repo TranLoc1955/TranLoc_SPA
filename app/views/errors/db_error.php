@@ -49,6 +49,16 @@
             margin-bottom: 32px;
         }
     </style>
+    <link rel="stylesheet" href="<?= asset_url('css/theme.css') ?>">
+    <script>
+        (function () {
+            try {
+                var t = window.localStorage.getItem('tranloc_theme');
+                if (!t) t = window.localStorage.getItem('tranloc_auth_ambiance') === 'night' ? 'dark' : 'light';
+                document.documentElement.dataset.theme = (t === 'dark') ? 'dark' : 'light';
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
     <div class="error-card">

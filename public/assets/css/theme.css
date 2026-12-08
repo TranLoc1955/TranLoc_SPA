@@ -1,0 +1,975 @@
+/* ==========================================================================
+   TRANLOC SPA — MULTI-PORTAL COLOR SYSTEM & LIGHT / DARK MODE
+   Cohesive luxury color personalities across all 3 actors:
+     1. Customer Portal ("Trà Sáng / Thiền Đêm Ánh Nến")
+     2. Admin Console ("Ngọc Lục Bảo & Vàng Kim")
+     3. Staff Workspace ("Thảo Mộc Ca Trực & Vàng Ấm")
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SHARED THEME TOGGLE CONTROLS
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] [data-theme-icon="moon"],
+html:not([data-theme="dark"]) [data-theme-icon="sun"] {
+  display: none !important;
+}
+
+.theme-toggle-icon-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  color: var(--color-primary-dark);
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
+}
+
+.theme-toggle-icon-btn:hover {
+  background-color: var(--color-bg-secondary);
+  border-color: rgba(196, 164, 112, 0.35);
+}
+
+.theme-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: var(--radius-full, 9999px);
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(196, 164, 112, 0.36);
+  color: var(--color-primary-dark);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(52, 67, 54, 0.07);
+  transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.theme-toggle-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-accent-gold);
+  box-shadow: 0 8px 18px rgba(52, 67, 54, 0.12);
+}
+
+.theme-toggle-pill [data-theme-icon] {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-accent-gold-hover, #B3925F);
+}
+
+.theme-toggle-pill--full {
+  width: 100%;
+  justify-content: center;
+  height: 40px;
+}
+
+/* --------------------------------------------------------------------------
+   2. ROLE-TAILORED LIGHT MODE COLOR POLISH & LAYOUT ALIGNMENT
+   -------------------------------------------------------------------------- */
+.site-header .container.header-container {
+  max-width: 100%;
+  padding-inline: clamp(16px, 2.5vw, 40px);
+  gap: var(--space-lg);
+}
+
+.site-header .brand-logo {
+  margin-right: auto;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.site-header .nav-link,
+.site-header .header-actions .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.site-header .main-nav {
+  margin-inline: auto;
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.site-header .header-actions {
+  gap: clamp(6px, 1vw, 12px);
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .site-header .container.header-container {
+    gap: var(--space-xs);
+  }
+
+  .site-header .brand-logo {
+    margin-left: 4px;
+  }
+}
+
+.top-notice-bar {
+  background: linear-gradient(90deg, #2B392D 0%, #374A3A 50%, #2B392D 100%);
+  color: #FAF6EE;
+  padding: 8px 16px;
+  font-size: 12px;
+  text-align: center;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid rgba(196, 164, 112, 0.32);
+}
+
+/* Staff Sidebar User Card Fix (keeps avatar circular across light & dark) */
+.staff-user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.staff-user-card .staff-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid var(--color-accent-gold);
+}
+
+.staff-user-card .staff-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.staff-user-card .staff-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.staff-user-card .staff-level {
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+}
+
+/* Compact Table Typography & Anti-Wrap Layout (All 3 Actors, Light & Dark) */
+.table-container,
+.admin-table-container {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+table.table th,
+table.admin-table th,
+.admin-layout table th,
+.staff-body table th {
+  font-size: 10.5px !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap !important;
+  padding: 9px 8px !important;
+  vertical-align: middle;
+}
+
+table.table td,
+table.admin-table td,
+.admin-layout table td,
+.staff-body table td {
+  font-size: 12px !important;
+  padding: 9px 8px !important;
+  vertical-align: middle;
+  line-height: 1.4;
+}
+
+.admin-layout table .badge,
+.admin-layout table a.badge,
+.admin-layout table span[style*="border-radius"],
+.staff-body table .badge,
+.customer-appointments table .badge {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.5px !important;
+}
+
+.admin-layout table td[style*="font-family: monospace"],
+.staff-body table td[style*="font-family: monospace"],
+.admin-layout table td[style*="text-align: right"],
+.staff-body table td[style*="text-align: right"],
+.admin-layout table [style*="font-size: 15px"],
+.admin-layout table [style*="font-size: 14.5px"] {
+  font-size: 12px !important;
+  white-space: nowrap;
+}
+
+.admin-layout table td:last-child .btn,
+.staff-body table td:last-child .btn,
+.admin-layout table td:last-child button {
+  white-space: nowrap;
+  font-size: 10.5px !important;
+  padding: 4px 7px !important;
+}
+
+.admin-layout table td:last-child div[style*="display: flex"],
+.admin-layout table td:last-child div[style*="display: inline-flex"],
+.staff-body table td:last-child div[style*="display: flex"] {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+/* Admin Light Mode Polish */
+body.admin-layout {
+  background-color: #F2F5F2;
+  background-image:
+    radial-gradient(circle at 92% 6%, rgba(196, 164, 112, 0.10) 0%, transparent 34%),
+    radial-gradient(circle at 18% 92%, rgba(106, 141, 115, 0.08) 0%, transparent 40%);
+}
+
+body.admin-layout .admin-sidebar {
+  background: linear-gradient(180deg, #1A231D 0%, #121814 100%);
+  border-right: 1px solid rgba(196, 164, 112, 0.16);
+}
+
+body.admin-layout .admin-topbar {
+  background-color: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(196, 164, 112, 0.22);
+}
+
+body.admin-layout .admin-table th {
+  background-color: #EFF3EE;
+}
+
+/* Staff Light Mode Polish */
+body.staff-body {
+  background-color: #F5EFE6;
+  background-image:
+    radial-gradient(circle at 90% 10%, rgba(196, 164, 112, 0.14) 0%, transparent 36%),
+    radial-gradient(circle at 12% 88%, rgba(106, 141, 115, 0.10) 0%, transparent 42%);
+}
+
+body.staff-body .staff-sidebar {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF7F0 100%);
+  border-right: 1px solid rgba(196, 164, 112, 0.22);
+}
+
+body.staff-body .staff-topbar {
+  background-color: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(196, 164, 112, 0.22);
+}
+
+body.staff-body .focal-appointment-card {
+  background: linear-gradient(155deg, #FFFFFF 0%, #FDFBF5 100%);
+}
+
+/* --------------------------------------------------------------------------
+   3. DARK MODE ROOT COLOR TOKENS (ALL 3 ACTORS + ERRORS)
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] {
+  --color-bg-primary: #111914;
+  --color-bg-secondary: #17221B;
+  --color-surface: #1B2820;
+  --color-surface-soft: #223128;
+
+  --color-primary: #82AE8D;
+  --color-primary-hover: #96BF9F;
+  --color-primary-dark: #EAE2D3;
+  --color-primary-dark-hover: #FAF6EE;
+
+  --color-accent-gold: #DFC38F;
+  --color-accent-gold-hover: #ECCF9D;
+
+  --color-text-main: #F3EFE6;
+  --color-text-muted: #B6C0B8;
+  --color-text-light: #8C988F;
+  --color-text-inverse: #FFFFFF;
+  --color-text-gold-btn: #19221C;
+
+  --color-border-subtle: rgba(223, 195, 143, 0.15);
+  --color-border-default: rgba(223, 195, 143, 0.26);
+  --color-border-focus: #DFC38F;
+
+  --color-success: #82D49B;
+  --color-success-bg: rgba(46, 125, 50, 0.22);
+  --color-warning: #F2C97D;
+  --color-warning-bg: rgba(196, 164, 112, 0.18);
+  --color-danger: #FF9C9E;
+  --color-danger-bg: rgba(207, 19, 34, 0.18);
+  --color-info: #8EC5FF;
+  --color-info-bg: rgba(74, 144, 226, 0.18);
+
+  --color-cream: #111914;
+  --color-charcoal: #F3EFE6;
+  --color-slate: #B6C0B8;
+  --color-gold: #DFC38F;
+  --color-border: rgba(223, 195, 143, 0.18);
+  --color-sage-bg: rgba(106, 141, 115, 0.20);
+  --color-sage: #82AE8D;
+  --color-sage-dark: #D5E8DA;
+
+  --shadow-1: 0 2px 12px rgba(0, 0, 0, 0.30);
+  --shadow-2: 0 10px 28px rgba(0, 0, 0, 0.40);
+  --shadow-3: 0 20px 52px rgba(0, 0, 0, 0.52);
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-main);
+}
+
+/* --------------------------------------------------------------------------
+   4. SHARED BUTTONS, BADGES, FORMS & MODALS IN DARK MODE
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] .btn-primary {
+  background: linear-gradient(135deg, #E2C692 0%, #BD995C 100%);
+  border-color: #E2C692;
+  color: #19221C;
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ECD3A4 0%, #CCA769 100%);
+  border-color: #ECD3A4;
+  color: #121914;
+}
+
+html[data-theme="dark"] .btn-secondary,
+html[data-theme="dark"] .btn-outline {
+  color: #EAE2D3;
+  border-color: rgba(223, 195, 143, 0.42);
+  background-color: transparent;
+}
+
+html[data-theme="dark"] .btn-secondary:hover:not(:disabled),
+html[data-theme="dark"] .btn-outline:hover:not(:disabled) {
+  background-color: rgba(223, 195, 143, 0.14);
+  border-color: #DFC38F;
+  color: #FAF6EE;
+}
+
+html[data-theme="dark"] .form-input,
+html[data-theme="dark"] .form-select,
+html[data-theme="dark"] .form-textarea,
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="file"]):not([type="range"]),
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background-color: #121B16;
+  color: #F3EFE6;
+  border-color: rgba(223, 195, 143, 0.24);
+}
+
+html[data-theme="dark"] .form-input:focus,
+html[data-theme="dark"] .form-select:focus,
+html[data-theme="dark"] .form-textarea:focus,
+html[data-theme="dark"] .form-control:focus {
+  border-color: #DFC38F;
+  box-shadow: 0 0 0 3px rgba(223, 195, 143, 0.18);
+}
+
+html[data-theme="dark"] .form-label .required {
+  color: #FF9C9E;
+}
+
+html[data-theme="dark"] .badge-in-progress,
+html[data-theme="dark"] .badge-processing {
+  background-color: rgba(168, 128, 204, 0.20);
+  color: #DFBFFF;
+}
+
+html[data-theme="dark"] .badge-shipping {
+  background-color: rgba(74, 144, 226, 0.22);
+  color: #9ED3FF;
+}
+
+html[data-theme="dark"] .badge-no-show,
+html[data-theme="dark"] .badge-inactive {
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #B6C0B8;
+}
+
+html[data-theme="dark"] .filter-pill:hover,
+html[data-theme="dark"] .filter-pill.active,
+html[data-theme="dark"] .page-item.active {
+  background: linear-gradient(135deg, #DEC18C 0%, #B89458 100%);
+  border-color: #DEC18C;
+  color: #19221C;
+}
+
+html[data-theme="dark"] .theme-toggle-pill {
+  background-color: rgba(22, 33, 27, 0.88);
+  border-color: rgba(223, 195, 143, 0.34);
+  color: #EFE6D4;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.30);
+}
+
+html[data-theme="dark"] .theme-toggle-pill [data-theme-icon] {
+  color: #E8CA90;
+}
+
+html[data-theme="dark"] .modal-backdrop {
+  background-color: rgba(6, 10, 8, 0.72);
+}
+
+html[data-theme="dark"] .modal,
+html[data-theme="dark"] .modal-content {
+  background-color: #1A271F;
+  border-color: rgba(223, 195, 143, 0.24);
+  color: #F3EFE6;
+}
+
+html[data-theme="dark"] .error-card {
+  background-color: #1B2820;
+  border-color: rgba(223, 195, 143, 0.22);
+  box-shadow: var(--shadow-3);
+}
+
+html[data-theme="dark"] .debug-box {
+  background-color: #131D17;
+  border-color: rgba(223, 195, 143, 0.24);
+  color: #DDE6DF;
+}
+
+/* --------------------------------------------------------------------------
+   5. CUSTOMER PORTAL DARK MODE ("Thiền Đêm Ánh Nến")
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] .top-notice-bar {
+  background: linear-gradient(90deg, #16231B 0%, #1E2E24 50%, #16231B 100%);
+  color: #F3EFE6;
+  border-bottom-color: rgba(223, 195, 143, 0.24);
+}
+
+html[data-theme="dark"] .site-header {
+  background-color: rgba(17, 25, 20, 0.92);
+  border-bottom-color: rgba(223, 195, 143, 0.16);
+}
+
+html[data-theme="dark"] .site-header.scrolled {
+  background-color: rgba(14, 21, 17, 0.96);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+}
+
+html[data-theme="dark"] .mobile-drawer {
+  background-color: #141F19;
+  border-right: 1px solid rgba(223, 195, 143, 0.18);
+}
+
+html[data-theme="dark"] .site-footer {
+  background-color: #141F19;
+  border-top-color: rgba(223, 195, 143, 0.16);
+}
+
+html[data-theme="dark"] .cart-badge {
+  background-color: #DFC38F;
+  color: #19221C;
+}
+
+html[data-theme="dark"] #notifBadge {
+  background-color: #CF1322 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .hero-section {
+  background: radial-gradient(circle at 80% 42%, rgba(223, 195, 143, 0.14) 0%, rgba(106, 141, 115, 0.12) 40%, #141F19 78%);
+}
+
+html[data-theme="dark"] .hero-float-card {
+  background: rgba(20, 32, 25, 0.90);
+  border-color: rgba(223, 195, 143, 0.36);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.44);
+}
+
+html[data-theme="dark"] .hero-float-title {
+  color: #FAF6EE;
+}
+
+html[data-theme="dark"] .hero-float-desc {
+  color: #B6C0B8;
+}
+
+html[data-theme="dark"] .data-table th {
+  background-color: #1E2D24;
+  color: #EAE2D3;
+}
+
+html[data-theme="dark"] .data-table tbody tr:hover {
+  background-color: rgba(223, 195, 143, 0.08);
+}
+
+/* Booking Wizard Time Slots & Selected Indicators */
+html[data-theme="dark"] .booking-step-btn.active .booking-step-circle,
+html[data-theme="dark"] .calendar-day-btn.selected,
+html[data-theme="dark"] .timeslot-btn.selected {
+  background: linear-gradient(135deg, #DEC18C 0%, #B89458 100%) !important;
+  border-color: #DEC18C !important;
+  color: #19221C !important;
+}
+
+html[data-theme="dark"] .timeslot-btn {
+  background-color: #213027;
+  border-color: rgba(223, 195, 143, 0.28);
+  color: #F3EFE6;
+}
+
+html[data-theme="dark"] .timeslot-btn:hover:not(:disabled) {
+  background-color: #2A3D31;
+  border-color: #DFC38F;
+}
+
+html[data-theme="dark"] .timeslot-btn:disabled,
+html[data-theme="dark"] .timeslot-btn.unavailable {
+  background-color: #141D18;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #6B756E;
+  opacity: 0.65;
+}
+
+html[data-theme="dark"] .service-step-badge {
+  background: linear-gradient(135deg, #2D4434 0%, #4A6F55 100%);
+  color: #FAF6EE;
+  border-color: rgba(223, 195, 143, 0.72);
+}
+
+html[data-theme="dark"] .toast {
+  background-color: #1C2921;
+  color: #F3EFE6;
+  border-color: rgba(223, 195, 143, 0.28);
+}
+
+/* AI Chatbot Widget Dark Mode */
+html[data-theme="dark"] .chat-window {
+  background-color: #16211A;
+  border-color: rgba(223, 195, 143, 0.26);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.56);
+}
+
+html[data-theme="dark"] .chat-header {
+  background: linear-gradient(135deg, #1E2E24 0%, #263A2E 100%);
+  border-bottom: 1px solid rgba(223, 195, 143, 0.22);
+}
+
+html[data-theme="dark"] .chat-title {
+  color: #FAF6EE;
+}
+
+html[data-theme="dark"] .chat-subtitle {
+  color: #B8C4BC;
+}
+
+html[data-theme="dark"] .chat-action-btn {
+  color: #EFE6D4;
+}
+
+html[data-theme="dark"] .chat-action-btn:hover {
+  background-color: rgba(223, 195, 143, 0.14);
+  color: #FAF6EE;
+}
+
+html[data-theme="dark"] .chat-history-drawer,
+html[data-theme="dark"] .chat-footer,
+html[data-theme="dark"] .chat-disclaimer {
+  background-color: #121B16;
+  border-color: rgba(223, 195, 143, 0.16);
+}
+
+html[data-theme="dark"] .chat-disclaimer {
+  color: #9CA69F;
+}
+
+html[data-theme="dark"] .chat-messages {
+  background-color: #152019;
+}
+
+html[data-theme="dark"] .chat-msg-bot .msg-bubble,
+html[data-theme="dark"] .chip-btn,
+html[data-theme="dark"] .chat-typing-indicator,
+html[data-theme="dark"] .chat-card,
+html[data-theme="dark"] .chat-comparison-box,
+html[data-theme="dark"] .chat-receipt-card,
+html[data-theme="dark"] .chat-emp-card,
+html[data-theme="dark"] .chat-booking-summary-box,
+html[data-theme="dark"] .chat-slot-badge {
+  background-color: #1F2E25;
+  color: #F3EFE6;
+  border-color: rgba(223, 195, 143, 0.22);
+}
+
+html[data-theme="dark"] .chip-btn:hover {
+  background-color: #293C31;
+  border-color: #DFC38F;
+}
+
+html[data-theme="dark"] .chat-card-img-wrap,
+html[data-theme="dark"] .chat-comparison-table tr:nth-child(even) td {
+  background-color: #18251D;
+}
+
+html[data-theme="dark"] .chat-card-price,
+html[data-theme="dark"] .chat-voucher-discount,
+html[data-theme="dark"] .chat-booking-summary-row.total-price .value {
+  color: #DFC38F;
+}
+
+html[data-theme="dark"] .chat-slot-badge.available {
+  background-color: rgba(130, 174, 141, 0.20);
+  border-color: rgba(130, 174, 141, 0.45);
+  color: #BCE3C6;
+}
+
+html[data-theme="dark"] .chat-slot-badge.disabled {
+  background-color: #131B16;
+  color: #6B756E;
+}
+
+html[data-theme="dark"] .chat-input {
+  background-color: #1B2820;
+  color: #F3EFE6;
+  border-color: rgba(223, 195, 143, 0.24);
+}
+
+/* --------------------------------------------------------------------------
+   6. ADMIN PORTAL DARK MODE ("Ngọc Lục Bảo & Vàng Kim")
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] body.admin-layout {
+  background-color: #0E1511;
+  background-image:
+    radial-gradient(circle at 88% 8%, rgba(223, 195, 143, 0.08) 0%, transparent 34%),
+    radial-gradient(circle at 12% 88%, rgba(106, 141, 115, 0.09) 0%, transparent 40%);
+}
+
+html[data-theme="dark"] body.admin-layout .admin-sidebar {
+  background: linear-gradient(180deg, #0A100D 0%, #0E1612 100%);
+  border-right-color: rgba(223, 195, 143, 0.16);
+}
+
+html[data-theme="dark"] body.admin-layout .admin-topbar {
+  background-color: rgba(19, 29, 23, 0.92);
+  border-bottom-color: rgba(223, 195, 143, 0.18);
+}
+
+html[data-theme="dark"] body.admin-layout .topbar-search-box input {
+  background-color: #121B16;
+  border-color: rgba(223, 195, 143, 0.22);
+  color: #F3EFE6;
+}
+
+html[data-theme="dark"] body.admin-layout .topbar-user:hover,
+html[data-theme="dark"] body.admin-layout .admin-user-profile:hover {
+  background-color: rgba(223, 195, 143, 0.12);
+}
+
+html[data-theme="dark"] body.admin-layout .admin-card,
+html[data-theme="dark"] body.admin-layout .stat-card,
+html[data-theme="dark"] body.admin-layout .admin-modal {
+  background-color: #17221B;
+  border-color: rgba(223, 195, 143, 0.16);
+  color: #F3EFE6;
+}
+
+html[data-theme="dark"] body.admin-layout .table-toolbar,
+html[data-theme="dark"] body.admin-layout .modal-footer {
+  background-color: #131D17;
+  border-color: rgba(223, 195, 143, 0.16);
+}
+
+html[data-theme="dark"] table thead tr,
+html[data-theme="dark"] .table thead tr,
+html[data-theme="dark"] .admin-table thead tr {
+  background-color: #1D2B23 !important;
+}
+
+html[data-theme="dark"] table th,
+html[data-theme="dark"] .table th,
+html[data-theme="dark"] body.admin-layout .admin-table th {
+  background-color: #1D2B23 !important;
+  color: #E6EDE8 !important;
+  border-bottom-color: rgba(223, 195, 143, 0.22) !important;
+}
+
+html[data-theme="dark"] body.admin-layout .admin-table td,
+html[data-theme="dark"] body.admin-layout .table td {
+  border-bottom-color: rgba(223, 195, 143, 0.12);
+}
+
+html[data-theme="dark"] body.admin-layout .admin-table tbody tr:hover,
+html[data-theme="dark"] body.admin-layout .table tbody tr:hover {
+  background-color: #203026;
+}
+
+html[data-theme="dark"] a.badge-primary,
+html[data-theme="dark"] [style*="background: #F4EBE1"],
+html[data-theme="dark"] [style*="background:#F4EBE1"],
+html[data-theme="dark"] [style*="background: #FAF7F2"],
+html[data-theme="dark"] [style*="background:#FAF7F2"] {
+  background-color: rgba(223, 195, 143, 0.15) !important;
+  color: #E6C78A !important;
+  border-color: rgba(223, 195, 143, 0.28) !important;
+}
+
+html[data-theme="dark"] body.admin-layout .stat-icon {
+  background-color: rgba(223, 195, 143, 0.14) !important;
+  border-radius: 10px;
+}
+
+html[data-theme="dark"] [style*="color: #0958D9"],
+html[data-theme="dark"] [style*="color:#0958D9"] {
+  color: #7CC0FF !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. STAFF PORTAL DARK MODE ("Thảo Mộc Tĩnh Tâm")
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] body.staff-body {
+  background-color: #111A14;
+  background-image:
+    radial-gradient(circle at 86% 10%, rgba(223, 195, 143, 0.10) 0%, transparent 36%),
+    radial-gradient(circle at 12% 86%, rgba(106, 141, 115, 0.10) 0%, transparent 42%);
+}
+
+html[data-theme="dark"] body.staff-body .staff-sidebar {
+  background: linear-gradient(180deg, #16201A 0%, #121B15 100%);
+  border-right-color: rgba(223, 195, 143, 0.16);
+}
+
+html[data-theme="dark"] body.staff-body .staff-sidebar-footer {
+  background-color: #121B15;
+  border-top-color: rgba(223, 195, 143, 0.16);
+}
+
+html[data-theme="dark"] body.staff-body .staff-sidebar-role {
+  background-color: rgba(223, 195, 143, 0.16);
+  color: #DFC38F;
+}
+
+html[data-theme="dark"] body.staff-body .staff-nav-link:hover,
+html[data-theme="dark"] body.staff-body .staff-nav-link.active {
+  background-color: rgba(223, 195, 143, 0.12);
+  color: #DFC38F;
+}
+
+html[data-theme="dark"] body.staff-body .staff-topbar {
+  background-color: rgba(20, 30, 24, 0.92);
+  border-bottom-color: rgba(223, 195, 143, 0.18);
+}
+
+html[data-theme="dark"] body.staff-body .focal-appointment-card {
+  background: linear-gradient(155deg, #1C2921 0%, #16221B 100%);
+  border-color: #DFC38F;
+}
+
+html[data-theme="dark"] body.staff-body .focal-badge-top {
+  background-color: #DFC38F;
+  color: #19221C;
+}
+
+html[data-theme="dark"] body.staff-body .health-notes-box {
+  background-color: rgba(223, 195, 143, 0.10);
+  border-left-color: #DFC38F;
+}
+
+html[data-theme="dark"] body.staff-body .health-notes-title {
+  color: #DFC38F;
+}
+
+html[data-theme="dark"] body.staff-body .schedule-day-column.day-off {
+  background-color: #151F19;
+}
+
+html[data-theme="dark"] body.staff-body .schedule-event-pill {
+  background-color: #223229;
+  border-left-color: #DFC38F;
+}
+
+html[data-theme="dark"] body.staff-body [style*="color: #1E7E34"] {
+  color: #7EE09B !important;
+}
+
+html[data-theme="dark"] body.staff-body .staff-sidebar-footer .btn-outline {
+  border-color: rgba(255, 132, 136, 0.38);
+  color: #FFA6A8 !important;
+}
+
+html[data-theme="dark"] [style*="color: #8C703D"] {
+  color: #E6C78A !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. UNIVERSAL INLINE LIGHT-SURFACE & ALERT ADAPTERS IN DARK MODE
+   Normalizes view-level inline light cards/alerts cleanly across all portals.
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] [style*="background: #FFFFFF"],
+html[data-theme="dark"] [style*="background:#FFFFFF"],
+html[data-theme="dark"] [style*="background-color: #FFFFFF"],
+html[data-theme="dark"] [style*="background-color:#FFFFFF"],
+html[data-theme="dark"] [style*="background: #FFF;"],
+html[data-theme="dark"] [style*="background: #fff;"],
+html[data-theme="dark"] [style*="background-color: #FFF;"] {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text-main);
+}
+
+html[data-theme="dark"] [style*="background: #FAF9F6"],
+html[data-theme="dark"] [style*="background:#FAF9F6"],
+html[data-theme="dark"] [style*="background-color: #FAF9F6"],
+html[data-theme="dark"] [style*="background-color:#FAF9F6"],
+html[data-theme="dark"] [style*="background: #FAFAFA"],
+html[data-theme="dark"] [style*="background-color: #FAFAFA"],
+html[data-theme="dark"] [style*="background: #F8F9F8"],
+html[data-theme="dark"] [style*="background: #F4F6F3"],
+html[data-theme="dark"] [style*="background-color: #F4F6F3"],
+html[data-theme="dark"] [style*="background: #F5F5F5"],
+html[data-theme="dark"] [style*="background:#F5F5F5"],
+html[data-theme="dark"] [style*="background: #EFEFEF"],
+html[data-theme="dark"] [style*="background:#EFEFEF"],
+html[data-theme="dark"] [style*="background: #F0F2F0"],
+html[data-theme="dark"] [style*="background: #FAF5EB"],
+html[data-theme="dark"] [style*="background: #FFFCF7"],
+html[data-theme="dark"] [style*="background: #FCFBF9"] {
+  background-color: var(--color-surface-soft) !important;
+  color: var(--color-text-main);
+}
+
+/* Notification Center, Account Sidebar, Reviews & Vouchers Dark Mode + Grid Guard */
+.account-layout,
+.account-layout > *,
+.account-main,
+.account-main > .card,
+.notification-item,
+.notification-item > div {
+  min-width: 0;
+}
+
+.notification-item h4,
+.notification-item p,
+.notification-item a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+html[data-theme="dark"] .account-sidebar a[style*="rgba(74, 107, 93, 0.08)"] {
+  background-color: rgba(223, 195, 143, 0.14) !important;
+  color: #DFC38F !important;
+  border-radius: var(--radius-sm);
+}
+
+html[data-theme="dark"] .notification-item {
+  background-color: #1B2820 !important;
+  border-color: rgba(223, 195, 143, 0.16) !important;
+  color: #F3EFE6;
+}
+
+html[data-theme="dark"] .notification-item[style*="#FCFFF9"],
+html[data-theme="dark"] [style*="background: #FCFFF9"] {
+  background-color: rgba(45, 76, 56, 0.30) !important;
+  border-color: rgba(130, 212, 155, 0.44) !important;
+  color: #F3EFE6;
+}
+
+html[data-theme="dark"] [style*="#E6FFFB"],
+html[data-theme="dark"] [style*="#E6F7FF"] {
+  background-color: rgba(130, 174, 141, 0.20) !important;
+  color: #BCE3C6 !important;
+}
+
+html[data-theme="dark"] [style*="#F9F7F2"] {
+  background: linear-gradient(135deg, #1E2C24 0%, #17221B 100%) !important;
+  border-bottom-color: rgba(223, 195, 143, 0.22) !important;
+}
+
+html[data-theme="dark"] [style*="background: var(--color-primary);"] {
+  background: linear-gradient(135deg, #DEC18C 0%, #B89458 100%) !important;
+  border-color: #DEC18C !important;
+  color: #19221C !important;
+}
+
+html[data-theme="dark"] [style*="background: var(--color-primary-dark)"],
+html[data-theme="dark"] [style*="background-color: var(--color-primary-dark)"] {
+  background: linear-gradient(135deg, #DEC18C 0%, #B89458 100%) !important;
+  color: #19221C !important;
+}
+
+html[data-theme="dark"] [style*="background: #FFF1F0"],
+html[data-theme="dark"] [style*="background:#FFF1F0"],
+html[data-theme="dark"] [style*="background-color: #FFF1F0"],
+html[data-theme="dark"] [style*="background: #FFF2F0"],
+html[data-theme="dark"] [style*="background-color: #FFF2F0"] {
+  background-color: rgba(207, 19, 34, 0.16) !important;
+  border-color: rgba(255, 132, 136, 0.36) !important;
+  color: #FFB3B5 !important;
+}
+
+html[data-theme="dark"] [style*="background: #FFFBE6"],
+html[data-theme="dark"] [style*="background:#FFFBE6"],
+html[data-theme="dark"] [style*="background-color: #FFFBE6"],
+html[data-theme="dark"] [style*="background: #FFF9E6"],
+html[data-theme="dark"] [style*="background-color: #FFF9E6"],
+html[data-theme="dark"] [style*="background: #FFF7E6"],
+html[data-theme="dark"] [style*="background:#FFF7E6"] {
+  background-color: rgba(196, 164, 112, 0.18) !important;
+  border-color: rgba(223, 195, 143, 0.38) !important;
+  color: #F5D594 !important;
+}
+
+html[data-theme="dark"] [style*="background:#E6F7ED"],
+html[data-theme="dark"] [style*="background: #E6F7ED"],
+html[data-theme="dark"] [style*="background-color: #E6F7ED"],
+html[data-theme="dark"] [style*="background:#F6FFED"],
+html[data-theme="dark"] [style*="background: #F6FFED"],
+html[data-theme="dark"] [style*="background-color: #F6FFED"] {
+  background-color: rgba(46, 125, 50, 0.22) !important;
+  border-color: rgba(130, 212, 155, 0.38) !important;
+  color: #A7EBBC !important;
+}
+
+html[data-theme="dark"] [style*="color: #CF1322"],
+html[data-theme="dark"] [style*="color:#CF1322"] {
+  color: #FFA6A8 !important;
+}
+
+html[data-theme="dark"] [style*="color: #1E7E34"],
+html[data-theme="dark"] [style*="color:#1E7E34"],
+html[data-theme="dark"] [style*="color: #274916"],
+html[data-theme="dark"] [style*="color:#274916"],
+html[data-theme="dark"] [style*="color: #237804"],
+html[data-theme="dark"] [style*="color:#237804"] {
+  color: #8BE3A6 !important;
+}
+
+html[data-theme="dark"] [style*="color: #874D00"],
+html[data-theme="dark"] [style*="color:#874D00"],
+html[data-theme="dark"] [style*="color: #D48806"],
+html[data-theme="dark"] [style*="color:#D48806"],
+html[data-theme="dark"] [style*="color: #D46B08"],
+html[data-theme="dark"] [style*="color:#D46B08"] {
+  color: #F2C97D !important;
+}
+
+html[data-theme="dark"] [style*="color: #444"],
+html[data-theme="dark"] [style*="color: #595959"],
+html[data-theme="dark"] [style*="color: #8C8C8C"],
+html[data-theme="dark"] [style*="color:#8C8C8C"] {
+  color: #C7D0C9 !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. RESPONSIVE TOPBAR THEME CONTROLS
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .theme-toggle-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .theme-toggle-pill:not(.theme-toggle-pill--full) {
+    padding: 0 9px;
+    height: 32px;
+  }
+
+  .theme-toggle-pill:not(.theme-toggle-pill--full) .theme-toggle-text {
+    display: none;
+  }
+}

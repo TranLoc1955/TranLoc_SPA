@@ -109,15 +109,15 @@
     <table class="table" style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
       <thead>
         <tr style="background: #FAF9F6; border-bottom: 1px solid var(--color-border-subtle); text-align: left;">
-          <th style="padding: 12px 16px; width: 60px;">Mã</th>
-          <th style="padding: 12px 16px; width: 70px;">Hình Ảnh</th>
-          <th style="padding: 12px 16px;">Tên Dịch Vụ</th>
-          <th style="padding: 12px 16px;">Danh Mục</th>
-          <th style="padding: 12px 16px; text-align: center;">Thời Lượng</th>
-          <th style="padding: 12px 16px; text-align: right;">Giá Liệu Trình</th>
-          <th style="padding: 12px 16px; text-align: center;">Đánh Giá</th>
-          <th style="padding: 12px 16px; text-align: center;">Trạng Thái</th>
-          <th style="padding: 12px 16px; text-align: right; width: 170px;">Thao Tác</th>
+          <th style="padding: 9px 8px;">Mã</th>
+          <th style="padding: 9px 8px;">Hình Ảnh</th>
+          <th style="padding: 9px 8px; min-width: 155px;">Tên Dịch Vụ</th>
+          <th style="padding: 9px 8px;">Danh Mục</th>
+          <th style="padding: 9px 8px; text-align: center;">Thời Lượng</th>
+          <th style="padding: 9px 8px; text-align: right;">Giá Liệu Trình</th>
+          <th style="padding: 9px 8px; text-align: center;">Đánh Giá</th>
+          <th style="padding: 9px 8px; text-align: center;">Trạng Thái</th>
+          <th style="padding: 9px 8px; text-align: right;">Thao Tác</th>
         </tr>
       </thead>
       <tbody>
@@ -162,19 +162,19 @@
               </td>
 
               <!-- Thời lượng -->
-              <td style="padding: 12px 16px; text-align: center; font-weight: 500;">
+              <td style="padding: 10px 10px; text-align: center; font-weight: 500; white-space: nowrap;">
                 ⏱️ <?= format_duration((int)$srv['duration_minutes']) ?>
               </td>
 
               <!-- Giá dịch vụ -->
-              <td style="padding: 12px 16px; text-align: right; font-weight: 700; color: #CF1322; font-family: var(--font-heading); font-size: 15px;">
+              <td style="padding: 10px 10px; text-align: right; font-weight: 700; color: #CF1322; font-family: var(--font-heading); font-size: 13px; white-space: nowrap;">
                 <?= format_vnd($srv['price']) ?>
               </td>
 
               <!-- Đánh giá & Lượt đặt -->
-              <td style="padding: 12px 16px; text-align: center; font-size: 12.5px;">
+              <td style="padding: 10px 10px; text-align: center; font-size: 12px; white-space: nowrap;">
                 <div>⭐ <strong><?= number_format((float)$srv['rating'], 1) ?></strong> <span style="color: #888;">(<?= (int)$srv['review_count'] ?>)</span></div>
-                <div style="color: var(--color-text-muted); font-size: 11.5px;"><?= (int)$srv['bookings_count'] ?> lượt đặt</div>
+                <div style="color: var(--color-text-muted); font-size: 11px;"><?= (int)$srv['bookings_count'] ?> lượt đặt</div>
               </td>
 
               <!-- Trạng thái -->

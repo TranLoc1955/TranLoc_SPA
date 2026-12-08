@@ -15,6 +15,20 @@
   <link rel="stylesheet" href="<?= asset_url('css/reset.css') ?>">
   <link rel="stylesheet" href="<?= asset_url('css/components.css') ?>">
   <link rel="stylesheet" href="<?= asset_url('css/admin.css') ?>">
+  <link rel="stylesheet" href="<?= asset_url('css/theme.css') ?>">
+  <script>
+    (function () {
+      try {
+        var t = window.localStorage.getItem('tranloc_theme');
+        if (!t) {
+          t = window.localStorage.getItem('tranloc_auth_ambiance') === 'night' ? 'dark' : 'light';
+        }
+        t = (t === 'dark') ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="admin-layout">
 
@@ -173,6 +187,15 @@
         <h1 class="topbar-page-title"><?= e($pageTitle ?? 'Admin Dashboard') ?></h1>
       </div>
       <div class="topbar-right">
+        <button type="button" class="theme-toggle-pill" data-theme-toggle aria-pressed="false" aria-label="Chuyển sang chế độ tối">
+          <span data-theme-icon="moon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+          <span data-theme-icon="sun" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-toggle-text">Chế độ tối</span>
+        </button>
         <a href="<?= base_url('admin/profile') ?>" class="topbar-user" title="Hồ sơ cá nhân & Thay đổi ảnh đại diện" style="text-decoration: none; color: inherit;">
           <img src="<?= e(user_avatar_url(session_get('user_avatar'), 'admin')) ?>" alt="<?= e(session_get('user_name', 'Quản Trị Viên')) ?>" class="admin-topbar-avatar" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1.5px solid <?= !empty(session_get('user_avatar')) ? 'var(--color-accent-gold, #C4A470)' : '#D0D5DD' ?>; background: #E4E6EB;">
           <div class="user-info">
@@ -190,6 +213,7 @@
   </div>
 
   <!-- Scripts -->
+  <script src="<?= asset_url('js/theme.js') ?>"></script>
   <script src="<?= asset_url('js/admin.js') ?>"></script>
 </body>
 </html>

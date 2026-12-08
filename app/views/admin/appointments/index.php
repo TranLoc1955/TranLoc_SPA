@@ -122,7 +122,7 @@ $currentView = $viewMode ?? 'table';
             <th style="padding: 12px 10px;">Ngày & Giờ</th>
             <th style="padding: 12px 10px;">Giá Tiền</th>
             <th style="padding: 12px 10px;">Trạng Thái</th>
-            <th style="padding: 12px 10px; text-align: right;">Thao Tác Quản Trị</th>
+            <th style="padding: 9px 8px; text-align: right;">Thao Tác</th>
           </tr>
         </thead>
         <tbody>
@@ -141,32 +141,32 @@ $currentView = $viewMode ?? 'table';
           <?php else: ?>
             <?php foreach ($appointments as $apt): ?>
               <tr style="border-bottom: 1px solid var(--color-border-subtle);">
-                <td style="padding: 12px 10px; font-family: monospace; font-weight: 700;">
+                <td style="padding: 9px 8px; font-family: monospace; font-weight: 700; white-space: nowrap;">
                   <a href="<?= base_url('admin/appointments/detail/' . $apt['id']) ?>" style="color: var(--color-primary-dark); text-decoration: underline;">
                     <?= e($apt['appointment_code']) ?>
                   </a>
                 </td>
-                <td style="padding: 12px 10px;">
-                  <div style="font-weight: 600;"><?= e($apt['customer_name'] ?? 'Khách') ?></div>
-                  <div style="font-size: 12px; color: var(--color-text-muted);"><?= e($apt['customer_phone'] ?? '') ?></div>
+                <td style="padding: 9px 8px;">
+                  <div style="font-weight: 600; white-space: nowrap;"><?= e($apt['customer_name'] ?? 'Khách') ?></div>
+                  <div style="font-size: 11.5px; color: var(--color-text-muted);"><?= e($apt['customer_phone'] ?? '') ?></div>
                 </td>
-                <td style="padding: 12px 10px; max-width: 220px;">
+                <td style="padding: 9px 8px; max-width: 175px;">
                   <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500;" title="<?= e($apt['services_summary'] ?? '') ?>">
                     <?= e($apt['services_summary'] ?? 'Dịch vụ Spa') ?>
                   </div>
-                  <div style="font-size: 12px; color: var(--color-text-muted);">
+                  <div style="font-size: 11.5px; color: var(--color-text-muted); white-space: nowrap;">
                     Phòng: <strong><?= e($apt['room'] ?? 'Phòng 01') ?></strong> &bull; <?= (int) ($apt['total_duration'] ?? 60) ?> phút
                   </div>
                 </td>
-                <td style="padding: 12px 10px;">
-                  <div style="font-weight: 600; color: var(--color-primary);"><?= e($apt['employee_name'] ?? 'Chưa phân công') ?></div>
-                  <div style="font-size: 12px; color: var(--color-text-muted);"><?= e($apt['employee_code'] ?? '') ?></div>
+                <td style="padding: 9px 8px; max-width: 170px;">
+                  <div style="font-weight: 600; color: var(--color-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="<?= e($apt['employee_name'] ?? 'Chưa phân công') ?>"><?= e($apt['employee_name'] ?? 'Chưa phân công') ?></div>
+                  <div style="font-size: 11.5px; color: var(--color-text-muted);"><?= e($apt['employee_code'] ?? '') ?></div>
                 </td>
-                <td style="padding: 12px 10px;">
+                <td style="padding: 9px 8px; white-space: nowrap;">
                   <div style="font-weight: 600; color: var(--color-primary-dark);"><?= date('d/m/Y', strtotime($apt['appointment_date'])) ?></div>
-                  <div style="font-size: 12px; color: var(--color-text-muted);"><?= e(format_time_hi($apt['start_time'])) ?> – <?= e(format_time_hi($apt['end_time'])) ?></div>
+                  <div style="font-size: 11.5px; color: var(--color-text-muted);"><?= e(format_time_hi($apt['start_time'])) ?> – <?= e(format_time_hi($apt['end_time'])) ?></div>
                 </td>
-                <td style="padding: 12px 10px; font-weight: 600;">
+                <td style="padding: 9px 8px; font-weight: 600; white-space: nowrap;">
                   <?= format_vnd($apt['total_price'] ?? 0) ?>
                 </td>
                 <td style="padding: 12px 10px;">

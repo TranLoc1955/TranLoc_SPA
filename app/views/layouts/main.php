@@ -22,6 +22,20 @@
   <link rel="stylesheet" href="<?= asset_url('css/customer.css') ?>">
   <link rel="stylesheet" href="<?= asset_url('css/responsive.css') ?>">
   <link rel="stylesheet" href="<?= asset_url('css/chatbot.css') ?>">
+  <link rel="stylesheet" href="<?= asset_url('css/theme.css') ?>">
+  <script>
+    (function () {
+      try {
+        var t = window.localStorage.getItem('tranloc_theme');
+        if (!t) {
+          t = window.localStorage.getItem('tranloc_auth_ambiance') === 'night' ? 'dark' : 'light';
+        }
+        t = (t === 'dark') ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
@@ -63,6 +77,7 @@
   <script src="<?= asset_url('js/components.js') ?>"></script>
   <script src="<?= asset_url('js/customer.js') ?>"></script>
   <script src="<?= asset_url('js/chatbot.js') ?>"></script>
+  <script src="<?= asset_url('js/theme.js') ?>"></script>
   <script>
     // Kích hoạt render icon Lucide
     if (typeof lucide !== 'undefined') {
