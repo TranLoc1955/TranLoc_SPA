@@ -52,17 +52,17 @@
 </div>
 
 <!-- Filter Bar -->
-<div class="card" style="margin-bottom: var(--space-xl); padding: var(--space-lg); background: #FFFFFF; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md);">
+<div class="card admin-filter-card" style="margin-bottom: var(--space-xl); padding: var(--space-lg);">
   <form action="<?= base_url('admin/reviews') ?>" method="GET" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-md); align-items: flex-end;">
     
     <div>
-      <label class="form-label" style="font-size: 12px; margin-bottom: 4px; display: block;">Từ khóa tìm kiếm</label>
-      <input type="text" name="search" class="form-control" placeholder="Nội dung, Tên KH, Tên SP/DV..." value="<?= e($filters['search'] ?? '') ?>" style="width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--color-border-subtle); border-radius: 4px; font-size: 13px;">
+      <label for="filter-review-search" class="form-label" style="font-size: 12px; margin-bottom: 4px; display: block;">Từ khóa tìm kiếm</label>
+      <?= admin_search_input('search', (string) ($filters['search'] ?? ''), 'Nội dung, Tên KH, Tên SP/DV...', 'filter-review-search') ?>
     </div>
 
     <div>
       <label class="form-label" style="font-size: 12px; margin-bottom: 4px; display: block;">Loại đánh giá</label>
-      <select name="type" style="width: 100%; height: 38px; padding: 0 8px; border: 1px solid var(--color-border-subtle); border-radius: 4px; font-size: 13px;">
+      <select name="type" class="form-select">
         <option value="">-- Tất cả đối tượng --</option>
         <option value="product" <?= ($filters['type'] ?? '') === 'product' ? 'selected' : '' ?>>🧴 Mỹ phẩm (Product)</option>
         <option value="service" <?= ($filters['type'] ?? '') === 'service' ? 'selected' : '' ?>>💆‍♀️ Dịch vụ Spa (Service)</option>
@@ -71,7 +71,7 @@
 
     <div>
       <label class="form-label" style="font-size: 12px; margin-bottom: 4px; display: block;">Xếp hạng sao</label>
-      <select name="rating" style="width: 100%; height: 38px; padding: 0 8px; border: 1px solid var(--color-border-subtle); border-radius: 4px; font-size: 13px;">
+      <select name="rating" class="form-select">
         <option value="">-- Tất cả số sao --</option>
         <option value="5" <?= (string)($filters['rating'] ?? '') === '5' ? 'selected' : '' ?>>5 Sao (★★★★★)</option>
         <option value="4" <?= (string)($filters['rating'] ?? '') === '4' ? 'selected' : '' ?>>4 Sao (★★★★☆)</option>
@@ -83,7 +83,7 @@
 
     <div>
       <label class="form-label" style="font-size: 12px; margin-bottom: 4px; display: block;">Trạng thái duyệt</label>
-      <select name="status" style="width: 100%; height: 38px; padding: 0 8px; border: 1px solid var(--color-border-subtle); border-radius: 4px; font-size: 13px;">
+      <select name="status" class="form-select">
         <option value="">-- Tất cả trạng thái --</option>
         <option value="pending" <?= ($filters['status'] ?? '') === 'pending' ? 'selected' : '' ?>>Chờ duyệt (Pending)</option>
         <option value="approved" <?= ($filters['status'] ?? '') === 'approved' ? 'selected' : '' ?>>Đã duyệt (Approved)</option>
@@ -94,20 +94,20 @@
 
     <div>
       <label class="form-label" style="font-size: 12px; margin-bottom: 4px; display: block;">Từ ngày</label>
-      <input type="date" name="from_date" value="<?= e($filters['from_date'] ?? '') ?>" style="width: 100%; height: 38px; padding: 0 8px; border: 1px solid var(--color-border-subtle); border-radius: 4px; font-size: 13px;">
+      <input type="date" name="from_date" class="form-input" value="<?= e($filters['from_date'] ?? '') ?>">
     </div>
 
     <div>
       <label class="form-label" style="font-size: 12px; margin-bottom: 4px; display: block;">Đến ngày</label>
-      <input type="date" name="to_date" value="<?= e($filters['to_date'] ?? '') ?>" style="width: 100%; height: 38px; padding: 0 8px; border: 1px solid var(--color-border-subtle); border-radius: 4px; font-size: 13px;">
+      <input type="date" name="to_date" class="form-input" value="<?= e($filters['to_date'] ?? '') ?>">
     </div>
 
-    <div style="display: flex; gap: 8px;">
-      <button type="submit" class="btn btn-primary btn-sm" style="flex: 1; height: 38px; font-size: 13px;">
-        🔍 Lọc
+    <div class="admin-filter-actions">
+      <button type="submit" class="btn btn-primary btn-sm" style="flex: 1;">
+        Lọc
       </button>
-      <a href="<?= base_url('admin/reviews') ?>" class="btn btn-outline btn-sm" title="Đặt lại bộ lọc" style="height: 38px; line-height: 26px; padding: 0 12px;">
-        🔄
+      <a href="<?= base_url('admin/reviews') ?>" class="btn btn-outline btn-sm" title="Đặt lại bộ lọc">
+        Đặt lại
       </a>
     </div>
 

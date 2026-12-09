@@ -28,28 +28,20 @@
 <?php endif; ?>
 
 <!-- Filter & Search Toolbar -->
-<div class="card" style="background: #FFFFFF; border-radius: var(--radius-md); border: 1px solid var(--color-border-subtle); padding: var(--space-md) var(--space-lg); margin-bottom: var(--space-lg);">
+<div class="card admin-filter-card">
   <form method="GET" action="<?= base_url('admin/products') ?>" style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: flex-end;">
-    <div style="flex: 2; min-width: 220px;">
+    <div style="flex: 2; min-width: 240px;">
       <label for="filter-search" style="display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 4px;">
         Tìm kiếm tên hoặc mã SKU
       </label>
-      <input 
-        type="text" 
-        id="filter-search" 
-        name="search" 
-        class="form-input" 
-        style="height: 40px;" 
-        placeholder="Nhập tên sản phẩm, mã SKU..." 
-        value="<?= e($filters['search'] ?? '') ?>"
-      >
+      <?= admin_search_input('search', (string) ($filters['search'] ?? ''), 'Nhập tên sản phẩm, mã SKU...', 'filter-search') ?>
     </div>
 
     <div style="flex: 1.5; min-width: 180px;">
       <label for="filter-category" style="display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 4px;">
         Danh mục
       </label>
-      <select id="filter-category" name="category_id" class="form-select" style="height: 40px;">
+      <select id="filter-category" name="category_id" class="form-select">
         <option value="">-- Tất cả danh mục --</option>
         <?php foreach ($categories as $cat): ?>
           <option value="<?= $cat['id'] ?>" <?= (isset($filters['category_id']) && (string)$filters['category_id'] === (string)$cat['id']) ? 'selected' : '' ?>>
@@ -63,20 +55,20 @@
       <label for="filter-status" style="display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 4px;">
         Trạng thái
       </label>
-      <select id="filter-status" name="status" class="form-select" style="height: 40px;">
+      <select id="filter-status" name="status" class="form-select">
         <option value="">-- Tất cả --</option>
         <option value="active" <?= (isset($filters['status']) && $filters['status'] === 'active') ? 'selected' : '' ?>>● Đang bán</option>
         <option value="inactive" <?= (isset($filters['status']) && $filters['status'] === 'inactive') ? 'selected' : '' ?>>○ Tạm dừng</option>
       </select>
     </div>
 
-    <div style="display: flex; gap: 8px;">
-      <button type="submit" class="btn btn-primary btn-sm" style="height: 40px; padding: 0 16px;">
-        🔍 Lọc
+    <div class="admin-filter-actions">
+      <button type="submit" class="btn btn-primary btn-sm">
+        Lọc
       </button>
       <?php if (!empty($filters['search']) || !empty($filters['category_id']) || !empty($filters['status'])): ?>
-        <a href="<?= base_url('admin/products') ?>" class="btn btn-outline btn-sm" style="height: 40px; line-height: 38px; padding: 0 12px;" title="Xóa bộ lọc">
-          ✖ Đặt lại
+        <a href="<?= base_url('admin/products') ?>" class="btn btn-outline btn-sm" title="Xóa bộ lọc">
+          Đặt lại
         </a>
       <?php endif; ?>
     </div>

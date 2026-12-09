@@ -119,11 +119,29 @@ window.AdminApp = (function () {
   }
 
   function initActiveNav() {
-    const currentPath = window.location.pathname.split('/').pop() || 'dashboard.html';
-    const navLinks = document.querySelectorAll('.sidebar-link');
-    navLinks.forEach(link => {
+    const navLinks = document.querySelectorAll('.sidebar-link[href]');
+    if (!navLinks.length) return;
+
+    // Preserve server-rendered active route when PHP already marked one
+    if (document.querySelector('.sidebar-link.active')) {
+      return;
+    }
+
+    const normalizePath = (p) => String(p || '/').replace(/\/+$/, '') || '/';
+    const currentPath = normalizePath(window.location.pathname);
+
+    navLinks.forEach((link) => {
       const href = link.getAttribute('href');
-      if (href && (href === currentPath || href.endsWith(currentPath))) {
+      if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
+
+      let linkPath;
+      try {
+        linkPath = normalizePath(new URL(href, window.location.origin).pathname);
+      } catch (e) {
+        return;
+      }
+
+      if (currentPath === linkPath || (linkPath !== '/' && currentPath.startsWith(linkPath + '/'))) {
         link.classList.add('active');
       }
     });

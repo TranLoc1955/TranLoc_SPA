@@ -20,28 +20,20 @@
 <?php endif; ?>
 
 <!-- Filter & Search Toolbar -->
-<div class="card" style="background: #FFFFFF; border-radius: var(--radius-md); border: 1px solid var(--color-border-subtle); padding: var(--space-md) var(--space-lg); margin-bottom: var(--space-lg);">
+<div class="card admin-filter-card">
   <form method="GET" action="<?= base_url('admin/orders') ?>" style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: flex-end;">
-    <div style="flex: 2; min-width: 220px;">
+    <div style="flex: 2; min-width: 240px;">
       <label for="filter-search" style="display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 4px;">
         Tìm kiếm mã đơn hoặc khách hàng
       </label>
-      <input 
-        type="text" 
-        id="filter-search" 
-        name="search" 
-        class="form-input" 
-        style="height: 40px;" 
-        placeholder="Nhập mã đơn, tên hoặc số điện thoại..." 
-        value="<?= e($filters['search'] ?? '') ?>"
-      >
+      <?= admin_search_input('search', (string) ($filters['search'] ?? ''), 'Nhập mã đơn, tên hoặc số điện thoại...', 'filter-search') ?>
     </div>
 
     <div style="flex: 1.2; min-width: 160px;">
       <label for="filter-status" style="display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 4px;">
         Trạng thái đơn hàng
       </label>
-      <select id="filter-status" name="status" class="form-select" style="height: 40px;">
+      <select id="filter-status" name="status" class="form-select">
         <option value="">-- Tất cả trạng thái --</option>
         <option value="pending" <?= ($filters['status'] ?? '') === 'pending' ? 'selected' : '' ?>>Chờ xác nhận</option>
         <option value="confirmed" <?= ($filters['status'] ?? '') === 'confirmed' ? 'selected' : '' ?>>Đã xác nhận</option>
@@ -56,7 +48,7 @@
       <label for="filter-pay-status" style="display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 4px;">
         Thanh toán
       </label>
-      <select id="filter-pay-status" name="payment_status" class="form-select" style="height: 40px;">
+      <select id="filter-pay-status" name="payment_status" class="form-select">
         <option value="">-- Tất cả --</option>
         <option value="unpaid" <?= ($filters['payment_status'] ?? '') === 'unpaid' ? 'selected' : '' ?>>Chưa thanh toán</option>
         <option value="paid" <?= ($filters['payment_status'] ?? '') === 'paid' ? 'selected' : '' ?>>Đã thanh toán</option>
@@ -68,20 +60,20 @@
       <label for="filter-method" style="display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 4px;">
         Phương thức
       </label>
-      <select id="filter-method" name="payment_method" class="form-select" style="height: 40px;">
+      <select id="filter-method" name="payment_method" class="form-select">
         <option value="">-- Tất cả --</option>
         <option value="COD" <?= ($filters['payment_method'] ?? '') === 'COD' ? 'selected' : '' ?>>Tiền mặt (COD)</option>
         <option value="bank_transfer" <?= ($filters['payment_method'] ?? '') === 'bank_transfer' ? 'selected' : '' ?>>Chuyển khoản (VietQR)</option>
       </select>
     </div>
 
-    <div style="display: flex; gap: 8px;">
-      <button type="submit" class="btn btn-primary btn-sm" style="height: 40px; padding: 0 16px;">
-        🔍 Lọc
+    <div class="admin-filter-actions">
+      <button type="submit" class="btn btn-primary btn-sm">
+        Lọc
       </button>
       <?php if (!empty($filters['search']) || !empty($filters['status']) || !empty($filters['payment_status']) || !empty($filters['payment_method'])): ?>
-        <a href="<?= base_url('admin/orders') ?>" class="btn btn-outline btn-sm" style="height: 40px; line-height: 38px; padding: 0 12px;" title="Xóa bộ lọc">
-          ✖ Đặt lại
+        <a href="<?= base_url('admin/orders') ?>" class="btn btn-outline btn-sm" title="Xóa bộ lọc">
+          Đặt lại
         </a>
       <?php endif; ?>
     </div>

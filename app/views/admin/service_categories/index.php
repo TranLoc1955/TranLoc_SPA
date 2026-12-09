@@ -37,20 +37,17 @@
 <?php endif; ?>
 
 <!-- Ô TÌM KIẾM DANH MỤC -->
-<div class="card" style="margin-bottom: var(--space-lg); padding: var(--space-md) var(--space-lg); background: #FFFFFF; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md);">
-  <form action="<?= base_url('admin/service-categories') ?>" method="GET" style="display: flex; gap: var(--space-sm); align-items: center; max-width: 500px;">
-    <input 
-      type="text" 
-      name="search" 
-      class="form-control" 
-      placeholder="Tìm kiếm danh mục theo tên..." 
-      value="<?= e($search ?? '') ?>"
-      style="flex: 1;"
-    >
-    <button type="submit" class="btn btn-primary btn-sm">Tìm kiếm</button>
-    <?php if (!empty($search)): ?>
-      <a href="<?= base_url('admin/service-categories') ?>" class="btn btn-outline btn-sm">Bỏ lọc</a>
-    <?php endif; ?>
+<div class="card admin-filter-card">
+  <form action="<?= base_url('admin/service-categories') ?>" method="GET" style="display: flex; gap: var(--space-sm); align-items: center; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 240px; max-width: 460px;">
+      <?= admin_search_input('search', (string) ($search ?? ''), 'Tìm kiếm danh mục dịch vụ theo tên...', 'filter-service-category-search') ?>
+    </div>
+    <div class="admin-filter-actions">
+      <button type="submit" class="btn btn-primary btn-sm">Tìm kiếm</button>
+      <?php if (!empty($search)): ?>
+        <a href="<?= base_url('admin/service-categories') ?>" class="btn btn-outline btn-sm">Đặt lại</a>
+      <?php endif; ?>
+    </div>
   </form>
 </div>
 

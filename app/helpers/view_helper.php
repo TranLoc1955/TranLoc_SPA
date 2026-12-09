@@ -326,4 +326,30 @@ if (!function_exists('password_toggle_button')) {
     }
 }
 
+if (!function_exists('admin_search_input')) {
+    /**
+     * Render ô nhập tìm kiếm có khung viền rõ và icon kính lúp tối giản dùng chung cho Admin
+     */
+    function admin_search_input(
+        string $name = 'search',
+        string $value = '',
+        string $placeholder = 'Tìm kiếm...',
+        string $id = ''
+    ): string {
+        $idAttr = $id !== '' ? ' id="' . htmlspecialchars($id, ENT_QUOTES, 'UTF-8') . '"' : '';
+        $nameEsc = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+        $valEsc = htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+        $phEsc = htmlspecialchars($placeholder, ENT_QUOTES, 'UTF-8');
+        return '<div class="admin-search-field">'
+            . '<span class="admin-search-icon" aria-hidden="true">'
+            . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'
+            . '<circle cx="11" cy="11" r="7"/>'
+            . '<path d="m20 20-3.5-3.5"/>'
+            . '</svg>'
+            . '</span>'
+            . '<input type="text"' . $idAttr . ' name="' . $nameEsc . '" class="form-input admin-search-input" placeholder="' . $phEsc . '" value="' . $valEsc . '">'
+            . '</div>';
+    }
+}
+
 

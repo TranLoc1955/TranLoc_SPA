@@ -37,25 +37,19 @@
 <?php endif; ?>
 
 <!-- BỘ LỌC TÌM KIẾM DỊCH VỤ -->
-<div class="card" style="margin-bottom: var(--space-xl); padding: var(--space-lg); background: #FFFFFF; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md);">
+<div class="card admin-filter-card" style="margin-bottom: var(--space-xl); padding: var(--space-lg);">
   <form action="<?= base_url('admin/services') ?>" method="GET" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-md); align-items: flex-end;">
     
     <!-- Tìm kiếm -->
     <div>
-      <label class="form-label" style="font-size: 12px; margin-bottom: 4px;">Tìm kiếm từ khóa</label>
-      <input 
-        type="text" 
-        name="search" 
-        class="form-control" 
-        placeholder="Tên dịch vụ, mã SRV-..." 
-        value="<?= e($filters['search'] ?? '') ?>"
-      >
+      <label for="filter-service-search" class="form-label" style="font-size: 12px; margin-bottom: 4px;">Tìm kiếm từ khóa</label>
+      <?= admin_search_input('search', (string) ($filters['search'] ?? ''), 'Tên dịch vụ, mã SRV-...', 'filter-service-search') ?>
     </div>
 
     <!-- Danh mục -->
     <div>
       <label class="form-label" style="font-size: 12px; margin-bottom: 4px;">Danh mục dịch vụ</label>
-      <select name="category_id" class="form-control">
+      <select name="category_id" class="form-select">
         <option value="">-- Tất cả danh mục --</option>
         <?php foreach ($categories as $cat): ?>
           <option value="<?= $cat['id'] ?>" <?= ((string)($filters['category_id'] ?? '') === (string)$cat['id']) ? 'selected' : '' ?>>
@@ -68,7 +62,7 @@
     <!-- Trạng thái -->
     <div>
       <label class="form-label" style="font-size: 12px; margin-bottom: 4px;">Trạng thái</label>
-      <select name="status" class="form-control">
+      <select name="status" class="form-select">
         <option value="">-- Tất cả trạng thái --</option>
         <option value="active" <?= ($filters['status'] ?? '') === 'active' ? 'selected' : '' ?>>Đang hoạt động</option>
         <option value="inactive" <?= ($filters['status'] ?? '') === 'inactive' ? 'selected' : '' ?>>Tạm ngưng phục vụ</option>
@@ -78,7 +72,7 @@
     <!-- Sắp xếp -->
     <div>
       <label class="form-label" style="font-size: 12px; margin-bottom: 4px;">Sắp xếp theo</label>
-      <select name="sort" class="form-control">
+      <select name="sort" class="form-select">
         <option value="id-desc" <?= ($filters['sort'] ?? '') === 'id-desc' ? 'selected' : '' ?>>Mới nhất</option>
         <option value="price-asc" <?= ($filters['sort'] ?? '') === 'price-asc' ? 'selected' : '' ?>>Giá tăng dần</option>
         <option value="price-desc" <?= ($filters['sort'] ?? '') === 'price-desc' ? 'selected' : '' ?>>Giá giảm dần</option>
@@ -91,7 +85,7 @@
     </div>
 
     <!-- Nút hành động -->
-    <div style="display: flex; gap: var(--space-xs);">
+    <div class="admin-filter-actions">
       <button type="submit" class="btn btn-primary btn-sm" style="flex: 1;">
         Lọc
       </button>

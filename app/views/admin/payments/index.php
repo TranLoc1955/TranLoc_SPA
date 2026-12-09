@@ -25,23 +25,17 @@
 <?php endif; ?>
 
 <!-- BỘ LỌC TÌM KIẾM GIAO DỊCH -->
-<div class="card" style="margin-bottom: var(--space-xl); padding: var(--space-lg); background: #FFFFFF; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md);">
+<div class="card admin-filter-card" style="margin-bottom: var(--space-xl); padding: var(--space-lg);">
   <form action="<?= base_url('admin/payments') ?>" method="GET" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-md); align-items: flex-end;">
     
     <div>
-      <label class="form-label" style="font-size: 12px; margin-bottom: 4px;">Tìm kiếm từ khóa</label>
-      <input 
-        type="text" 
-        name="search" 
-        class="form-control" 
-        placeholder="Mã GD, Mã đơn, Tên, SĐT, Mã NH..." 
-        value="<?= e($filters['search'] ?? '') ?>"
-      >
+      <label for="filter-payment-search" class="form-label" style="font-size: 12px; margin-bottom: 4px;">Tìm kiếm từ khóa</label>
+      <?= admin_search_input('search', (string) ($filters['search'] ?? ''), 'Mã GD, Mã đơn, Tên, SĐT, Mã NH...', 'filter-payment-search') ?>
     </div>
 
     <div>
       <label class="form-label" style="font-size: 12px; margin-bottom: 4px;">Phương thức thanh toán</label>
-      <select name="payment_method" class="form-control">
+      <select name="payment_method" class="form-select">
         <option value="">-- Tất cả phương thức --</option>
         <option value="bank_transfer" <?= ($filters['payment_method'] ?? '') === 'bank_transfer' ? 'selected' : '' ?>>Chuyển khoản (VietQR)</option>
         <option value="COD" <?= ($filters['payment_method'] ?? '') === 'COD' ? 'selected' : '' ?>>Tiền mặt khi giao (COD)</option>
@@ -50,7 +44,7 @@
 
     <div>
       <label class="form-label" style="font-size: 12px; margin-bottom: 4px;">Trạng thái thanh toán</label>
-      <select name="payment_status" class="form-control">
+      <select name="payment_status" class="form-select">
         <option value="">-- Tất cả trạng thái --</option>
         <option value="pending" <?= ($filters['payment_status'] ?? '') === 'pending' ? 'selected' : '' ?>>Chờ thanh toán (Pending)</option>
         <option value="completed" <?= ($filters['payment_status'] ?? '') === 'completed' ? 'selected' : '' ?>>Đã thanh toán (Completed)</option>
@@ -61,20 +55,20 @@
 
     <div>
       <label class="form-label" style="font-size: 12px; margin-bottom: 4px;">Từ ngày</label>
-      <input type="date" name="date_from" class="form-control" value="<?= e($filters['date_from'] ?? '') ?>">
+      <input type="date" name="date_from" class="form-input" value="<?= e($filters['date_from'] ?? '') ?>">
     </div>
 
     <div>
       <label class="form-label" style="font-size: 12px; margin-bottom: 4px;">Đến ngày</label>
-      <input type="date" name="date_to" class="form-control" value="<?= e($filters['date_to'] ?? '') ?>">
+      <input type="date" name="date_to" class="form-input" value="<?= e($filters['date_to'] ?? '') ?>">
     </div>
 
-    <div style="display: flex; gap: var(--space-xs);">
+    <div class="admin-filter-actions">
       <button type="submit" class="btn btn-primary btn-sm" style="flex: 1;">
-        <i data-lucide="filter" style="width: 14px; height: 14px; margin-right: 4px;"></i> Lọc
+        Lọc
       </button>
       <a href="<?= base_url('admin/payments') ?>" class="btn btn-outline btn-sm" title="Đặt lại bộ lọc">
-        <i data-lucide="rotate-ccw" style="width: 14px; height: 14px;"></i>
+        Đặt lại
       </a>
     </div>
 

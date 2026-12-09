@@ -63,17 +63,17 @@
 </div>
 
 <!-- Filter Bar -->
-<div class="card" style="margin-bottom: var(--space-xl); padding: var(--space-lg); background: #FFFFFF; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md);">
+<div class="card admin-filter-card" style="margin-bottom: var(--space-xl); padding: var(--space-lg);">
   <form action="<?= base_url('admin/vouchers') ?>" method="GET" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-md); align-items: flex-end;">
     
     <div>
-      <label class="form-label" style="font-size: 12px; margin-bottom: 4px; display: block; font-weight: 500;">Tìm kiếm mã hoặc tên</label>
-      <input type="text" name="search" class="form-control" placeholder="Nhập mã code, tên voucher..." value="<?= e($filters['search'] ?? '') ?>" style="width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--color-border-subtle); border-radius: 4px; font-size: 13px;">
+      <label for="filter-voucher-search" class="form-label" style="font-size: 12px; margin-bottom: 4px; display: block; font-weight: 500;">Tìm kiếm mã hoặc tên</label>
+      <?= admin_search_input('search', (string) ($filters['search'] ?? ''), 'Nhập mã code, tên voucher...', 'filter-voucher-search') ?>
     </div>
 
     <div>
       <label class="form-label" style="font-size: 12px; margin-bottom: 4px; display: block; font-weight: 500;">Trạng thái</label>
-      <select name="status" class="form-select" style="width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--color-border-subtle); border-radius: 4px; font-size: 13px;">
+      <select name="status" class="form-select">
         <option value="">-- Tất cả trạng thái --</option>
         <option value="active" <?= ($filters['status'] ?? '') === 'active' ? 'selected' : '' ?>>Đang hoạt động</option>
         <option value="inactive" <?= ($filters['status'] ?? '') === 'inactive' ? 'selected' : '' ?>>Tạm tắt (Inactive)</option>
@@ -85,7 +85,7 @@
 
     <div>
       <label class="form-label" style="font-size: 12px; margin-bottom: 4px; display: block; font-weight: 500;">Hình thức giảm</label>
-      <select name="discount_type" class="form-select" style="width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--color-border-subtle); border-radius: 4px; font-size: 13px;">
+      <select name="discount_type" class="form-select">
         <option value="">-- Tất cả hình thức --</option>
         <option value="percentage" <?= ($filters['discount_type'] ?? '') === 'percentage' ? 'selected' : '' ?>>Theo phần trăm (%)</option>
         <option value="fixed" <?= ($filters['discount_type'] ?? '') === 'fixed' ? 'selected' : '' ?>>Số tiền cố định (đ)</option>
@@ -94,7 +94,7 @@
 
     <div>
       <label class="form-label" style="font-size: 12px; margin-bottom: 4px; display: block; font-weight: 500;">Phạm vi áp dụng</label>
-      <select name="applicable_to" class="form-select" style="width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--color-border-subtle); border-radius: 4px; font-size: 13px;">
+      <select name="applicable_to" class="form-select">
         <option value="">-- Tất cả phạm vi --</option>
         <option value="all" <?= ($filters['applicable_to'] ?? '') === 'all' ? 'selected' : '' ?>>Cả Sản phẩm & Dịch vụ</option>
         <option value="product" <?= ($filters['applicable_to'] ?? '') === 'product' ? 'selected' : '' ?>>Chỉ Sản phẩm</option>
@@ -102,12 +102,12 @@
       </select>
     </div>
 
-    <div style="display: flex; gap: 8px;">
-      <button type="submit" class="btn btn-secondary" style="height: 38px; padding: 0 16px; background: var(--color-secondary, #D4AF37); color: #fff; border: none; border-radius: 4px; font-weight: 500; cursor: pointer; flex: 1;">
+    <div class="admin-filter-actions">
+      <button type="submit" class="btn btn-primary btn-sm" style="flex: 1;">
         Lọc
       </button>
-      <a href="<?= base_url('admin/vouchers') ?>" class="btn btn-outline" style="height: 38px; line-height: 36px; padding: 0 14px; border: 1px solid var(--color-border-subtle); color: var(--color-text-muted); text-decoration: none; border-radius: 4px; font-size: 13px;">
-        Xóa
+      <a href="<?= base_url('admin/vouchers') ?>" class="btn btn-outline btn-sm">
+        Đặt lại
       </a>
     </div>
 

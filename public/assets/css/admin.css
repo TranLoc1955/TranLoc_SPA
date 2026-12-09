@@ -959,36 +959,120 @@
 
 .toolbar-search input {
   width: 100%;
-  padding: 8px 12px 8px 34px;
-  font-size: 13px;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-sm);
-  background-color: #FFFFFF;
+  height: 40px;
+  padding: 8px 12px 8px 36px;
+  font-size: 13.5px;
+  border: 1.5px solid var(--color-border-default, #D3CBC0);
+  border-radius: 8px;
+  background-color: #FAF9F6;
   outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
 .toolbar-search input:focus {
+  background-color: #FFFFFF;
   border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(106, 141, 115, 0.16);
 }
 
 .toolbar-search-icon {
   position: absolute;
-  left: 10px;
+  left: 11px;
   top: 50%;
   transform: translateY(-50%);
-  color: #9AA09C;
-  font-size: 13px;
+  color: var(--color-text-light, #767A77);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
 }
 
 .admin-select {
+  height: 40px;
   padding: 7px 12px;
-  font-size: 13px;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  border: 1.5px solid var(--color-border-default, #D3CBC0);
+  border-radius: 8px;
   background-color: #FFFFFF;
   color: var(--color-text-main);
   outline: none;
   cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.admin-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(106, 141, 115, 0.16);
+}
+
+/* Unified Framed Search & Filter Bar */
+.admin-filter-card {
+  background-color: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border-default, #DDD4C5);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-lg);
+  box-shadow: 0 2px 8px rgba(52, 67, 54, 0.04);
+}
+
+.admin-search-field {
+  position: relative;
+  width: 100%;
+}
+
+.admin-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-light, #767A77);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: color var(--transition-fast);
+}
+
+.admin-search-field:focus-within .admin-search-icon {
+  color: var(--color-primary-dark, #344336);
+}
+
+.admin-search-field .admin-search-input {
+  width: 100%;
+  height: 40px;
+  padding: 8px 12px 8px 38px;
+  font-size: 13.5px;
+  border: 1.5px solid var(--color-border-default, #D3CBC0);
+  border-radius: 8px;
+  background-color: #FAF9F6;
+  color: var(--color-text-main);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.admin-search-field .admin-search-input:hover {
+  border-color: #BDB3A3;
+}
+
+.admin-search-field .admin-search-input:focus {
+  background-color: #FFFFFF;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(106, 141, 115, 0.16);
+}
+
+.admin-filter-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.admin-filter-actions .btn {
+  height: 40px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .admin-table-container {
@@ -1273,26 +1357,46 @@
 
 .form-input,
 .form-textarea,
-.form-select {
+.form-select,
+.form-control {
   width: 100%;
   padding: 8px 12px;
   font-size: 13.5px;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-sm);
+  line-height: 1.4;
+  color: var(--color-text-main);
+  border: 1.5px solid var(--color-border-default, #D3CBC0);
+  border-radius: 8px;
   background-color: #FFFFFF;
   outline: none;
-  transition: border-color var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.admin-filter-card input.form-control:not([type="checkbox"]):not([type="radio"]),
+.admin-filter-card select.form-control,
+.admin-filter-card select.form-select,
+.admin-filter-card input.form-input {
+  height: 40px;
+}
+
+.form-input:hover,
+.form-textarea:hover,
+.form-select:hover,
+.form-control:hover {
+  border-color: #BDB3A3;
 }
 
 .form-input:focus,
 .form-textarea:focus,
-.form-select:focus {
+.form-select:focus,
+.form-control:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px rgba(52, 67, 54, 0.1);
+  box-shadow: 0 0 0 3px rgba(106, 141, 115, 0.16);
 }
 
-.form-textarea {
+.form-textarea,
+textarea.form-control {
   resize: vertical;
+  height: auto;
   min-height: 80px;
 }
 

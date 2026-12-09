@@ -51,12 +51,12 @@ $currentView = $viewMode ?? 'table';
 </div>
 
 <!-- Main Filter Bar -->
-<div class="card" style="padding: var(--space-md) var(--space-lg); margin-bottom: var(--space-xl); background: #FFFFFF; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+<div class="card admin-filter-card" style="margin-bottom: var(--space-xl);">
   <form method="GET" action="<?= base_url('admin/appointments') ?>" style="display: flex; gap: var(--space-md); flex-wrap: wrap; align-items: center; justify-content: space-between;">
     <input type="hidden" name="view" value="<?= e($currentView) ?>">
 
-    <div style="flex: 1; min-width: 220px;">
-      <input type="text" name="search" class="form-input" placeholder="Tìm mã lịch hẹn, tên khách, SĐT..." value="<?= e($filters['search'] ?? '') ?>" style="width: 100%;">
+    <div style="flex: 1; min-width: 240px;">
+      <?= admin_search_input('search', (string) ($filters['search'] ?? ''), 'Tìm mã lịch hẹn, tên khách, SĐT...', 'filter-appointment-search') ?>
     </div>
 
     <div style="width: 160px;">
@@ -101,9 +101,9 @@ $currentView = $viewMode ?? 'table';
       </select>
     </div>
 
-    <div style="display: flex; gap: var(--space-xs);">
+    <div class="admin-filter-actions">
       <button type="submit" class="btn btn-primary btn-sm">Lọc</button>
-      <a href="<?= base_url('admin/appointments?view=' . $currentView) ?>" class="btn btn-secondary btn-sm">Đặt Lại</a>
+      <a href="<?= base_url('admin/appointments?view=' . $currentView) ?>" class="btn btn-outline btn-sm">Đặt Lại</a>
     </div>
   </form>
 </div>

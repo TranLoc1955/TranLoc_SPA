@@ -13,9 +13,8 @@
 <div class="admin-card">
   <!-- Toolbar Tìm kiếm & Bộ lọc -->
   <form method="GET" action="<?= base_url('admin/employees') ?>" class="table-toolbar" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
-    <div class="toolbar-search" style="flex: 1; min-width: 260px; max-width: 400px; position: relative;">
-      <span class="toolbar-search-icon" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #9CA3AF;">🔍</span>
-      <input type="text" name="search" class="form-input" style="padding-left: 36px;" placeholder="Tìm tên nhân viên, mã KTV, SĐT, chức vụ..." value="<?= e($filters['search'] ?? '') ?>">
+    <div style="flex: 1; min-width: 260px; max-width: 400px;">
+      <?= admin_search_input('search', (string) ($filters['search'] ?? ''), 'Tìm tên nhân viên, mã KTV, SĐT, chức vụ...', 'filter-employee-search') ?>
     </div>
 
     <div class="toolbar-filters" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
