@@ -135,7 +135,8 @@
             </div>
 
             <button type="submit" class="btn btn-primary btn-lg" style="flex: 1; min-width: 200px; display: flex; align-items: center; justify-content: center; gap: 8px;">
-              <span>🛍️ Thêm Vào Giỏ Hàng</span>
+              <?= simple_cart_icon(18) ?>
+              <span>Thêm Vào Giỏ Hàng</span>
             </button>
           </div>
           <small style="display: block; color: var(--color-text-muted); font-size: 12px; margin-top: 8px;">

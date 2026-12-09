@@ -1201,15 +1201,15 @@ window.Lumiere = window.Lumiere || {};
 
   const AuthForms = {
     init() {
-      // Password toggle buttons
-      document.querySelectorAll('.password-toggle-btn').forEach(btn => {
+      // Password toggle buttons (legacy static demo fallback only)
+      document.querySelectorAll('.password-toggle-btn[data-target]').forEach(btn => {
         btn.addEventListener('click', () => {
           const targetId = btn.getAttribute('data-target');
           const input = document.getElementById(targetId);
           if (input) {
             const isPassword = input.type === 'password';
             input.type = isPassword ? 'text' : 'password';
-            btn.textContent = isPassword ? '👁️‍🗨️' : '👁️';
+            btn.setAttribute('aria-pressed', isPassword ? 'true' : 'false');
           }
         });
       });

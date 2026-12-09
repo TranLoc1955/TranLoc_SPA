@@ -419,9 +419,37 @@
     }
   }
 
+  /**
+   * Toggles password input visibility and swaps minimalist eye / eye-off icons.
+   */
+  function initPasswordToggles() {
+    document.querySelectorAll('[data-password-toggle]').forEach((btn) => {
+      if (btn.dataset.passwordBound === '1') return;
+      btn.dataset.passwordBound = '1';
+
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-password-toggle');
+        const input = targetId ? document.getElementById(targetId) : null;
+        if (!input) return;
+
+        const reveal = input.type === 'password';
+        input.type = reveal ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', reveal ? 'true' : 'false');
+        btn.setAttribute('aria-label', reveal ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+
+        const showIcon = btn.querySelector('[data-eye-icon="show"]');
+        const hideIcon = btn.querySelector('[data-eye-icon="hide"]');
+        if (showIcon) showIcon.hidden = reveal;
+        if (hideIcon) hideIcon.hidden = !reveal;
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const canvas = document.getElementById('authZenCanvas');
     let pondCanvas = null;
+
+    initPasswordToggles();
 
     const getMode = initAmbianceToggle(() => {
       if (pondCanvas && isReducedMotion()) {

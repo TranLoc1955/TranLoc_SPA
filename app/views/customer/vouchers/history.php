@@ -1,5 +1,5 @@
 <!-- Page Breadcrumb -->
-<div style="background-color: var(--color-bg-secondary); padding: var(--space-md) 0;">
+<div class="account-page-banner">
   <div class="container">
     <nav class="breadcrumb">
       <span class="breadcrumb-item"><a href="<?= base_url() ?>">Trang chủ</a></span>
@@ -8,58 +8,17 @@
       <span class="breadcrumb-separator">/</span>
       <span class="breadcrumb-item active">Mã ưu đãi đã dùng</span>
     </nav>
-    <h1 style="font-size: 2rem; margin-bottom: 0;">Lịch Sử Sử Dụng Voucher</h1>
+    <h1>Lịch Sử Sử Dụng Voucher</h1>
   </div>
 </div>
 
-<div class="container section" style="padding: 36px 20px;">
-  <div class="account-layout" style="display: grid; grid-template-columns: 260px 1fr; gap: var(--space-xl, 32px); align-items: start;">
+<div class="container account-shell">
+  <div class="account-layout">
 
-    <!-- Account Sidebar Menu -->
-    <aside class="account-sidebar" style="background: #FFFFFF; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-lg); box-shadow: var(--shadow-1);">
-      <div style="text-align: center; padding-bottom: var(--space-md); border-bottom: 1px solid var(--color-border-subtle); margin-bottom: var(--space-md);">
-        <?php component('customer/sidebar-avatar'); ?>
-        <div style="font-weight: 700; color: var(--color-primary-dark); font-size: 15px;">
-          <?= e(session_get('user_name')) ?>
-        </div>
-        <span style="font-size: 11.5px; color: var(--color-accent-gold); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">
-          Khách Hàng Thành Viên
-        </span>
-      </div>
-
-      <nav style="display: flex; flex-direction: column; gap: 4px;">
-        <a href="<?= base_url('account') ?>" class="btn btn-text" style="text-align: left; justify-content: flex-start; padding: 8px 12px; color: var(--color-text-muted);">
-          👤 Hồ Sơ Cá Nhân
-        </a>
-        <a href="<?= base_url('appointments') ?>" class="btn btn-text" style="text-align: left; justify-content: flex-start; padding: 8px 12px; color: var(--color-text-muted);">
-          📅 Lịch Hẹn Của Tôi
-        </a>
-        <a href="<?= base_url('orders') ?>" class="btn btn-text" style="text-align: left; justify-content: flex-start; padding: 8px 12px; color: var(--color-text-muted);">
-          📦 Đơn Hàng Mỹ Phẩm
-        </a>
-        <a href="<?= base_url('account/reviews') ?>" class="btn btn-text" style="text-align: left; justify-content: flex-start; padding: 8px 12px; color: var(--color-text-muted);">
-          ⭐ Đánh Giá Của Tôi
-        </a>
-        <a href="<?= base_url('account/vouchers') ?>" class="btn btn-text" style="text-align: left; justify-content: flex-start; padding: 8px 12px; color: var(--color-primary); background: rgba(74, 107, 93, 0.08); font-weight: 600;">
-          🎟️ Mã Ưu Đãi Của Tôi
-        </a>
-        <a href="<?= base_url('account/notifications') ?>" class="btn btn-text" style="text-align: left; justify-content: flex-start; padding: 8px 12px; color: var(--color-text-muted);">
-          🔔 Thông Báo Của Tôi
-        </a>
-      </nav>
-
-      <div style="padding-top: var(--space-md); border-top: 1px solid var(--color-border-subtle); margin-top: var(--space-md);">
-        <form method="POST" action="<?= base_url('logout') ?>" onsubmit="return confirm('Quý khách có chắc chắn muốn đăng xuất tài khoản?');">
-          <?= csrf_field() ?>
-          <button type="submit" class="btn btn-outline btn-block btn-sm" style="color: #E63946; border-color: #FFCCC7; width: 100%;">
-            🚪 Đăng Xuất
-          </button>
-        </form>
-      </div>
-    </aside>
+    <?php component('customer.account-sidebar', ['active' => 'vouchers']); ?>
 
     <!-- Main Content Area -->
-    <main class="account-main">
+    <div class="account-main">
       <div class="card" style="background: #FFFFFF; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-xl); box-shadow: var(--shadow-1);">
         
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: 16px; margin-bottom: 20px;">
@@ -99,10 +58,10 @@
                   <tr style="border-bottom: 1px solid var(--color-border-subtle);">
                     <td style="padding: 14px;">
                       <div style="font-family: monospace; font-size: 14px; font-weight: 700; color: var(--color-primary-dark);">
-                        <?= e($u['code']) ?>
+                        <?= e($u['voucher_code'] ?? $u['code'] ?? '—') ?>
                       </div>
                       <div style="font-size: 12px; color: var(--color-text-muted); margin-top: 2px;">
-                        <?= e($u['name']) ?>
+                        <?= e($u['voucher_name'] ?? $u['name'] ?? '') ?>
                       </div>
                     </td>
                     <td style="padding: 14px;">
@@ -126,11 +85,11 @@
                     </td>
                     <td style="padding: 14px;">
                       <span style="color: #389E0D; font-weight: 700; font-size: 14px;">
-                        -<?= number_format($u['discount_amount'], 0, ',', '.') ?> đ
+                        -<?= number_format((float) ($u['discount_amount'] ?? 0), 0, ',', '.') ?> đ
                       </span>
                     </td>
                     <td style="padding: 14px; font-size: 12.5px; color: var(--color-text-muted);">
-                      <?= date('d/m/Y H:i', strtotime($u['used_at'])) ?>
+                      <?= !empty($u['used_at']) ? date('d/m/Y H:i', strtotime((string) $u['used_at'])) : '—' ?>
                     </td>
                   </tr>
                 <?php endforeach; ?>
@@ -157,7 +116,7 @@
         <?php endif; ?>
 
       </div>
-    </main>
+    </div>
 
   </div>
 </div>

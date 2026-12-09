@@ -39,7 +39,7 @@
       </a>
       <?php $headerCartCount = cart_count(); ?>
       <a href="<?= base_url('cart') ?>" class="action-btn" aria-label="Giỏ hàng">
-        <i data-lucide="shopping-bag"></i>
+        <?= simple_cart_icon(19) ?>
         <span id="headerCartBadge" class="cart-badge" style="display: <?= $headerCartCount > 0 ? 'grid' : 'none' ?>;"><?= (int)$headerCartCount ?></span>
       </a>
       <?php if (is_logged_in()): ?>

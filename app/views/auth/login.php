@@ -36,9 +36,7 @@
         </div>
         <div style="position: relative;">
           <input type="password" name="password" id="login-password" class="form-input <?= !empty($errors['password']) ? 'input-error' : '' ?>" placeholder="Nhập mật khẩu của bạn" required style="padding-right: 44px;">
-          <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('login-password')" aria-label="Hiện mật khẩu" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--color-text-muted);">
-            👁️
-          </button>
+          <?= password_toggle_button('login-password') ?>
         </div>
         <?php if (!empty($errors['password'])): ?>
           <span class="form-helper" style="color: #CF1322; font-size: 12px; margin-top: 4px;"><?= e($errors['password']) ?></span>
@@ -61,12 +59,3 @@
     </div>
   </div>
 </div>
-
-<script>
-  function togglePasswordVisibility(fieldId) {
-    const input = document.getElementById(fieldId);
-    if (input) {
-      input.type = input.type === 'password' ? 'text' : 'password';
-    }
-  }
-</script>

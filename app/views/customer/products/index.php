@@ -180,8 +180,8 @@
                   <input type="hidden" name="product_id" value="<?= (int)$p['id'] ?>">
                   <input type="hidden" name="quantity" value="1">
                   <input type="hidden" name="redirect_to" value="cart">
-                  <button type="submit" class="btn btn-primary btn-sm" title="Thêm vào giỏ hàng" style="padding: 0 12px;">
-                    🛍️
+                  <button type="submit" class="btn btn-primary btn-sm" title="Thêm vào giỏ hàng" aria-label="Thêm vào giỏ hàng" style="padding: 0 12px;">
+                    <?= simple_cart_icon(16) ?>
                   </button>
                 </form>
               <?php else: ?>

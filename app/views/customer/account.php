@@ -1,75 +1,22 @@
 <!-- Page Breadcrumb -->
-<div style="background-color: var(--color-bg-secondary); padding: var(--space-md) 0;">
+<div class="account-page-banner">
   <div class="container">
     <nav class="breadcrumb">
       <span class="breadcrumb-item"><a href="<?= base_url() ?>">Trang chủ</a></span>
       <span class="breadcrumb-separator">/</span>
       <span class="breadcrumb-item active">Tài khoản cá nhân</span>
     </nav>
-    <h1 style="font-size: 2.25rem; margin-bottom: 0;">Trung Tâm Khách Hàng</h1>
+    <h1>Trung Tâm Khách Hàng</h1>
   </div>
 </div>
 
-<div class="container section">
+<div class="container account-shell">
   <div class="account-layout">
 
-    <!-- Left Sidebar -->
-    <aside class="account-sidebar">
-      <div class="account-profile-header">
-        <div style="position: relative; display: inline-block;">
-          <img src="<?= e(user_avatar_url($user['avatar'] ?? null, $user['role_code'] ?? 'customer')) ?>" alt="<?= e($user['full_name']) ?>" class="account-avatar">
-        </div>
-        <div style="margin-bottom: 8px;">
-          <label for="profileAvatarInput" style="font-size: 12px; color: var(--color-primary); font-weight: 600; cursor: pointer; text-decoration: underline;">
-            📷 Thay đổi ảnh đại diện
-          </label>
-        </div>
-        <div class="account-name"><?= e($user['full_name']) ?></div>
-        <span class="account-tier badge badge-<?= $user['tier'] ?? 'standard' ?>" style="text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em;">
-          Hạng <?= e($user['tier'] ?? 'standard') ?>
-        </span>
-      </div>
-
-      <nav class="account-nav">
-        <a href="<?= base_url('account') ?>" class="account-nav-link active">
-          <i data-lucide="user" style="width: 18px; height: 18px;"></i>
-          <span>Hồ Sơ Cá Nhân</span>
-        </a>
-        <a href="<?= base_url('appointments') ?>" class="account-nav-link">
-          <i data-lucide="calendar" style="width: 18px; height: 18px;"></i>
-          <span>Lịch Hẹn Của Tôi</span>
-        </a>
-        <a href="<?= base_url('orders') ?>" class="account-nav-link">
-          <i data-lucide="package" style="width: 18px; height: 18px;"></i>
-          <span>Đơn Hàng Mỹ Phẩm</span>
-        </a>
-        <a href="<?= base_url('account/reviews') ?>" class="account-nav-link">
-          <i data-lucide="star" style="width: 18px; height: 18px;"></i>
-          <span>Đánh Giá Của Tôi</span>
-        </a>
-        <a href="<?= base_url('account/vouchers') ?>" class="account-nav-link">
-          <i data-lucide="ticket" style="width: 18px; height: 18px;"></i>
-          <span>Mã Ưu Đãi Của Tôi</span>
-        </a>
-        <a href="<?= base_url('account/notifications') ?>" class="account-nav-link">
-          <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
-          <span>Thông Báo Của Tôi</span>
-        </a>
-      </nav>
-
-      <!-- Logout Form via POST with CSRF -->
-      <div style="padding: var(--space-md); border-top: 1px solid var(--color-border-subtle); margin-top: var(--space-md);">
-        <form method="POST" action="<?= base_url('logout') ?>" onsubmit="return confirm('Quý khách có chắc chắn muốn đăng xuất tài khoản?');">
-          <?= csrf_field() ?>
-          <button type="submit" class="btn btn-outline btn-block btn-sm" style="color: #E63946; border-color: #FFCCC7;">
-            <i data-lucide="log-out" style="width: 14px; height: 14px; vertical-align: middle;"></i> Đăng Xuất
-          </button>
-        </form>
-      </div>
-    </aside>
+    <?php component('customer.account-sidebar', ['active' => 'profile', 'user' => $user]); ?>
 
     <!-- Main Content Area -->
-    <main class="account-main">
+    <div class="account-main">
       <?php if ($flashSuccess = flash('success')): ?>
         <div style="background-color: #F6FFED; border: 1px solid #B7EB8F; padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: var(--space-lg); color: #274916; font-size: 14px;">
           ✅ <?= e($flashSuccess) ?>
@@ -145,7 +92,7 @@
           <a href="<?= base_url('products') ?>" class="btn btn-secondary btn-sm">Mua Sắm Mỹ Phẩm</a>
         </div>
       </div>
-    </main>
+    </div>
 
   </div>
 </div>

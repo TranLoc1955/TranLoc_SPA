@@ -287,4 +287,43 @@ if (!function_exists('appointment_status_badge')) {
     }
 }
 
+if (!function_exists('simple_cart_icon')) {
+    /**
+     * Render icon giỏ hàng nét mảnh tối giản dùng chung (inline SVG)
+     */
+    function simple_cart_icon(int $size = 18): string {
+        $size = max(12, $size);
+        return '<svg width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex-shrink: 0;">'
+            . '<path d="M3 4h2.2l2.1 10h9.4l2.1-6.5H5.95"/>'
+            . '<circle cx="9.5" cy="19" r="1.25"/>'
+            . '<circle cx="16" cy="19" r="1.25"/>'
+            . '</svg>';
+    }
+}
+
+if (!function_exists('password_toggle_button')) {
+    /**
+     * Render nút ẩn/hiện mật khẩu với icon mắt nét mảnh tối giản
+     */
+    function password_toggle_button(string $fieldId, string $ariaLabel = 'Hiện mật khẩu'): string {
+        $escapedId = htmlspecialchars($fieldId, ENT_QUOTES, 'UTF-8');
+        $escapedLabel = htmlspecialchars($ariaLabel, ENT_QUOTES, 'UTF-8');
+        return '<button type="button" class="password-toggle-btn" data-password-toggle="' . $escapedId . '" aria-label="' . $escapedLabel . '" aria-pressed="false" title="Hiện / ẩn mật khẩu">'
+            . '<span class="password-eye-icon" data-eye-icon="show" aria-hidden="true">'
+            . '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'
+            . '<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>'
+            . '<circle cx="12" cy="12" r="2.5"/>'
+            . '</svg>'
+            . '</span>'
+            . '<span class="password-eye-icon" data-eye-icon="hide" aria-hidden="true" hidden>'
+            . '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'
+            . '<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>'
+            . '<circle cx="12" cy="12" r="2.5"/>'
+            . '<path d="M4 4l16 16"/>'
+            . '</svg>'
+            . '</span>'
+            . '</button>';
+    }
+}
+
 

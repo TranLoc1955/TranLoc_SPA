@@ -1,5 +1,5 @@
 <!-- Breadcrumb -->
-<div style="background-color: var(--color-bg-secondary); padding: var(--space-md) 0;">
+<div class="account-page-banner">
   <div class="container">
     <nav class="breadcrumb">
       <span class="breadcrumb-item"><a href="<?= base_url('/') ?>">Trang chủ</a></span>
@@ -8,55 +8,28 @@
       <span class="breadcrumb-separator">/</span>
       <span class="breadcrumb-item active">Lịch sử đơn hàng</span>
     </nav>
-    <h1 style="font-size: 2.25rem; margin-bottom: 0;">Lịch Sử Đơn Hàng Của Bạn</h1>
+    <h1>Lịch Sử Đơn Hàng Của Bạn</h1>
   </div>
 </div>
 
-<main class="container section">
-  <!-- Flash Messages -->
-  <?php if ($flashSuccess = flash('success')): ?>
-    <div style="background-color: #F6FFED; border: 1px solid #B7EB8F; padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: var(--space-lg); color: #274916; font-size: 14px;">
-      ✅ <?= e($flashSuccess) ?>
-    </div>
-  <?php endif; ?>
-  <?php if ($flashWarning = flash('warning')): ?>
-    <div style="background-color: #FFFBE6; border: 1px solid #FFE58F; padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: var(--space-lg); color: #874D00; font-size: 14px;">
-      ⚠️ <?= e($flashWarning) ?>
-    </div>
-  <?php endif; ?>
+<div class="container account-shell">
+  <div class="account-layout">
 
-  <div class="account-layout" style="display: grid; grid-template-columns: 260px 1fr; gap: var(--space-xl); align-items: start;">
-    
-    <!-- Account Left Sidebar Menu -->
-    <aside class="account-sidebar" style="background: #FFFFFF; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-lg); box-shadow: var(--shadow-1);">
-      <div style="text-align: center; padding-bottom: var(--space-md); border-bottom: 1px solid var(--color-border-subtle); margin-bottom: var(--space-md);">
-        <?php component('customer/sidebar-avatar'); ?>
-        <div style="font-weight: 700; color: var(--color-primary-dark); font-size: 15px;">
-          <?= e(session_get('user_name')) ?>
-        </div>
-        <span style="font-size: 11.5px; color: var(--color-accent-gold); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">
-          Khách Hàng Thành Viên
-        </span>
-      </div>
-
-      <nav style="display: flex; flex-direction: column; gap: 4px;">
-        <a href="<?= base_url('account/orders') ?>" class="btn btn-text" style="text-align: left; justify-content: flex-start; padding: 8px 12px; font-weight: 700; background: #F4F6F3; color: var(--color-primary-dark); border-radius: var(--radius-sm);">
-          📦 Đơn Hàng Của Tôi
-        </a>
-        <a href="<?= base_url('appointments') ?>" class="btn btn-text" style="text-align: left; justify-content: flex-start; padding: 8px 12px; color: var(--color-text-muted);">
-          📅 Lịch Hẹn Dịch Vụ
-        </a>
-        <a href="<?= base_url('account/reviews') ?>" class="btn btn-text" style="text-align: left; justify-content: flex-start; padding: 8px 12px; color: var(--color-text-muted);">
-          ⭐ Đánh Giá Của Tôi
-        </a>
-        <a href="<?= base_url('cart') ?>" class="btn btn-text" style="text-align: left; justify-content: flex-start; padding: 8px 12px; color: var(--color-text-muted);">
-          🛍️ Giỏ Hàng (<?= cart_count() ?>)
-        </a>
-      </nav>
-    </aside>
+    <?php component('customer.account-sidebar', ['active' => 'orders']); ?>
 
     <!-- Content: Orders Table / Empty State -->
-    <div>
+    <div class="account-main">
+      <!-- Flash Messages -->
+      <?php if ($flashSuccess = flash('success')): ?>
+        <div style="background-color: #F6FFED; border: 1px solid #B7EB8F; padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: var(--space-lg); color: #274916; font-size: 14px;">
+          ✅ <?= e($flashSuccess) ?>
+        </div>
+      <?php endif; ?>
+      <?php if ($flashWarning = flash('warning')): ?>
+        <div style="background-color: #FFFBE6; border: 1px solid #FFE58F; padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: var(--space-lg); color: #874D00; font-size: 14px;">
+          ⚠️ <?= e($flashWarning) ?>
+        </div>
+      <?php endif; ?>
       <?php if (empty($orders)): ?>
         <div class="card" style="background: #FFFFFF; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-3xl); text-align: center;">
           <div style="font-size: 2.5rem; margin-bottom: var(--space-sm);">📦</div>
@@ -70,7 +43,7 @@
         </div>
       <?php else: ?>
         <div class="card" style="background: #FFFFFF; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-1);">
-          <div style="padding: 16px 20px; border-bottom: 1px solid var(--color-border-subtle); display: flex; justify-content: space-between; align-items: center; background: #FCFCFC;">
+          <div class="account-table-header">
             <strong style="color: var(--color-primary-dark); font-size: 1.1rem; font-family: var(--font-serif);">
               Tất Cả Đơn Hàng (<?= (int)$totalItems ?>)
             </strong>
@@ -166,4 +139,4 @@
       <?php endif; ?>
     </div>
   </div>
-</main>
+</div>

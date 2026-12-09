@@ -1,17 +1,15 @@
 <!-- Breadcrumb -->
-<div style="background-color: var(--color-bg-secondary, #F4F6F3); padding: var(--space-md, 16px) 0;">
+<div class="account-page-banner">
   <div class="container">
-    <nav class="breadcrumb" style="display: flex; gap: 8px; font-size: 13.5px; margin-bottom: 8px;">
+    <nav class="breadcrumb">
       <span class="breadcrumb-item"><a href="<?= base_url('/') ?>">Trang chủ</a></span>
       <span class="breadcrumb-separator">/</span>
       <span class="breadcrumb-item"><a href="<?= base_url('account') ?>">Tài khoản</a></span>
       <span class="breadcrumb-separator">/</span>
-      <span class="breadcrumb-item active" style="color: var(--color-primary-dark); font-weight: 600;">Lịch hẹn Spa</span>
+      <span class="breadcrumb-item active">Lịch hẹn Spa</span>
     </nav>
-    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px;">
-      <h1 style="font-family: var(--font-serif); font-size: 2.25rem; margin-bottom: 0; color: var(--color-primary-dark);">
-        Lịch Hẹn Trị Liệu & Thư Giãn
-      </h1>
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+      <h1>Lịch Hẹn Trị Liệu &amp; Thư Giãn</h1>
       <a href="<?= base_url('booking') ?>" class="btn btn-primary btn-sm">
         + Đặt Lịch Hẹn Mới
       </a>
@@ -19,52 +17,24 @@
   </div>
 </div>
 
-<main class="container section" style="padding-top: var(--space-xl, 32px); padding-bottom: var(--space-3xl, 64px);">
+<div class="container account-shell">
+  <div class="account-layout">
 
-  <!-- Flash Messages -->
-  <?php if ($flashSuccess = flash('success')): ?>
-    <div style="background-color: #F6FFED; border: 1px solid #B7EB8F; padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: var(--space-lg); color: #274916; font-size: 14px;">
-      ✅ <?= e($flashSuccess) ?>
-    </div>
-  <?php endif; ?>
-  <?php if ($flashWarning = flash('warning')): ?>
-    <div style="background-color: #FFFBE6; border: 1px solid #FFE58F; padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: var(--space-lg); color: #874D00; font-size: 14px;">
-      ⚠️ <?= e($flashWarning) ?>
-    </div>
-  <?php endif; ?>
-
-  <div class="account-layout" style="display: grid; grid-template-columns: 260px 1fr; gap: var(--space-xl, 24px); align-items: start;">
-
-    <!-- Account Left Sidebar Menu -->
-    <aside class="account-sidebar" style="background: #FFFFFF; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-lg); box-shadow: var(--shadow-1);">
-      <div style="text-align: center; padding-bottom: var(--space-md); border-bottom: 1px solid var(--color-border-subtle); margin-bottom: var(--space-md);">
-        <?php component('customer/sidebar-avatar'); ?>
-        <div style="font-weight: 700; color: var(--color-primary-dark); font-size: 15px;">
-          <?= e(session_get('user_name')) ?>
-        </div>
-        <span style="font-size: 11.5px; color: var(--color-accent-gold); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">
-          Khách Hàng Thành Viên
-        </span>
-      </div>
-
-      <nav style="display: flex; flex-direction: column; gap: 4px;">
-        <a href="<?= base_url('account') ?>" class="btn btn-text" style="text-align: left; justify-content: flex-start; padding: 8px 12px; color: var(--color-text-muted);">
-          👤 Hồ Sơ Cá Nhân
-        </a>
-        <a href="<?= base_url('account/orders') ?>" class="btn btn-text" style="text-align: left; justify-content: flex-start; padding: 8px 12px; color: var(--color-text-muted);">
-          📦 Đơn Hàng Của Tôi
-        </a>
-        <a href="<?= base_url('account/appointments') ?>" class="btn btn-text" style="text-align: left; justify-content: flex-start; padding: 8px 12px; font-weight: 700; background: #F4F6F3; color: var(--color-primary-dark); border-radius: var(--radius-sm);">
-          📅 Lịch Hẹn Spa
-        </a>
-        <a href="<?= base_url('cart') ?>" class="btn btn-text" style="text-align: left; justify-content: flex-start; padding: 8px 12px; color: var(--color-text-muted);">
-          🛍️ Giỏ Hàng (<?= cart_count() ?>)
-        </a>
-      </nav>
-    </aside>
+    <?php component('customer.account-sidebar', ['active' => 'appointments']); ?>
 
     <!-- Right Content -->
-    <div>
+    <div class="account-main">
+      <!-- Flash Messages -->
+      <?php if ($flashSuccess = flash('success')): ?>
+        <div style="background-color: #F6FFED; border: 1px solid #B7EB8F; padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: var(--space-lg); color: #274916; font-size: 14px;">
+          ✅ <?= e($flashSuccess) ?>
+        </div>
+      <?php endif; ?>
+      <?php if ($flashWarning = flash('warning')): ?>
+        <div style="background-color: #FFFBE6; border: 1px solid #FFE58F; padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: var(--space-lg); color: #874D00; font-size: 14px;">
+          ⚠️ <?= e($flashWarning) ?>
+        </div>
+      <?php endif; ?>
       
       <!-- Status Filter Tabs -->
       <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
@@ -184,4 +154,4 @@
 
   </div>
 
-</main>
+</div>

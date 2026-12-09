@@ -50,9 +50,7 @@
         <label for="reg-password" class="form-label">Mật khẩu <span class="required">*</span></label>
         <div style="position: relative;">
           <input type="password" name="password" id="reg-password" class="form-input <?= !empty($errors['password']) ? 'input-error' : '' ?>" placeholder="Tối thiểu 6 ký tự" required style="padding-right: 44px;">
-          <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('reg-password')" aria-label="Hiện mật khẩu" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--color-text-muted);">
-            👁️
-          </button>
+          <?= password_toggle_button('reg-password') ?>
         </div>
         <?php if (!empty($errors['password'])): ?>
           <span class="form-helper" style="color: #CF1322; font-size: 12px; margin-top: 4px;"><?= e($errors['password']) ?></span>
@@ -63,9 +61,7 @@
         <label for="reg-confirm-password" class="form-label">Xác nhận mật khẩu <span class="required">*</span></label>
         <div style="position: relative;">
           <input type="password" name="confirm_password" id="reg-confirm-password" class="form-input <?= !empty($errors['confirm_password']) ? 'input-error' : '' ?>" placeholder="Nhập lại mật khẩu" required style="padding-right: 44px;">
-          <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('reg-confirm-password')" aria-label="Hiện mật khẩu" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--color-text-muted);">
-            👁️
-          </button>
+          <?= password_toggle_button('reg-confirm-password', 'Hiện xác nhận mật khẩu') ?>
         </div>
         <?php if (!empty($errors['confirm_password'])): ?>
           <span class="form-helper" style="color: #CF1322; font-size: 12px; margin-top: 4px;"><?= e($errors['confirm_password']) ?></span>
@@ -98,12 +94,3 @@
     </div>
   </div>
 </div>
-
-<script>
-  function togglePasswordVisibility(fieldId) {
-    const input = document.getElementById(fieldId);
-    if (input) {
-      input.type = input.type === 'password' ? 'text' : 'password';
-    }
-  }
-</script>

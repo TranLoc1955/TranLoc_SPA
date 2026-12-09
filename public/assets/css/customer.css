@@ -1387,6 +1387,54 @@
   transition: color 0.4s ease;
 }
 
+/* Minimalist Password Reveal Toggle */
+.password-toggle-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.password-toggle-btn:hover,
+.password-toggle-btn:focus-visible {
+  color: var(--color-primary-dark);
+  background-color: rgba(106, 141, 115, 0.10);
+  outline: none;
+}
+
+.password-eye-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-eye-icon[hidden] {
+  display: none;
+}
+
+.auth-card input[type="password"]::-ms-reveal,
+.auth-card input[type="password"]::-ms-clear {
+  display: none;
+}
+
+.auth-page-body[data-auth-ambiance="night"] .auth-card .password-toggle-btn:hover,
+.auth-page-body[data-auth-ambiance="night"] .auth-card .password-toggle-btn:focus-visible {
+  color: #E2C58E;
+  background-color: rgba(223, 195, 143, 0.14);
+}
+
 /* --------------------------------------------------------------------------
    8b. NIGHT SANCTUARY AMBIANCE ("Thiền Đêm Ánh Nến")
    -------------------------------------------------------------------------- */
@@ -1701,12 +1749,32 @@
 /* --------------------------------------------------------------------------
    10. ACCOUNT PORTAL LAYOUT & COMPONENTS
    -------------------------------------------------------------------------- */
+.account-page-banner {
+  background-color: var(--color-bg-secondary);
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.account-page-banner .breadcrumb {
+  margin-bottom: 6px;
+}
+
+.account-page-banner h1 {
+  font-size: 2rem;
+  margin-bottom: 0;
+}
+
+.account-shell {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-3xl);
+}
+
 .account-layout {
   display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: var(--space-2xl);
+  grid-template-columns: 272px 1fr;
+  gap: var(--space-xl);
   align-items: start;
-  margin: var(--space-2xl) 0 var(--space-4xl);
+  margin: 0;
 }
 
 @media (max-width: 900px) {
@@ -1723,8 +1791,15 @@
   box-shadow: var(--shadow-1);
 }
 
+@media (min-width: 901px) {
+  .account-sidebar {
+    position: sticky;
+    top: calc(var(--header-height, 76px) + 20px);
+  }
+}
+
 .account-profile-header {
-  padding: var(--space-xl) var(--space-lg);
+  padding: var(--space-lg);
   text-align: center;
   border-bottom: 1px solid var(--color-border-subtle);
   background-color: var(--color-bg-primary);
@@ -1738,11 +1813,12 @@
   object-fit: cover;
   border: 2px solid var(--color-accent-gold);
   background-color: #E4E6EB;
+  display: block;
 }
 
 .account-name {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: var(--color-primary-dark);
   margin-bottom: 4px;
@@ -1763,19 +1839,27 @@
 .account-nav {
   display: flex;
   flex-direction: column;
-  padding: var(--space-sm) 0;
+  padding: var(--space-xs) 0;
 }
 
 .account-nav-link {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  padding: 12px var(--space-lg);
+  padding: 11px var(--space-lg);
   font-size: var(--font-size-body-sm);
   font-weight: 500;
   color: var(--color-text-main);
   border-left: 3px solid transparent;
-  transition: all var(--transition-fast);
+  text-decoration: none;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.account-nav-link svg,
+.account-logout-btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
 }
 
 .account-nav-link:hover {
@@ -1788,6 +1872,47 @@
   color: var(--color-primary-dark);
   font-weight: 600;
   border-left-color: var(--color-accent-gold);
+}
+
+.account-nav-badge {
+  margin-left: auto;
+  background-color: #CF1322;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  line-height: 1.4;
+}
+
+.account-sidebar-footer {
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.account-logout-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #CF1322;
+  border-color: #FFCCC7;
+}
+
+.account-logout-btn:hover {
+  background-color: #FFF1F0;
+  border-color: #FFA39E;
+  color: #A8071A;
+}
+
+.account-table-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-bg-secondary);
 }
 
 .account-card {
