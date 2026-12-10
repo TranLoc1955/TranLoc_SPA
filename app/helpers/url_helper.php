@@ -69,7 +69,7 @@ if (!function_exists('config')) {
 
 if (!function_exists('is_https_request')) {
     /**
-     * Kiểm tra request hiện tại có đi qua HTTPS (hỗ trợ reverse proxy như Render/Cloudflare)
+     * Kiểm tra request hiện tại có đi qua HTTPS (hỗ trợ reverse proxy & tunnel Cloudflare/SSH)
      */
     function is_https_request(): bool {
         if (!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off') {
@@ -81,10 +81,31 @@ if (!function_exists('is_https_request')) {
                 return true;
             }
         }
+        if (!empty($_SERVER['HTTP_X_FORWARDED_SCHEME']) && strtolower(trim((string) $_SERVER['HTTP_X_FORWARDED_SCHEME'])) === 'https') {
+            return true;
+        }
+        if (!empty($_SERVER['HTTP_FORWARDED']) && preg_match('/proto=https/i', (string) $_SERVER['HTTP_FORWARDED'])) {
+            return true;
+        }
+        if (!empty($_SERVER['HTTP_CF_VISITOR']) && str_contains(strtolower((string) $_SERVER['HTTP_CF_VISITOR']), '"scheme":"https"')) {
+            return true;
+        }
         if (!empty($_SERVER['HTTP_X_FORWARDED_SSL']) && strtolower((string) $_SERVER['HTTP_X_FORWARDED_SSL']) === 'on') {
             return true;
         }
-        return isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443;
+        if (isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443) {
+            return true;
+        }
+
+        // Các dịch vụ tunnel miễn phí (vd: localhost.run) terminates TLS nhưng không luôn gửi X-Forwarded-Proto
+        $host = strtolower(explode(':', (string) ($_SERVER['HTTP_HOST'] ?? ''))[0]);
+        foreach (['.trycloudflare.com', '.lhr.life', '.loca.lt', '.ngrok-free.app', '.ngrok.io'] as $tunnelSuffix) {
+            if ($host !== '' && str_ends_with($host, $tunnelSuffix)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
 

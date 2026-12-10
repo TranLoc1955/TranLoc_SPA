@@ -3,7 +3,7 @@ setlocal
 chcp 65001 >nul
 cd /d "%~dp0"
 
-set "APP_PORT=8081"
+set "APP_PORT=8082"
 set "APP_URL=http://localhost:%APP_PORT%"
 set "MYSQL_BAT=C:\xampp\mysql_start.bat"
 
@@ -55,7 +55,7 @@ ping -n 2 127.0.0.1 >nul
 goto wait_mysql
 
 :mysql_ready
-rem 3. Kiem tra cong 8081 da duoc su dung chua
+rem 3. Kiem tra cong 8082 da duoc su dung chua
 netstat -an -p tcp | findstr /R /C:":%APP_PORT% .*LISTENING" >nul
 if %errorlevel%==0 (
     echo [OK] Cong %APP_PORT% da dang hoat dong. Dang mo trinh duyet...
